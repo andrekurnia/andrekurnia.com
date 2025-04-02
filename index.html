@@ -1,117 +1,586 @@
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="en">
 
 <head>
-	<meta charset="UTF-8">
-	<meta content="IE=edge" http-equiv="X-UA-Compatible">
+    <link rel="icon" type="image/x-icon" href="Assets/Images/ak-favicon.png">
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Person",
+            "name": "Andre Kurnia",
+            "url": "https://andrekurnia.com",
+            "sameAs": [
+              "https://www.linkedin.com/in/drekurnia/",
+              "https://x.com/drevsecops"
+            ],
+            "jobTitle": "Senior AI Transformation and DevSecOps Consultant"
+          }
+          
+  </script>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-	<!-- Search Engine Opt -->
-	<title>Andre Kurnia</title>
-	<meta name="description" content="Andre Kurnia's Online CV or Portfolio. A DevSecOps Consultant">
-	<meta name="keywords" content="Andre Kurnia, DevSecOps, Consultant, Portfolio, CV">
-	<meta name="author" content="Andre Kurnia">
-	<meta name="robots" content="index, follow" />
-	<meta name="referrer" content="always" />
+    <meta name="msapplication-TileImage" content="https://devkishan.vercel.app/Assets/Images/thumbnail.jpg">
+    <meta name="description" content="Andre Kurnia specializes in AI transformation, offering AI-driven solutions and consulting expertise in business development, secure software development, and DevSecOps practices. His work focuses on leveraging Azure solutions and multi-cloud architectures, including Kubernetes and containerization, to drive innovation and efficiency. He has developed proprietary AI products like CrampasAI and implemented Digital Twin solutions to bridge physical and digital systems. He also excels in CI/CD automation, cloud security enhancements, and ISO 27001 compliance. His experience spans monitoring and alerting systems, advanced data analytics, and service mesh integrations like Istio, as well as encrypted key management tools. With a proven track record in leadership, team collaboration, and developing remote QA systems, Andre combines technical expertise with strategic solutions tailored to organizational needs.">
+    <meta name="keywords" content="Andre Kurnia, AI Transformation Consultant, Senior DevSecOps Specialist, Business Development Expert, AI-Driven Solutions, CrampasAI Development, Digital Twin Solutions, Cloud Computing Specialist, Azure Solutions, Multi-Cloud Architectures, Kubernetes and Containerization, CI/CD Automation, Secure Software Development, ISO 27001 Compliance, Cloud Security Enhancements, Service Mesh with Istio, Encrypted Key Management, Monitoring and Alerting Systems, Remote QA Systems, Leadership and Team Collaboration, DevOps Life Cycle, Advanced Data Analytics, Proprietary AI Products.">
+    <meta property="og:title" content="Andre Kurnia: Innovating AI Consultant, DevSecOps Expert, and Cloud Solutions Specialist for the Future">
+    <meta property="og:description" content="Andre Kurnia, a specialist in AI Transformation and DevSecOps, delivers innovative AI-driven solutions, cloud computing strategies, and secure software development. Known for creating CrampasAI, implementing Digital Twin technologies, and leveraging Azure and multi-cloud platforms to drive impactful results.">
+    <meta property="og:image:type" content="image/jpg">
+    <meta property="og:url" content="https://andrekurnia.com">
 
-	<!-- Open Graph / Facebook -->
-	<meta property="og:type" content="website">
-	<meta property="og:url" content="https://andrekurnia.com/">
-	<meta property="og:title" content="Andre Kurnia">
-	<meta property="og:description" content="Andre Kurnia's Online CV or Portfolio. A DevSecOps Consultant">
-	<meta property="og:image" content="https://andrekurnia.com/assets/images/logo/logo2.png">
-	<meta property="og:site_name" content="Andre Kurnia's Online CV or Portfolio">
+    <title>Andre Kurnia</title>
 
-	<!-- Twitter -->
-	<meta property="twitter:card" content="summary_large_image">
-	<meta property="twitter:url" content="https://andrekurnia.com/">
-	<meta property="twitter:title" content="Andre Kurnia">
-	<meta property="twitter:description" content="Andre Kurnia's Online CV or Portfolio. A DevSecOps Consultant">
-	<meta property="twitter:image" content="https://andrekurnia.com/assets/images/logo/logo2.png">
-	<meta property="twitter:site" content="@drevsecops">
+    <!-- Library : Bootstrap -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"
+        integrity="sha512-jnSuA4Ss2PkkikSOLtYs8BlYIeeIK1h99ty4YfvRPAlzr377vr3CXDb7sb7eEEBYjDtcYj+AjBH3FLv5uSJuXg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-	<!-- Favicon & icon optimization for apple devices.-->
-	<link rel="apple-touch-icon" sizes="180x180" href="assets/images/logo/favicon.png">
-	<link rel="icon" type="image/png" href="assets/images/logo/favicon.png" sizes="32x32">
+    <!-- Library : Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bruno+Ace+SC&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
 
-	<!-- Stylesheet (css file) directory -->
-	<link rel='stylesheet' href='assets/css/style.css' type='text/css' media='screen' />
-	<meta name="viewport" content="width=device-width,initial-scale=1" />
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css">
+
+    <!-- Library : Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+        integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- CSS Connection -->
+    <link rel="stylesheet" href="Assets/css/style.css">
+    <link rel="stylesheet" href="Assets/css/navbar.css">
+    <link rel="stylesheet" href="Assets/css/responsive.css">
 </head>
 
-<body id="fullsingle" class="bumper-page bg-video">
+<!-- bg-video class is used to set the video background -->
+<body id="fullsingle" class="bumper-page bg-video"> 
+    <div id="bodyTop"><img src="Assets/Images/Icons/chevron-up.svg" alt=""></div>
+    <div class="cursor"></div>
 
-<!-- Video background -->
-<div class="bumper-background">
-	<video class="video" muted autoplay loop playsinline src="assets/videos/background.webm" alt="Video background"></video>
-</div>
+<!-- Navigation Bar : On Progress /// -->
+    <header id="nav-bar">
+        <div class="container">
+            <nav class="brand-time" style="display: flex; align-content: center;">
+                <div class="row" style="align-items: center; align-content: center;">
+                    <div class="col-6 col-lg-3">
+                        <a href="#home"><img src="Assets/Images/andrekurnia-split.png" alt=""
+                                style="width: 30%;">
+                            </a>
+                        </div>
+                    <div class="col-lg-3">
+                        <p>Location: </p>
+                        <p id="location"></p>
+                        <p id="time"></p>
+                    </div>
+                    <div class="col-lg-3" style="text-align: right;">
+                        <a class="nav-item text-white" href="#experience" style="margin-left: 4rem;">Experiences</a>
+                        <a class="nav-item ms-4 text-white" href="#tech-stacks">Tech Stacks</a>
+                        
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+<!-- End of the Navigation Bar -->
 
-<div class="fullscreen">
-	<!-- Content Container -->
-	<div class="bumper-content">
-		<div class="logo">
-			<img src="assets/images/logo/logo2.png" alt="Logo"/>
-		</div>
+    <main>
 
-		<div class="heading">
+        <!-- Header (Home) Section : DONE! -->
+        <section id="home" class="home">
+            <div class="bumper-background">
+                <video class="video" muted autoplay loop playsinline src="Assets/videos/background.webm"></video>
+            </div>
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <a href=#home>
+                        <img src="Assets/Images/andrekurnia.png" alt="" style="mix-blend-mode: screen;">
+                        </a>
+                        <div class="rotating-text">
+                            <h1>Consulting</h1>
+                            <p>
+                                <span class="word w-1">AI-Driven Solution</span>
+                                <span class="word w-2">DevSecOps</span>
+                                <span class="word w-3">Business Development</span>
+                                <span class="word w-4">Digital-Twin</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                </div>
+                <div class="scroll-indicator">
+                    <svg width="30" height="30" viewBox="0 0 30 30">
+                        <path d="M15 5v20M7 17l8 8 8-8" stroke="#fff" fill="none" stroke-width="2" />
+                    </svg>
+                </div>
+            </div>
+        </section>
+        <!-- End of the Header (Home) Section -->
 
-			<p>
-				<span id="typed-strings"> <!-- this id connected with heading.js -->
-					<span>Hello there!</span>
-					<span>你好！</span>
-					<span>Halo yang disana!</span>
-					<span>こんにちは！</span>
-					<span>¡Hola a todos!</span>
-					<span>Bonjour à tous!</span>
-					<span>Привет всем!</span>
-					<span>안녕하세요!</span>
-				</span>
-				<span id="typed"></span>
+        
+        <!-- Experience Section : DONE! -->
+        <section id="experience" class="experience">
+            <div class="container experience-section">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <h1 id="text-experience">MY EXPERIENCE</h1>
+                        <p class="subtitle"> SHOWCASING MY DELIGHTFUL MIX OF TRIAL, ERROR, AND OCCASIONAL BRILLIANCE!</p>
+                    </div>
+                    <span class="section-label">2020 - present</span>
+                </div>
 
-				<br>Currently, I am working as DevSecOps Consultant at <a href="https://packet-systems.com/">Packet Systems Indonesia</a>,
-				documenting on <a href="https://andre-kurnia.medium.com/">Medium</a>
-				and spill thoughts on <a href="https://twitter.com/drevsecops">Twitter</a>.
+                <div class="experience-items">
+                    <div class="blob blob1"></div>
+                    <div class="blob blob2"></div>
+                    <div class="blob blob3"></div>
+                    <div class="blob blob5"></div>
+                    <div class="blob blob6"></div>
+                    <div class="experience-item">
+                        <div class="grain"></div>
 
-				<div class="more-info"> &nbsp;  <!-- to make the line even. lol. -->
-				Want to know more about me? See my full experience
-				<a href="#">here<i class="bi bi-caret-right"></i></a>
-				</div>
+                        <div class="row mb-3">
+                            <div class="col-8 d-flex align-items-center">
+                                <img src="Assets/Images/companies/psi-logo.png" class="company-logo">
+                                <div>
+                                    <p class="company-name">PACKET SYSTEMS INDONESIA</p>
+                                    <h3 class="position-title">SR. AI TRANSFORMATION CONSULTANT</h3>
+                                </div>
+                            </div>
+                            <div class="col-4 text-end">
+                                <span class="date ms-auto d-none d-md-inline">JULY 2024 - PRESENT</span>
+                                <span class="small-date d-lg-none me-2">JULY 2024 - PRESENT</span>
+                            </div>
+                        </div>
+                        <p class="description">Focused on delivering AI-driven solutions that leverage Azure technologies to drive organizational growth. Developed proprietary AI products, including CrampasAI, and implemented Digital Twin solutions to integrate physical and digital systems seamlessly. Specializing in niche, high-impact strategies, combining innovation with tailored approaches to meet diverse business needs.</p>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="grain"></div>
+
+                        <div class="row mb-3">
+                            <div class="col-8 d-flex align-items-center">
+                                <img src="Assets/Images/companies/psi-logo.png" class="company-logo">
+                                <div>
+                                    <p class="company-name">PACKET SYSTEMS INDONESIA</p>
+                                    <h3 class="position-title">SR. DEVSECOPS CONSULTANT</h3>
+                                </div>
+                            </div>
+                            <div class="col-4 text-end">
+                                <span class="date ms-auto d-none d-md-inline">JUNE 2023 - PRESENT</span>
+                                <span class="small-date d-lg-none me-2">JUNE 2023 - PRESENT</span>
+                            </div>
+                        </div>
+                        <p class="description">Expert in integrating development, security, and operations to deliver secure software solutions. Skilled in embedding security across all stages of the software lifecycle and collaborating with diverse teams to ensure efficiency. Proficient with tools like DynamicApps, Fortify, HashiCorp, and CI/CD platforms, with strong expertise in Microsoft Azure for cloud and AI solutions.
+                        </p>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="grain"></div>
+
+                        <div class="row mb-3">
+                            <div class="col-8 d-flex align-items-center">
+                                <img src="Assets/Images/companies/xurya-logo.png" class="company-logo">
+                                <div>
+                                    <p class="company-name">XURYA DAYA INDONESIA</p>
+                                    <h3 class="position-title">SR. DEVSECOPS SPECIALIST</h3>
+                                </div>
+                            </div>
+                            <div class="col-4 text-end">
+                                <span class="date ms-auto d-none d-md-inline">FEB 2023 - JUNE 2023</span>
+                                <span class="small-date d-lg-none me-2">FEB 2023 - JUNE 2023</span>
+                            </div>
+                        </div>
+                        <p class="description">Successfully improved SDLC efficiency and security through automation and deployment of advanced tools, progressing toward ISO 27001 certification. Led efforts to establish new code and system architecture standards, ensuring smooth execution without bottlenecks. Implemented multi-cloud solutions utilizing Google Cloud (Cloud Run, Cloud Functions, Anthos) and AWS, enabling disaster recovery and robust system performance.
+                        </p>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="grain"></div>
+
+                        <div class="row mb-3">
+                            <div class="col-8 d-flex align-items-center">
+                                <img src="Assets/Images/companies/xurya-logo.png" class="company-logo">
+                                <div>
+                                    <p class="company-name">XURYA DAYA INDONESIA</p>
+                                    <h3 class="position-title">DEVSECOPS SPECIALIST</h3>
+                                </div>
+                            </div>
+                            <div class="col-4 text-end">
+                                <span class="date ms-auto d-none d-md-inline">APR 2022 - FEB 2023</span>
+                                <span class="small-date d-lg-none me-2">APR 2022 - FEB 2023</span>
+                            </div>
+                        </div>
+                        <p class="description">Trusted by leadership to enhance security after excelling in a DevOps role. Spearheaded initiatives to strengthen Xurya’s security environment, with ISO 27001 standards as the target. Improved cloud security using tools like SonarQube and Snyk, while leveraging Istio for service mesh and Vault by HashiCorp for encrypted key management. Established environment isolation between development/UAT and production, and drove security awareness through team training programs.</p>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="grain"></div>
+
+                        <div class="row mb-3">
+                            <div class="col-8 d-flex align-items-center">
+                                <img src="Assets/Images/companies/xurya-logo.png" class="company-logo">
+                                <div>
+                                    <p class="company-name">XURYA DAYA INDONESIA</p>
+                                    <h3 class="position-title">DEVOPS SPECIALIST</h3>
+                                </div>
+                            </div>
+                            <div class="col-4 text-end">
+                                <span class="date ms-auto d-none d-md-inline">FEB 2022 - APR 2022</span>
+                                <span class="small-date d-lg-none me-2">FEB 2022 - APR 2022</span>
+                            </div>
+                        </div>
+                        <p class="description">Implemented and deployed new standards to optimize SDLC workflows, emphasizing CI/CD automation via GitLab. Designed Grafana dashboards to streamline developer troubleshooting and log tracing, complemented by an integrated alerting system with Slack for enhanced ChatOps efficiency. Leveraged tools such as SonarQube, Terraform, Chef, and Puppet to maintain and enhance the overall DevOps lifecycle.</p>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="grain"></div>
+
+                        <div class="row mb-3">
+                            <div class="col-8 d-flex align-items-center">
+                                <img src="Assets/Images/companies/admf-logo.png" href="https://adira.co.id" class="company-logo">
+                                <div>
+                                    <p class="company-name">ADIRA FINANCE</p>
+                                    <h3 class="position-title">DEVOPS SPECIALIST</h3>
+                                </div>
+                            </div>
+                            <div class="col-4 text-end">
+                                <span class="date ms-auto d-none d-md-inline">MAR 2021 - MAR 2022</span>
+                                <span class="small-date d-lg-none me-2">MAR 2021 - MAR 2022</span>
+                            </div>
+                        </div>
+                        <p class="description">Focused on cloud computing while leading four teams across diverse projects. Managed on-premise architectures using Windows Server and RedHat, integrating tools like IIS, Wireshark, Amanda, and Defrag for optimized workflows. Transitioned key platforms to Google Cloud and Alibaba Cloud, utilizing Kubernetes for containerized applications and Jenkins with integrations like SonarQube, Snyk, and Consul for CI/CD pipelines. Developed advanced monitoring solutions with Grafana, Kibana, Datadog, and New Relic tailored to project needs. Initiated a personal project to build a remote QA system using OpenSTF, enhancing leadership, communication, and project management skills.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- End of the Header (Home) Section -->
 
 
-			<div class="hyperlinks">
-				<ul>
-					<a href="https://twitter.com/drevsecops/" aria-label="Twitter">
-						<i class="bi bi-twitter" style="font-size: 1rem; color: gray;" alt="Twitter"></i></a> &nbsp;
-					<a href="https://instagram.com/dre.kurnia/" aria-label="Instagram">
-						<i class="bi bi-instagram" style="font-size: 1rem; color: gray;" alt="Instagram"></i></a> &nbsp;
-					<a href="https://github.com/andrekurnia" aria-label="GitHub">
-						<i class="bi bi-github" style="font-size: 1rem; color: gray;" alt="GitHub"></i></a> &nbsp;
-					<a href="https://open.spotify.com/user/liemhy?si=j5yKRrFnT_Glhr3ltJWfYQ" aria-label="Spotify">
-						<i class="bi bi-wifi" style="font-size: 1.1rem; color: gray;" alt="Spotify"></i></a> &nbsp;
-					<a href="https://linkedin.com/in/drekurnia/" aria-label="LinkedIn">
-						<i class="bi bi-linkedin" style="font-size: 1rem; color: gray;" alt="LinkedIn"></i></a> &nbsp;
-					<a href="mailto:hello@andrekurnia.com" aria-label="Email">
-						<i class="bi bi-envelope-open" style="font-size: 1rem; color: gray;" alt="Email"></i></a>
-				</ul>
-			</div>
-					<div class="footnote">
-						Video by <a href="http://beautifuldestinations.com">Beautiful Destinations.</a>
-					</div>
-				</ul>
-			</div>
-		</div>
-	</div>
-</div>
+        <!-- Publicly Speaking Section : DONE! -->
+        <section id="publicspeaking" class="portfolio">
+            <div class="container">
+                <div class="hero-section">
+                    <div class="row align-items-center">
+                        <div class="col-lg-6">
+                            <h1 id="text-work">Publicly Speaking</h1>
+                        </div>
+                        <div class="col-lg-6">
+                            <span class="section-label">Open for Collaboration!</span><br>
+                            <p class="description">
+                                Sharing Insights, Sparking Ideas, Ready for the Next Mic Drop!
+                            </p>
+                        </div>
+                    </div>
+                </div>
 
-<script>
-	document.addEventListener("DOMContentLoaded", function (event) {
-		type();
-		movingBackgroundImage();
-	});
-</script>
+                <div class="row portfolio-grid">
 
-<script type="text/javascript" src="assets/js/heading.js">
-</script>
+                    <div class="col-md-6 portfolio-card">
+                        <div class="media">
+                            <img src="Assets/Images/public-speaking/it-today.webp" alt="IT Today" class="portfolio-image">
+                        </div>
+                        <div class="card-overlay">
+                            <h2 class="project-title">IT Today</h2>
+                            <div class="project-details">
+                                <span>IPB University</span>
+                                <span>Cybersecurity in Cloud Architecture</span>
+                                <span>2022</span>
+                            </div>
+                        </div>
+                    </div>
 
+                    <div class="col-md-6 portfolio-card">
+                        <div class="media">
+                            <img src="Assets/Images/public-speaking/guardian-summit.webp" alt="Education Project"
+                                class="portfolio-image">
+                        </div>
+                        <div class="card-overlay">
+                            <h2 class="project-title">Defender Summit</h2>
+                            <div class="project-details">
+                                <span>SINARMASLAND</span>
+                                <span>DevSecOps, Automation & Collaboration</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- End of the Public Speaking Section -->
+
+
+        <!-- About Me : DONE! -->
+        <section id="about" class="about">
+            <div class="container">
+                <div class="row mb-4">
+                    <div class="col-md-8">
+                        <h1 id="text-about">ABOUT ME</h1>
+                        <h5 class="subtitle">DevSecOps & AI Transformation Consultant at Packet Systems Indonesia</h5>
+                    </div>
+                    <div class="col-md-4 text-md-end">
+                        <span class="section-label">Consult with me!</span><br>
+                    </div>
+                </div>
+
+                <div class="row g-5">
+                    <div class="col-md-6 mb-4 mb-md-0">
+                        <img src="Assets/Images/andrekurnia-profile.jpg" alt="Profile Image" class="profile-image">
+                        <a href="Assets/Images/andrekurnia.pdf" class="download-resume"
+                            download="KishanModhuCV">Download Curriculum Vitae</a>
+
+                        <span class="social-links">
+                            <a href="https://github.com/andrekurnia" class="social-icon" aria-label="GitHub"
+                                target="_blank"><img src="Assets/Images/Icons/github.svg" alt="GitHub"></a>
+                            <a href="https://www.linkedin.com/in/drekurnia" class="social-icon"
+                                aria-label="LinkedIn" target="_blank"><img src="Assets/Images/Icons/linkedin.svg"
+                                    alt="LinkedIn"></a>
+                            <a href="https://www.x.com/drevsecops" class="social-icon" aria-label="X"
+                                target="_blank"><img src="Assets/Images/Icons/x.svg" alt="X"></a>
+                        </span>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-5">
+                            <h2 class="section-title">All About Andre (And Why I Do What I Do)</h2>
+                            <p>
+                                I bring innovative solutions and security-focused strategies to every project. With expertise in Kubernetes, Azure, and CI/CD automation, I deliver efficient and scalable software systems. I'm passionate about leveraging cutting-edge technologies, driving digital transformation, and creating tailored strategies that solve complex challenges while ensuring robust security.
+                            </p>
+                        </div>
+
+                        <div class="mb-5">
+                            <h2 class="section-title">Proof I Know What I’m Doing (Certificates)</h2>
+                            <div class="achievement-item">
+                                <a href="" target="_blank" class="text-white">Google Cloud specialization for Cloud Architect</a>
+                                <span>2022</span>
+                            </div>
+                            <div class="achievement-item">
+                                <a href="" target="_blank" class="text-white">Google Cloud specialization for Cloud Engineering</a>
+                                <span>2022</span>
+                            </div>
+                            <div class="achievement-item">
+                                <a href="" target="_blank" class="text-white">Google Cloud specialization for DevOps & SRE</a>
+                                <span>2023</span>
+                            </div>
+                            <div class="achievement-item">
+                                <a href="" target="_blank" class="text-white">Microsot Azure : OpenAI</a>
+                                <span>2025</span>
+                            </div>
+                            <div class="achievement-item">
+                                <a href="" target="_blank" class="text-white">Microsoft Azure : Cloud Architect</a>
+                                <span>2025</span>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- End of the About Me Section -->
+
+
+
+        <!-- Platform Experiences : DONE! -->
+        <section id="tech-stacks" class="marquee-stacks">
+            <div class="container">
+                <div class="marquee">
+                    <div class="marquee-content">
+                        <img src="Assets/Images/stack-logos/jenkins.svg" alt="Jenkins Logo" class="logo" />
+                        <img src="Assets/Images/stack-logos/hashicorp-vault.svg" alt="Hashicorp Vault Logo" class="logo" />
+                        <img src="Assets/Images/stack-logos/hashicorp-terraform.svg" alt="Hashicorp Terraform" class="logo" />
+                        <img src="Assets/Images/stack-logos/kubernetes.svg" alt="JavaScript Logo" class="logo" />
+                        <img src="Assets/Images/stack-logos/alibaba-cloud.svg" alt="Alibaba Cloud Logo" class="logo" />
+                        <img src="Assets/Images/stack-logos/google-cloud.svg" alt="Google Cloud Logo" class="logo" />
+                        <img src="Assets/Images/stack-logos/aws-cloud.svg" alt="Amazon Web Services Logo" class="logo" />
+                        <img src="Assets/Images/stack-logos/azure-cloud.svg" alt="Microsoft Azure Logo" class="logo" />
+                        <img src="Assets/Images/stack-logos/linux.svg" alt="Linux Logo" class="logo" />
+                        <img src="Assets/Images/stack-logos/windows-server.svg" alt="Windows Server Logo" class="logo" />
+                    </div>
+                    <div class="marquee-content">
+                        <img src="Assets/Images/stack-logos/hashicorp-consul.svg" alt="Hashicorp Consul Logo" class="logo" />
+                        <img src="Assets/Images/stack-logos/datadog.svg" alt="Datadog Logo" class="logo" />
+                        <img src="Assets/Images/stack-logos/grafana.svg" alt="Grafana Logo" class="logo" />
+                        <img src="Assets/Images/stack-logos/new-relic.svg" alt="New Relic Logo" class="logo" />
+                        <img src="Assets/Images/stack-logos/snyk.svg" alt="Snyk Logo" class="logo" />
+                        <img src="Assets/Images/stack-logos/metabase.svg" alt="Metabase Logo" class="logo" />
+                        <img src="Assets/Images/stack-logos/puppet.svg" alt="Puppet Logo" class="logo" />
+                        <img src="Assets/Images/stack-logos/microfocus.svg" alt="Micro Focus Logo" class="logo" />
+                        <img src="Assets/Images/stack-logos/elastic.svg" alt="Elasticsearch Logo" class="logo" />
+                        <img src="Assets/Images/stack-logos/kibana.svg" alt="Kibana Logo" class="logo" />
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- End of the Platform Experience Section -->
+
+
+
+        <!-- Tech Stacks : DONE! -->
+        <section class="stacks">
+            <div class="container stack-section">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <h1 id="text-stack" class="stack-header">Preferred<br>Tech Stack</h1>
+                        <p class="subtitle">Stacks I Can’t Live Without (But Promise Not to Brag Too Much) :)</p>
+                    </div>
+                    <span class="section-label">My Best Guess</span>
+
+                </div>
+
+                <div class="stack-item">
+                    <div class="d-flex mb-3">
+                        <img src="Assets/Images/stack-logos/docker.svg" alt="Docker" class="tool-logo">
+                        <div>
+                            <h3 class="tool-name">Docker</h3>
+                            <p class="tool-category">Container platform</p>
+                        </div>
+                        <span class="tool-percentage ms-auto">94%</span>
+                    </div>
+                    <p class="description">Docker is the cornerstone of modern cloud environments. It's everyone's ticket to seamless containerization, scalable solutions, and efficient workflows. In the cloud, Docker isn't optional—it's essential.</p>
+                </div>
+
+                <div class="stack-item">
+                    <div class="d-flex mb-3">
+                        <img src="Assets/Images/stack-logos/python.svg" alt="Python" class="tool-logo">
+                        <div>
+                            <h3 class="tool-name">Python</h3>
+                            <p class="tool-category">Programming Language</p>
+                        </div>
+                        <span class="tool-percentage ms-auto">91%</span>
+                    </div>
+                    <p class="description">Python is the lifeblood of modern AI solutions, powering everything from groundbreaking deep learning models to agile data analysis tools. Its simplicity, vast libraries like TensorFlow and PyTorch, and active community make it indispensable for delivering cutting-edge performance in AI. If you're working in AI today, Python isn't just a skill—it's the language of innovation.</p>
+                </div>
+
+                <div class="stack-item">
+                    <div class="d-flex mb-3">
+                        <img src="Assets/Images/stack-logos/golang.svg" alt="Css" class="tool-logo">
+                        <div>
+                            <h3 class="tool-name">Golang</h3>
+                            <p class="tool-category">Programming Language</p>
+                        </div>
+                        <span class="tool-percentage ms-auto">89%</span>
+                    </div>
+                    <p class="description">Go is the ultimate choice for building high-performance, scalable applications. With its lightning-fast execution, minimalistic syntax, and ability to handle concurrent tasks efficiently, Go is perfect for universal use cases—from web development to real-time data processing and cloud-native solutions. It’s a language designed to keep your projects running at peak performance.</p>
+                </div>
+
+                <div class="stack-item">
+                    <div class="d-flex mb-3">
+                        <img src="Assets/Images/stack-logos/rust.svg" alt="Rust" class="tool-logo">
+                        <div>
+                            <h3 class="tool-name">Rust</h3>
+                            <p class="tool-category">Programming Language</p>
+                        </div>
+                        <span class="tool-percentage ms-auto">76%</span>
+                    </div>
+                    <p class="description">Rust is the powerhouse programming language for building reliable, fast, and memory-efficient software. With its focus on safety and concurrency, Rust eliminates common programming pitfalls like data races and null pointer exceptions. Whether you're developing system-level applications, web servers, or game engines, Rust's performance and robust design make it the go-to choice for modern, high-stakes projects.</p>
+                </div>
+
+                <div class="stack-items">
+                    <div class="stack-item">
+                        <div class="d-flex mb-3">
+                            <img src="Assets/Images/stack-logos/mongodb.svg" alt="MongoDB" class="tool-logo">
+                            <div>
+                                <h3 class="tool-name">MongoDB</h3>
+                                <p class="tool-category">Database</p>
+                            </div>
+                            <span class="tool-percentage ms-auto">81%</span>
+                        </div>
+                        <p class="description">MongoDB is the go-to solution for modern applications that demand flexibility, scalability, and performance. Whether you're managing complex data structures or building responsive web and mobile apps, MongoDB's schema-less design and powerful querying capabilities make it perfect for a wide range of use cases. It adapts seamlessly to any industry, ensuring your data management stays as dynamic as your goals.</p>
+                    </div>
+
+                    <div class="stack-item">
+                        <div class="d-flex mb-3">
+                            <img src="Assets/Images/stack-logos/postgresql.svg" alt="postgresql" class="tool-logo">
+                            <div>
+                                <h3 class="tool-name">postgresql</h3>
+                                <p class="tool-category">Database</p>
+                            </div>
+                            <span class="tool-percentage ms-auto">72%</span>
+                        </div>
+                        <p class="description">PostgreSQL is the gold standard for reliable and high-performance relational databases. Known for its versatility, robust feature set, and exceptional scalability, PostgreSQL excels in handling complex queries, transactional workloads, and real-time analytics. Whether you're building web apps, enterprise software, or data-intensive solutions, PostgreSQL's consistency and extensibility make it a universal choice for modern applications.</p>
+                    </div>
+
+                    <div class="stack-item">
+                        <div class="d-flex mb-3">
+                            <img src="Assets/Images/stack-logos/javascript.svg" alt="JavaScript" class="tool-logo">
+                            <div>
+                                <h3 class="tool-name">JavaScript</h3>
+                                <p class="tool-category">Scripting Language</p>
+                            </div>
+                            <span class="tool-percentage ms-auto">50%</span>
+                        </div>
+                        <p class="description">JavaScript is the cornerstone of modern web development, powering dynamic and interactive user experiences across platforms. From front-end frameworks like React and Vue to back-end solutions with Node.js, JavaScript's versatility and performance make it the universal language of the web. Whether you're building responsive apps or scalable APIs, JavaScript is essential for crafting seamless, cutting-edge solutions.</p>
+                    </div>
+
+
+
+                    <div class="stack-item">
+                        <div class="d-flex mb-3">
+                            <img src="Assets/Images/stack-logos/yaml.svg" alt="YAML" class="tool-logo">
+                            <div>
+                                <h3 class="tool-name">YAML</h3>
+                                <p class="tool-category">Scripting Language</p>
+                            </div>
+                            <span class="tool-percentage ms-auto">85%</span>
+                        </div>
+                        <p class="description">YAML is the go-to format for simplifying configuration files and data serialization. Its human-readable syntax and flexibility make it ideal for defining infrastructure as code, setting up CI/CD pipelines, or managing complex software configurations. Whether you're working with Kubernetes, Docker, or automation scripts, YAML keeps your workflows efficient, organized, and easy to maintain.</p>
+                    </div>
+
+
+
+
+                </div>
+            </div>
+        </section>
+        <!-- End of the Tech Stacks Section -->
+
+    </main>
+
+
+    <!-- Footer Section : DONE! --> 
+    <footer id="footer" class="footer">
+        <div class="container">
+            <div class="footer-section">
+                <div class="container p-0">
+                    <div class="row footer-row justify-content-between align-items-center">
+                        <div class="col-auto">
+                            <div class="footer-text">© 2025 DESIGN</div>
+                        </div>
+                        <div class="col-auto">
+                            <div class="footer-text">Jakarta, Indonesia</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- End of the Footer Section -->
+
+
+
+
+
+
+
+    <!-- jquery js  -->
+    <script src="Assets/js/jquery.js"></script>
+
+    <!-- BOOTSTRAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.min.js"
+        integrity="sha512-ykZ1QQr0Jy/4ZkvKuqWn4iF3lqPZyij9iRv6sGqLRdTPkY69YX6+7wvVGmsdBbiIfN/8OdsI7HABjvEok6ZopQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <script src="https://unpkg.com/split-type"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+
+    <script src="Assets/js/navbar.js"></script>
+    <script src="Assets/js/service-section.js"></script>
+    <script src="Assets/js/testimonial.js"></script>
+    <script src="Assets/js/app.js"></script>
 </body>
+
 </html>
