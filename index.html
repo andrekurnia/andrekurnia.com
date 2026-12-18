@@ -1,586 +1,657 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <link rel="icon" type="image/x-icon" href="Assets/Images/ak-favicon.png">
-    <script type="application/ld+json">
-        {
-            "@context": "https://schema.org",
-            "@type": "Person",
-            "name": "Andre Kurnia",
-            "url": "https://andrekurnia.com",
-            "sameAs": [
-              "https://www.linkedin.com/in/drekurnia/",
-              "https://x.com/drevsecops"
-            ],
-            "jobTitle": "Senior AI Transformation and DevSecOps Consultant"
-          }
-          
-  </script>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="msapplication-TileImage" content="https://devkishan.vercel.app/Assets/Images/thumbnail.jpg">
-    <meta name="description" content="Andre Kurnia specializes in AI transformation, offering AI-driven solutions and consulting expertise in business development, secure software development, and DevSecOps practices. His work focuses on leveraging Azure solutions and multi-cloud architectures, including Kubernetes and containerization, to drive innovation and efficiency. He has developed proprietary AI products like CrampasAI and implemented Digital Twin solutions to bridge physical and digital systems. He also excels in CI/CD automation, cloud security enhancements, and ISO 27001 compliance. His experience spans monitoring and alerting systems, advanced data analytics, and service mesh integrations like Istio, as well as encrypted key management tools. With a proven track record in leadership, team collaboration, and developing remote QA systems, Andre combines technical expertise with strategic solutions tailored to organizational needs.">
-    <meta name="keywords" content="Andre Kurnia, AI Transformation Consultant, Senior DevSecOps Specialist, Business Development Expert, AI-Driven Solutions, CrampasAI Development, Digital Twin Solutions, Cloud Computing Specialist, Azure Solutions, Multi-Cloud Architectures, Kubernetes and Containerization, CI/CD Automation, Secure Software Development, ISO 27001 Compliance, Cloud Security Enhancements, Service Mesh with Istio, Encrypted Key Management, Monitoring and Alerting Systems, Remote QA Systems, Leadership and Team Collaboration, DevOps Life Cycle, Advanced Data Analytics, Proprietary AI Products.">
-    <meta property="og:title" content="Andre Kurnia: Innovating AI Consultant, DevSecOps Expert, and Cloud Solutions Specialist for the Future">
-    <meta property="og:description" content="Andre Kurnia, a specialist in AI Transformation and DevSecOps, delivers innovative AI-driven solutions, cloud computing strategies, and secure software development. Known for creating CrampasAI, implementing Digital Twin technologies, and leveraging Azure and multi-cloud platforms to drive impactful results.">
-    <meta property="og:image:type" content="image/jpg">
-    <meta property="og:url" content="https://andrekurnia.com">
-
-    <title>Andre Kurnia</title>
-
-    <!-- Library : Bootstrap -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"
-        integrity="sha512-jnSuA4Ss2PkkikSOLtYs8BlYIeeIK1h99ty4YfvRPAlzr377vr3CXDb7sb7eEEBYjDtcYj+AjBH3FLv5uSJuXg=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-
-    <!-- Library : Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Bruno+Ace+SC&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
-        rel="stylesheet">
-
-
-    <!-- Library : Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
-        integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-
-    <!-- CSS Connection -->
-    <link rel="stylesheet" href="Assets/css/style.css">
-    <link rel="stylesheet" href="Assets/css/navbar.css">
-    <link rel="stylesheet" href="Assets/css/responsive.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0b">
+  <title>Andre Kurnia — Data &amp; AI Solution Architect at EasternStack.AI</title>
+  <meta name="description" content="Andre Kurnia — Data &amp; AI Solution Architect at EasternStack.AI in Jakarta. I design AI applications and the cloud platforms beneath them — focused on WEAST, Huawei Cloud and Alibaba Cloud, with a DevSecOps foundation and 50+ AI and cloud proof-of-concept initiatives. Scroll through a 3D typographic introduction, then explore the dashboard.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0a0b'/%3E%3Ctext x='32' y='43' font-family='Arial,Helvetica,sans-serif' font-size='27' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EAK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
 </head>
+<body>
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><i class="cursor-caret"></i><span class="cursor-tag" id="cursorTag"></span></div>
+  <i class="cursor-ring" id="cursorRing" aria-hidden="true"></i>
 
-<!-- bg-video class is used to set the video background -->
-<body id="fullsingle" class="bumper-page bg-video"> 
-    <div id="bodyTop"><img src="Assets/Images/Icons/chevron-up.svg" alt=""></div>
-    <div class="cursor"></div>
+  <header class="chrome">
+    <span class="mark"><i class="dot" aria-hidden="true"></i><span id="locCity">Jakarta, Indonesia</span><time id="locTime">02:20 PM</time></span>
+    <span class="role">Data &amp; AI · Cloud · Infrastructure</span>
+  </header>
 
-<!-- Navigation Bar : On Progress /// -->
-    <header id="nav-bar">
-        <div class="container">
-            <nav class="brand-time" style="display: flex; align-content: center;">
-                <div class="row" style="align-items: center; align-content: center;">
-                    <div class="col-6 col-lg-3">
-                        <a href="#home"><img src="Assets/Images/andrekurnia-split.png" alt=""
-                                style="width: 30%;">
-                            </a>
-                        </div>
-                    <div class="col-lg-3">
-                        <p>Location: </p>
-                        <p id="location"></p>
-                        <p id="time"></p>
-                    </div>
-                    <div class="col-lg-3" style="text-align: right;">
-                        <a class="nav-item text-white" href="#experience" style="margin-left: 4rem;">Experiences</a>
-                        <a class="nav-item ms-4 text-white" href="#tech-stacks">Tech Stacks</a>
-                        
-                    </div>
-                </div>
-            </nav>
-        </div>
+  <!-- multilingual glitch greeting over the opening phrase -->
+  <div class="glitch" id="glitch" aria-hidden="true">
+    <span class="glitch-t g-ghost" id="gGhost"></span>
+    <span class="glitch-t g-main" id="gMain"></span>
+  </div>
+
+  <div class="hud" aria-hidden="true">
+    <div class="hud-hint" id="hudHint">
+      <span class="for-mouse">Scroll to dive in</span>
+      <span class="for-touch">Swipe up to dive in</span>
+      <i class="chev" aria-hidden="true"></i>
+    </div>
+  </div>
+
+  <p class="sr-only">Hi there! I’m Andre Kurnia — call me Dre. Architecting secure cloud foundations. Designing and building useful AI experiences. 6+ years shaping systems from idea to impact. Step into my world — then continue to the dashboard.</p>
+
+  <!-- Static fallback for reduced motion / no WebGL -->
+  <section id="flat" aria-label="Introduction"></section>
+
+  <!-- dashboard boot overlay -->
+  <div class="boot" id="boot" aria-hidden="true">
+    <span class="boot-meta">AK. — Index / 2026</span>
+    <div class="boot-mid"><span class="boot-word" id="bootWord">HALLO</span></div>
+    <div class="boot-foot"><span>Loading index</span><span class="boot-pct" id="bootPct">000</span></div>
+    <i class="boot-line" id="bootLine" aria-hidden="true"></i>
+  </div>
+
+  <!-- fixed section rail -->
+  <nav class="d-rail" aria-label="Section index">
+    <a href="#d-overview" data-rail="d-overview"><span>01 — What I do</span><i></i></a>
+    <a href="#d-expertise" data-rail="d-expertise"><span>02 — Expertise</span><i></i></a>
+    <a href="#d-experience" data-rail="d-experience"><span>03 — Experience</span><i></i></a>
+    <a href="#d-stack" data-rail="d-stack"><span>04 — Stack</span><i></i></a>
+    <a href="#d-proof" data-rail="d-proof"><span>05 — Proof</span><i></i></a>
+    <a href="#d-contact" data-rail="d-contact"><span>06 — Contact</span><i></i></a>
+  </nav>
+
+  <!-- easter egg -->
+  <div class="egg" id="egg" role="dialog" aria-label="Confidential" hidden>
+    <div class="egg-card">
+      <div class="egg-top"><span>Access granted</span><button type="button" class="egg-x" id="eggX">[ close ]</button></div>
+      <h3>Nothing confidential here.</h3>
+      <p>Just 6+ years of shipping AI, cloud &amp; infrastructure — and a soft spot for clean pipelines.</p>
+      <ul>
+        <li><span>Now</span>EasternStack.AI — Data &amp; AI Solution Architect</li>
+        <li><span>Today</span>WEAST · Huawei Cloud · Alibaba Cloud</li>
+        <li><span>Focus</span>Data &amp; AI · Cloud · Infrastructure</li>
+        <li><span>Secret</span>The best architecture is the one that ships.</li>
+      </ul>
+      <div class="egg-foot">
+        <span>Tell no one. Or tell everyone —</span>
+        <a href="mailto:hello@andrekurnia.com">hello@andrekurnia.com</a>
+      </div>
+      <button type="button" class="btn-dark" id="eggClose">Close <span aria-hidden="true">✕</span></button>
+    </div>
+  </div>
+
+  <!-- ================= Dashboard ================= -->
+  <section id="dashboard" aria-label="Dashboard" inert>
+    <header class="dash-bar">
+      <span class="dash-logo">AK<i>.</i></span>
+      <span class="dash-bar-label">Index — 2026</span>
+      <nav class="dash-nav" aria-label="Dashboard sections">
+        <a href="#d-overview">What I do</a>
+        <a href="#d-expertise">Expertise</a>
+        <a href="#d-experience">Experience</a>
+        <a href="#d-stack">Stack</a>
+        <a href="#d-proof">Proof</a>
+        <a href="#d-contact">Contact</a>
+      </nav>
+      <button type="button" class="pill only-gl" id="btnBack">↑ Back to intro</button>
+      <i class="dash-prog" id="dashProg" aria-hidden="true"></i>
     </header>
-<!-- End of the Navigation Bar -->
 
-    <main>
-
-        <!-- Header (Home) Section : DONE! -->
-        <section id="home" class="home">
-            <div class="bumper-background">
-                <video class="video" muted autoplay loop playsinline src="Assets/videos/background.webm"></video>
+    <div class="d-wrap">
+      <section class="d-hero" id="dash-top">
+        <canvas class="d-hero-field" id="heroField" aria-hidden="true" data-parallax="0.1"></canvas>
+        <div class="d-hero-main">
+          <div class="d-hero-top h-an" style="--hd:80ms">
+            <p class="d-kicker"><i class="pulse" aria-hidden="true"></i><span data-scramble>Currently at EasternStack.AI — Data &amp; AI Solution Architect</span></p>
+            <span class="d-hero-loc">Jakarta, ID — 6.2088° S / 106.8456° E</span>
+          </div>
+          <h1 class="d-title" aria-label="Andre Kurnia." data-parallax="0.045">
+            <span class="d-title-row"><span class="d-title-line" data-split>ANDRE</span></span>
+            <span class="d-title-row"><span class="d-title-line" data-split>KURNIA<i class="acc">.</i></span></span>
+          </h1>
+          <div class="d-role-line h-an" style="--hd:520ms">
+            <span class="d-role-static">I build</span>
+            <span class="d-role-slot"><span class="d-role-word" id="roleWord">AI applications</span></span>
+            <span class="d-role-rest">that ship.</span>
+          </div>
+          <div class="d-hero-bot">
+            <p class="d-sub h-an" style="--hd:600ms">Data &amp; AI Solution Architect at EasternStack.AI (ICS Group) in Jakarta. I design AI applications and the cloud platforms beneath them — and in my current role I focus on WEAST, Huawei Cloud and Alibaba Cloud.</p>
+            <div class="d-cta-row h-an" style="--hd:700ms">
+              <a class="btn-dark" href="mailto:hello@andrekurnia.com" data-magnet data-cursor="Say hi ↗">Get in touch <span aria-hidden="true">↗</span></a>
+              <a class="btn-ghost" href="#d-experience" data-magnet>See experience <span aria-hidden="true">↓</span></a>
             </div>
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-6">
-                        <a href=#home>
-                        <img src="Assets/Images/andrekurnia.png" alt="" style="mix-blend-mode: screen;">
-                        </a>
-                        <div class="rotating-text">
-                            <h1>Consulting</h1>
-                            <p>
-                                <span class="word w-1">AI-Driven Solution</span>
-                                <span class="word w-2">DevSecOps</span>
-                                <span class="word w-3">Business Development</span>
-                                <span class="word w-4">Digital-Twin</span>
-                            </p>
-                        </div>
-                    </div>
-                </div>
-                </div>
-                <div class="scroll-indicator">
-                    <svg width="30" height="30" viewBox="0 0 30 30">
-                        <path d="M15 5v20M7 17l8 8 8-8" stroke="#fff" fill="none" stroke-width="2" />
-                    </svg>
-                </div>
-            </div>
-        </section>
-        <!-- End of the Header (Home) Section -->
-
-        
-        <!-- Experience Section : DONE! -->
-        <section id="experience" class="experience">
-            <div class="container experience-section">
-                <div class="d-flex justify-content-between align-items-start">
-                    <div>
-                        <h1 id="text-experience">MY EXPERIENCE</h1>
-                        <p class="subtitle"> SHOWCASING MY DELIGHTFUL MIX OF TRIAL, ERROR, AND OCCASIONAL BRILLIANCE!</p>
-                    </div>
-                    <span class="section-label">2020 - present</span>
-                </div>
-
-                <div class="experience-items">
-                    <div class="blob blob1"></div>
-                    <div class="blob blob2"></div>
-                    <div class="blob blob3"></div>
-                    <div class="blob blob5"></div>
-                    <div class="blob blob6"></div>
-                    <div class="experience-item">
-                        <div class="grain"></div>
-
-                        <div class="row mb-3">
-                            <div class="col-8 d-flex align-items-center">
-                                <img src="Assets/Images/companies/psi-logo.png" class="company-logo">
-                                <div>
-                                    <p class="company-name">PACKET SYSTEMS INDONESIA</p>
-                                    <h3 class="position-title">SR. AI TRANSFORMATION CONSULTANT</h3>
-                                </div>
-                            </div>
-                            <div class="col-4 text-end">
-                                <span class="date ms-auto d-none d-md-inline">JULY 2024 - PRESENT</span>
-                                <span class="small-date d-lg-none me-2">JULY 2024 - PRESENT</span>
-                            </div>
-                        </div>
-                        <p class="description">Focused on delivering AI-driven solutions that leverage Azure technologies to drive organizational growth. Developed proprietary AI products, including CrampasAI, and implemented Digital Twin solutions to integrate physical and digital systems seamlessly. Specializing in niche, high-impact strategies, combining innovation with tailored approaches to meet diverse business needs.</p>
-                    </div>
-
-                    <div class="experience-item">
-                        <div class="grain"></div>
-
-                        <div class="row mb-3">
-                            <div class="col-8 d-flex align-items-center">
-                                <img src="Assets/Images/companies/psi-logo.png" class="company-logo">
-                                <div>
-                                    <p class="company-name">PACKET SYSTEMS INDONESIA</p>
-                                    <h3 class="position-title">SR. DEVSECOPS CONSULTANT</h3>
-                                </div>
-                            </div>
-                            <div class="col-4 text-end">
-                                <span class="date ms-auto d-none d-md-inline">JUNE 2023 - PRESENT</span>
-                                <span class="small-date d-lg-none me-2">JUNE 2023 - PRESENT</span>
-                            </div>
-                        </div>
-                        <p class="description">Expert in integrating development, security, and operations to deliver secure software solutions. Skilled in embedding security across all stages of the software lifecycle and collaborating with diverse teams to ensure efficiency. Proficient with tools like DynamicApps, Fortify, HashiCorp, and CI/CD platforms, with strong expertise in Microsoft Azure for cloud and AI solutions.
-                        </p>
-                    </div>
-
-                    <div class="experience-item">
-                        <div class="grain"></div>
-
-                        <div class="row mb-3">
-                            <div class="col-8 d-flex align-items-center">
-                                <img src="Assets/Images/companies/xurya-logo.png" class="company-logo">
-                                <div>
-                                    <p class="company-name">XURYA DAYA INDONESIA</p>
-                                    <h3 class="position-title">SR. DEVSECOPS SPECIALIST</h3>
-                                </div>
-                            </div>
-                            <div class="col-4 text-end">
-                                <span class="date ms-auto d-none d-md-inline">FEB 2023 - JUNE 2023</span>
-                                <span class="small-date d-lg-none me-2">FEB 2023 - JUNE 2023</span>
-                            </div>
-                        </div>
-                        <p class="description">Successfully improved SDLC efficiency and security through automation and deployment of advanced tools, progressing toward ISO 27001 certification. Led efforts to establish new code and system architecture standards, ensuring smooth execution without bottlenecks. Implemented multi-cloud solutions utilizing Google Cloud (Cloud Run, Cloud Functions, Anthos) and AWS, enabling disaster recovery and robust system performance.
-                        </p>
-                    </div>
-
-                    <div class="experience-item">
-                        <div class="grain"></div>
-
-                        <div class="row mb-3">
-                            <div class="col-8 d-flex align-items-center">
-                                <img src="Assets/Images/companies/xurya-logo.png" class="company-logo">
-                                <div>
-                                    <p class="company-name">XURYA DAYA INDONESIA</p>
-                                    <h3 class="position-title">DEVSECOPS SPECIALIST</h3>
-                                </div>
-                            </div>
-                            <div class="col-4 text-end">
-                                <span class="date ms-auto d-none d-md-inline">APR 2022 - FEB 2023</span>
-                                <span class="small-date d-lg-none me-2">APR 2022 - FEB 2023</span>
-                            </div>
-                        </div>
-                        <p class="description">Trusted by leadership to enhance security after excelling in a DevOps role. Spearheaded initiatives to strengthen Xurya’s security environment, with ISO 27001 standards as the target. Improved cloud security using tools like SonarQube and Snyk, while leveraging Istio for service mesh and Vault by HashiCorp for encrypted key management. Established environment isolation between development/UAT and production, and drove security awareness through team training programs.</p>
-                    </div>
-
-                    <div class="experience-item">
-                        <div class="grain"></div>
-
-                        <div class="row mb-3">
-                            <div class="col-8 d-flex align-items-center">
-                                <img src="Assets/Images/companies/xurya-logo.png" class="company-logo">
-                                <div>
-                                    <p class="company-name">XURYA DAYA INDONESIA</p>
-                                    <h3 class="position-title">DEVOPS SPECIALIST</h3>
-                                </div>
-                            </div>
-                            <div class="col-4 text-end">
-                                <span class="date ms-auto d-none d-md-inline">FEB 2022 - APR 2022</span>
-                                <span class="small-date d-lg-none me-2">FEB 2022 - APR 2022</span>
-                            </div>
-                        </div>
-                        <p class="description">Implemented and deployed new standards to optimize SDLC workflows, emphasizing CI/CD automation via GitLab. Designed Grafana dashboards to streamline developer troubleshooting and log tracing, complemented by an integrated alerting system with Slack for enhanced ChatOps efficiency. Leveraged tools such as SonarQube, Terraform, Chef, and Puppet to maintain and enhance the overall DevOps lifecycle.</p>
-                    </div>
-
-                    <div class="experience-item">
-                        <div class="grain"></div>
-
-                        <div class="row mb-3">
-                            <div class="col-8 d-flex align-items-center">
-                                <img src="Assets/Images/companies/admf-logo.png" href="https://adira.co.id" class="company-logo">
-                                <div>
-                                    <p class="company-name">ADIRA FINANCE</p>
-                                    <h3 class="position-title">DEVOPS SPECIALIST</h3>
-                                </div>
-                            </div>
-                            <div class="col-4 text-end">
-                                <span class="date ms-auto d-none d-md-inline">MAR 2021 - MAR 2022</span>
-                                <span class="small-date d-lg-none me-2">MAR 2021 - MAR 2022</span>
-                            </div>
-                        </div>
-                        <p class="description">Focused on cloud computing while leading four teams across diverse projects. Managed on-premise architectures using Windows Server and RedHat, integrating tools like IIS, Wireshark, Amanda, and Defrag for optimized workflows. Transitioned key platforms to Google Cloud and Alibaba Cloud, utilizing Kubernetes for containerized applications and Jenkins with integrations like SonarQube, Snyk, and Consul for CI/CD pipelines. Developed advanced monitoring solutions with Grafana, Kibana, Datadog, and New Relic tailored to project needs. Initiated a personal project to build a remote QA system using OpenSTF, enhancing leadership, communication, and project management skills.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- End of the Header (Home) Section -->
-
-
-        <!-- Publicly Speaking Section : DONE! -->
-        <section id="publicspeaking" class="portfolio">
-            <div class="container">
-                <div class="hero-section">
-                    <div class="row align-items-center">
-                        <div class="col-lg-6">
-                            <h1 id="text-work">Publicly Speaking</h1>
-                        </div>
-                        <div class="col-lg-6">
-                            <span class="section-label">Open for Collaboration!</span><br>
-                            <p class="description">
-                                Sharing Insights, Sparking Ideas, Ready for the Next Mic Drop!
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="row portfolio-grid">
-
-                    <div class="col-md-6 portfolio-card">
-                        <div class="media">
-                            <img src="Assets/Images/public-speaking/it-today.webp" alt="IT Today" class="portfolio-image">
-                        </div>
-                        <div class="card-overlay">
-                            <h2 class="project-title">IT Today</h2>
-                            <div class="project-details">
-                                <span>IPB University</span>
-                                <span>Cybersecurity in Cloud Architecture</span>
-                                <span>2022</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-md-6 portfolio-card">
-                        <div class="media">
-                            <img src="Assets/Images/public-speaking/guardian-summit.webp" alt="Education Project"
-                                class="portfolio-image">
-                        </div>
-                        <div class="card-overlay">
-                            <h2 class="project-title">Defender Summit</h2>
-                            <div class="project-details">
-                                <span>SINARMASLAND</span>
-                                <span>DevSecOps, Automation & Collaboration</span>
-                                <span>2024</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- End of the Public Speaking Section -->
-
-
-        <!-- About Me : DONE! -->
-        <section id="about" class="about">
-            <div class="container">
-                <div class="row mb-4">
-                    <div class="col-md-8">
-                        <h1 id="text-about">ABOUT ME</h1>
-                        <h5 class="subtitle">DevSecOps & AI Transformation Consultant at Packet Systems Indonesia</h5>
-                    </div>
-                    <div class="col-md-4 text-md-end">
-                        <span class="section-label">Consult with me!</span><br>
-                    </div>
-                </div>
-
-                <div class="row g-5">
-                    <div class="col-md-6 mb-4 mb-md-0">
-                        <img src="Assets/Images/andrekurnia-profile.jpg" alt="Profile Image" class="profile-image">
-                        <a href="Assets/Images/andrekurnia.pdf" class="download-resume"
-                            download="Andre Kurnia CV">Download Curriculum Vitae</a>
-
-                        <span class="social-links">
-                            <a href="https://github.com/andrekurnia" class="social-icon" aria-label="GitHub"
-                                target="_blank"><img src="Assets/Images/Icons/github.svg" alt="GitHub"></a>
-                            <a href="https://www.linkedin.com/in/drekurnia" class="social-icon"
-                                aria-label="LinkedIn" target="_blank"><img src="Assets/Images/Icons/linkedin.svg"
-                                    alt="LinkedIn"></a>
-                            <a href="https://www.x.com/drevsecops" class="social-icon" aria-label="X"
-                                target="_blank"><img src="Assets/Images/Icons/x.svg" alt="X"></a>
-                        </span>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="mb-5">
-                            <h2 class="section-title">All About Andre (And Why I Do What I Do)</h2>
-                            <p>
-                                I bring innovative solutions and security-focused strategies to every project. With expertise in Kubernetes, Azure, and CI/CD automation, I deliver efficient and scalable software systems. I'm passionate about leveraging cutting-edge technologies, driving digital transformation, and creating tailored strategies that solve complex challenges while ensuring robust security.
-                            </p>
-                        </div>
-
-                        <div class="mb-5">
-                            <h2 class="section-title">Proof I Know What I’m Doing (Certificates)</h2>
-                            <div class="achievement-item">
-                                <a href="" target="_blank" class="text-white">Google Cloud specialization for Cloud Architect</a>
-                                <span>2022</span>
-                            </div>
-                            <div class="achievement-item">
-                                <a href="" target="_blank" class="text-white">Google Cloud specialization for Cloud Engineering</a>
-                                <span>2022</span>
-                            </div>
-                            <div class="achievement-item">
-                                <a href="" target="_blank" class="text-white">Google Cloud specialization for DevOps & SRE</a>
-                                <span>2023</span>
-                            </div>
-                            <div class="achievement-item">
-                                <a href="" target="_blank" class="text-white">Microsot Azure : OpenAI</a>
-                                <span>2025</span>
-                            </div>
-                            <div class="achievement-item">
-                                <a href="" target="_blank" class="text-white">Microsoft Azure : Cloud Architect</a>
-                                <span>2025</span>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- End of the About Me Section -->
-
-
-
-        <!-- Platform Experiences : DONE! -->
-        <section id="tech-stacks" class="marquee-stacks">
-            <div class="container">
-                <div class="marquee">
-                    <div class="marquee-content">
-                        <img src="Assets/Images/stack-logos/jenkins.svg" alt="Jenkins Logo" class="logo" />
-                        <img src="Assets/Images/stack-logos/hashicorp-vault.svg" alt="Hashicorp Vault Logo" class="logo" />
-                        <img src="Assets/Images/stack-logos/hashicorp-terraform.svg" alt="Hashicorp Terraform" class="logo" />
-                        <img src="Assets/Images/stack-logos/kubernetes.svg" alt="JavaScript Logo" class="logo" />
-                        <img src="Assets/Images/stack-logos/alibaba-cloud.svg" alt="Alibaba Cloud Logo" class="logo" />
-                        <img src="Assets/Images/stack-logos/google-cloud.svg" alt="Google Cloud Logo" class="logo" />
-                        <img src="Assets/Images/stack-logos/aws-cloud.svg" alt="Amazon Web Services Logo" class="logo" />
-                        <img src="Assets/Images/stack-logos/azure-cloud.svg" alt="Microsoft Azure Logo" class="logo" />
-                        <img src="Assets/Images/stack-logos/linux.svg" alt="Linux Logo" class="logo" />
-                        <img src="Assets/Images/stack-logos/windows-server.svg" alt="Windows Server Logo" class="logo" />
-                    </div>
-                    <div class="marquee-content">
-                        <img src="Assets/Images/stack-logos/hashicorp-consul.svg" alt="Hashicorp Consul Logo" class="logo" />
-                        <img src="Assets/Images/stack-logos/datadog.svg" alt="Datadog Logo" class="logo" />
-                        <img src="Assets/Images/stack-logos/grafana.svg" alt="Grafana Logo" class="logo" />
-                        <img src="Assets/Images/stack-logos/new-relic.svg" alt="New Relic Logo" class="logo" />
-                        <img src="Assets/Images/stack-logos/snyk.svg" alt="Snyk Logo" class="logo" />
-                        <img src="Assets/Images/stack-logos/metabase.svg" alt="Metabase Logo" class="logo" />
-                        <img src="Assets/Images/stack-logos/puppet.svg" alt="Puppet Logo" class="logo" />
-                        <img src="Assets/Images/stack-logos/microfocus.svg" alt="Micro Focus Logo" class="logo" />
-                        <img src="Assets/Images/stack-logos/elastic.svg" alt="Elasticsearch Logo" class="logo" />
-                        <img src="Assets/Images/stack-logos/kibana.svg" alt="Kibana Logo" class="logo" />
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- End of the Platform Experience Section -->
-
-
-
-        <!-- Tech Stacks : DONE! -->
-        <section class="stacks">
-            <div class="container stack-section">
-                <div class="d-flex justify-content-between align-items-start">
-                    <div>
-                        <h1 id="text-stack" class="stack-header">Preferred<br>Tech Stack</h1>
-                        <p class="subtitle">Stacks I Can’t Live Without (But Promise Not to Brag Too Much) :)</p>
-                    </div>
-                    <span class="section-label">My Best Guess</span>
-
-                </div>
-
-                <div class="stack-item">
-                    <div class="d-flex mb-3">
-                        <img src="Assets/Images/stack-logos/docker.svg" alt="Docker" class="tool-logo">
-                        <div>
-                            <h3 class="tool-name">Docker</h3>
-                            <p class="tool-category">Container platform</p>
-                        </div>
-                        <span class="tool-percentage ms-auto">94%</span>
-                    </div>
-                    <p class="description">Docker is the cornerstone of modern cloud environments. It's everyone's ticket to seamless containerization, scalable solutions, and efficient workflows. In the cloud, Docker isn't optional—it's essential.</p>
-                </div>
-
-                <div class="stack-item">
-                    <div class="d-flex mb-3">
-                        <img src="Assets/Images/stack-logos/python.svg" alt="Python" class="tool-logo">
-                        <div>
-                            <h3 class="tool-name">Python</h3>
-                            <p class="tool-category">Programming Language</p>
-                        </div>
-                        <span class="tool-percentage ms-auto">91%</span>
-                    </div>
-                    <p class="description">Python is the lifeblood of modern AI solutions, powering everything from groundbreaking deep learning models to agile data analysis tools. Its simplicity, vast libraries like TensorFlow and PyTorch, and active community make it indispensable for delivering cutting-edge performance in AI. If you're working in AI today, Python isn't just a skill—it's the language of innovation.</p>
-                </div>
-
-                <div class="stack-item">
-                    <div class="d-flex mb-3">
-                        <img src="Assets/Images/stack-logos/golang.svg" alt="Css" class="tool-logo">
-                        <div>
-                            <h3 class="tool-name">Golang</h3>
-                            <p class="tool-category">Programming Language</p>
-                        </div>
-                        <span class="tool-percentage ms-auto">89%</span>
-                    </div>
-                    <p class="description">Go is the ultimate choice for building high-performance, scalable applications. With its lightning-fast execution, minimalistic syntax, and ability to handle concurrent tasks efficiently, Go is perfect for universal use cases—from web development to real-time data processing and cloud-native solutions. It’s a language designed to keep your projects running at peak performance.</p>
-                </div>
-
-                <div class="stack-item">
-                    <div class="d-flex mb-3">
-                        <img src="Assets/Images/stack-logos/rust.svg" alt="Rust" class="tool-logo">
-                        <div>
-                            <h3 class="tool-name">Rust</h3>
-                            <p class="tool-category">Programming Language</p>
-                        </div>
-                        <span class="tool-percentage ms-auto">76%</span>
-                    </div>
-                    <p class="description">Rust is the powerhouse programming language for building reliable, fast, and memory-efficient software. With its focus on safety and concurrency, Rust eliminates common programming pitfalls like data races and null pointer exceptions. Whether you're developing system-level applications, web servers, or game engines, Rust's performance and robust design make it the go-to choice for modern, high-stakes projects.</p>
-                </div>
-
-                <div class="stack-items">
-                    <div class="stack-item">
-                        <div class="d-flex mb-3">
-                            <img src="Assets/Images/stack-logos/mongodb.svg" alt="MongoDB" class="tool-logo">
-                            <div>
-                                <h3 class="tool-name">MongoDB</h3>
-                                <p class="tool-category">Database</p>
-                            </div>
-                            <span class="tool-percentage ms-auto">81%</span>
-                        </div>
-                        <p class="description">MongoDB is the go-to solution for modern applications that demand flexibility, scalability, and performance. Whether you're managing complex data structures or building responsive web and mobile apps, MongoDB's schema-less design and powerful querying capabilities make it perfect for a wide range of use cases. It adapts seamlessly to any industry, ensuring your data management stays as dynamic as your goals.</p>
-                    </div>
-
-                    <div class="stack-item">
-                        <div class="d-flex mb-3">
-                            <img src="Assets/Images/stack-logos/postgresql.svg" alt="postgresql" class="tool-logo">
-                            <div>
-                                <h3 class="tool-name">postgresql</h3>
-                                <p class="tool-category">Database</p>
-                            </div>
-                            <span class="tool-percentage ms-auto">72%</span>
-                        </div>
-                        <p class="description">PostgreSQL is the gold standard for reliable and high-performance relational databases. Known for its versatility, robust feature set, and exceptional scalability, PostgreSQL excels in handling complex queries, transactional workloads, and real-time analytics. Whether you're building web apps, enterprise software, or data-intensive solutions, PostgreSQL's consistency and extensibility make it a universal choice for modern applications.</p>
-                    </div>
-
-                    <div class="stack-item">
-                        <div class="d-flex mb-3">
-                            <img src="Assets/Images/stack-logos/javascript.svg" alt="JavaScript" class="tool-logo">
-                            <div>
-                                <h3 class="tool-name">JavaScript</h3>
-                                <p class="tool-category">Scripting Language</p>
-                            </div>
-                            <span class="tool-percentage ms-auto">50%</span>
-                        </div>
-                        <p class="description">JavaScript is the cornerstone of modern web development, powering dynamic and interactive user experiences across platforms. From front-end frameworks like React and Vue to back-end solutions with Node.js, JavaScript's versatility and performance make it the universal language of the web. Whether you're building responsive apps or scalable APIs, JavaScript is essential for crafting seamless, cutting-edge solutions.</p>
-                    </div>
-
-
-
-                    <div class="stack-item">
-                        <div class="d-flex mb-3">
-                            <img src="Assets/Images/stack-logos/yaml.svg" alt="YAML" class="tool-logo">
-                            <div>
-                                <h3 class="tool-name">YAML</h3>
-                                <p class="tool-category">Scripting Language</p>
-                            </div>
-                            <span class="tool-percentage ms-auto">85%</span>
-                        </div>
-                        <p class="description">YAML is the go-to format for simplifying configuration files and data serialization. Its human-readable syntax and flexibility make it ideal for defining infrastructure as code, setting up CI/CD pipelines, or managing complex software configurations. Whether you're working with Kubernetes, Docker, or automation scripts, YAML keeps your workflows efficient, organized, and easy to maintain.</p>
-                    </div>
-
-
-
-
-                </div>
-            </div>
-        </section>
-        <!-- End of the Tech Stacks Section -->
-
-    </main>
-
-
-    <!-- Footer Section : DONE! --> 
-    <footer id="footer" class="footer">
-        <div class="container">
-            <div class="footer-section">
-                <div class="container p-0">
-                    <div class="row footer-row justify-content-between align-items-center">
-                        <div class="col-auto">
-                            <div class="footer-text">© 2025 DESIGN</div>
-                        </div>
-                        <div class="col-auto">
-                            <div class="footer-text">Jakarta, Indonesia</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+          </div>
+          <div class="d-hero-meta h-an" style="--hd:820ms">
+            <span>Scroll to explore</span>
+            <i class="d-scroll-cue" aria-hidden="true"></i>
+            <span class="d-hero-avail"><i class="pulse" aria-hidden="true"></i>Open for select collaborations</span>
+          </div>
         </div>
-    </footer>
-    <!-- End of the Footer Section -->
+      </section>
 
+      <div class="d-stats rv">
+        <div class="stat"><b>6<span class="plus">+</span></b><span>Years experience</span></div>
+        <div class="stat"><b>50<span class="plus">+</span></b><span>AI &amp; cloud PoCs</span></div>
+        <div class="stat"><b>09</b><span>Certifications</span></div>
+        <div class="stat"><b>06</b><span>Public talks</span></div>
+      </div>
+    </div>
 
+    <!-- linear tickers -->
+    <div class="d-marquee" aria-hidden="true">
+      <div class="marquee mq-dark">
+        <div class="mq-track">
+          <div class="mq-group">
+            <span>AI Transformation</span><i>✦</i><span>Cloud Infrastructure</span><i>✦</i><span>DevSecOps</span><i>✦</i><span>WEAST</span><i>✦</i><span>Huawei Cloud</span><i>✦</i><span>Alibaba Cloud</span><i>✦</i><span>GPU Infrastructure</span><i>✦</i><span>Kubernetes</span><i>✦</i><span>CI/CD Automation</span><i>✦</i><span>ISO 27001</span><i>✦</i>
+          </div>
+          <div class="mq-group">
+            <span>AI Transformation</span><i>✦</i><span>Cloud Infrastructure</span><i>✦</i><span>DevSecOps</span><i>✦</i><span>WEAST</span><i>✦</i><span>Huawei Cloud</span><i>✦</i><span>Alibaba Cloud</span><i>✦</i><span>GPU Infrastructure</span><i>✦</i><span>Kubernetes</span><i>✦</i><span>CI/CD Automation</span><i>✦</i><span>ISO 27001</span><i>✦</i>
+          </div>
+        </div>
+      </div>
+      <div class="marquee mq-light">
+        <div class="mq-track rev">
+          <div class="mq-group">
+            <span>Jakarta, Indonesia</span><i>·</i><span>6.2088° S / 106.8456° E</span><i>·</i><span>Open for collaboration</span><i>·</i><span>Building since 2020</span><i>·</i>
+          </div>
+          <div class="mq-group">
+            <span>Jakarta, Indonesia</span><i>·</i><span>6.2088° S / 106.8456° E</span><i>·</i><span>Open for collaboration</span><i>·</i><span>Building since 2020</span><i>·</i>
+          </div>
+        </div>
+      </div>
+    </div>
 
+    <div class="d-wrap">
+      <!-- 01 Overview -->
+      <section class="d-sec" id="d-overview">
+        <div class="d-ghost-clip" aria-hidden="true"><span class="d-ghost" data-parallax="0.12">01</span></div>
+        <div class="d-sec-head rv"><span class="d-sec-idx">01</span><span class="d-sec-tag" data-scramble>What I do</span></div>
+        <h2 class="d-stmt rv">I turn complex enterprises into AI-ready, cloud-native systems.</h2>
+        <p class="d-lead rv">My focus is AI, cloud and infrastructure — designing AI applications and the platforms beneath them, and staying close enough to the stack that it actually ships. In my current role at EasternStack.AI (ICS Group), that means WEAST, Huawei Cloud and Alibaba Cloud.</p>
+        <div class="d-about rv">
+          <div class="d-about-head">
+            <span class="d-label" data-scramble>Profile</span>
+            <a class="d-about-src" href="https://www.linkedin.com/in/drekurnia/" target="_blank" rel="noopener" data-cursor="Open LinkedIn ↗">LinkedIn ↗</a>
+          </div>
+          <div class="d-about-body">
+            <p>Solution Architect and AI Transformation Consultant with a strong foundation in DevSecOps, automation, and enterprise platform architecture. Skilled in architecting scalable cloud-native solutions and enabling organizations to modernize applications, integrate AI capabilities, and build resilient technology platforms — bringing a holistic perspective across enterprise, startup, and system integrator ecosystems.</p>
+            <p>Proven track record in leading enterprise Cloud &amp; AI initiatives from early-stage experimentation and proof-of-concept validation to production deployment and organizational adoption. Adept at advising executives, guiding cross-functional teams, and translating complex technologies into scalable business solutions.</p>
+          </div>
+        </div>
+        <div class="d-o-grid">
+          <article class="o-card rv" data-tilt="3">
+            <span class="o-n">01</span>
+            <span class="d-label">AI Applications</span>
+            <p>Building and deploying enterprise AI — from CrampasAI at Packet Systems to adoption strategies that create real impact. Today I help bring <a href="https://easternstack.ai/" target="_blank" rel="noopener">WEAST</a>, EasternStack’s agentic AI platform, to market.</p>
+          </article>
+          <article class="o-card rv" data-tilt="3">
+            <span class="o-n">02</span>
+            <span class="d-label">Cloud</span>
+            <p>Architecture, migration, costing, security and high availability for enterprise workloads — focused on Huawei Cloud and Alibaba Cloud today, with BytePlus Cloud, Azure, GCP and AWS in the toolkit.</p>
+          </article>
+          <article class="o-card rv" data-tilt="3">
+            <span class="o-n">03</span>
+            <span class="d-label">Infrastructure</span>
+            <p>GPU infrastructure planning, Kubernetes, IaC and CI/CD — compute, storage and networking designed for scale, resilience and efficient cost.</p>
+          </article>
+          <article class="o-card rv" data-tilt="3">
+            <span class="o-n">04</span>
+            <span class="d-label">DevSecOps</span>
+            <p>Security embedded across the whole software lifecycle — automation, code and architecture standards, and a clear path to ISO 27001.</p>
+          </article>
+        </div>
+      </section>
 
+      <!-- WEAST — an EasternStack product -->
+      <section class="d-feature rv" aria-label="WEAST — an EasternStack product" data-spot>
+        <div class="d-feature-in">
+          <div class="d-feature-head">
+            <span class="d-label" data-scramble>An EasternStack product</span>
+            <span class="d-label" data-scramble>Agentic AI platform / 2026</span>
+          </div>
+          <div class="d-feature-body">
+            <div class="d-feature-copy">
+              <a class="d-feature-title" href="https://easternstack.ai/" target="_blank" rel="noopener" data-cursor="Open easternstack.ai ↗" aria-label="WEAST — an EasternStack product — open easternstack.ai">
+                <span>WEAST</span><i aria-hidden="true">✳</i>
+              </a>
+              <p class="d-feature-tag">Where enterprise AI becomes real work.</p>
+              <p class="d-feature-desc">WEAST is EasternStack’s enterprise agentic AI platform — build, run and govern AI workflows across your people, systems and data, on any cloud, private or on-prem. It belongs to EasternStack (ICS Compute); I help create it and bring it to market.</p>
+              <dl class="d-feature-own">
+                <div><dt>Product</dt><dd><a href="https://easternstack.ai/" target="_blank" rel="noopener" data-cursor="Open easternstack.ai ↗">WEAST</a></dd></div>
+                <div><dt>Owner</dt><dd>EasternStack (ICS Compute)</dd></div>
+                <div><dt>My part</dt><dd>Marketing &amp; go-to-market</dd></div>
+              </dl>
+              <div class="d-feature-chips">
+                <span class="f-chip">Agent Studio</span><span class="f-chip">Agent Runtime</span><span class="f-chip">Document Intelligence</span><span class="f-chip">Approvals &amp; run traces</span><span class="f-chip">Model-agnostic</span><span class="f-chip">Open API</span>
+              </div>
+              <div class="d-cta-row">
+                <a class="btn-lime" href="https://easternstack.ai/" target="_blank" rel="noopener" data-magnet data-cursor="Open WEAST ↗">Explore WEAST <span aria-hidden="true">↗</span></a>
+                <a class="btn-line" href="https://easternstack.ai/" target="_blank" rel="noopener" data-magnet data-cursor="easternstack.ai ↗">easternstack.ai <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+            <div class="d-feature-aux" aria-hidden="true">
+              <i class="d-feature-ring"></i>
+              <span class="d-feature-star">✳</span>
+              <div class="d-feature-rows">
+                <span><b>01</b>Agents that act</span>
+                <span><b>02</b>Governed runs</span>
+                <span><b>03</b>Your cloud, your rules</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
+      <!-- 02 Expertise -->
+      <section class="d-sec" id="d-expertise">
+        <div class="d-ghost-clip" aria-hidden="true"><span class="d-ghost" data-parallax="0.12">02</span></div>
+        <div class="d-sec-head rv"><span class="d-sec-idx">02</span><span class="d-sec-tag" data-scramble>Expertise</span></div>
+        <h2 class="d-stmt rv">AI, cloud and infrastructure — engineered to be safe to ship.</h2>
+        <div class="d-cap-pin">
+          <div class="d-cap-sticky">
+            <div class="d-cap-track">
+              <article class="cap rv">
+                <span class="cap-n">01</span>
+                <h3>AI Transformation</h3>
+                <p>Designing AI applications and adoption roadmaps — currently on WEAST, EasternStack’s agentic AI platform, plus model-agnostic architectures and proofs of concept that move from demo to production.</p>
+                <ul class="cap-tags"><li>Agentic platforms</li><li>Adoption roadmaps</li><li>Model-agnostic</li><li>PoC → production</li></ul>
+              </article>
+              <article class="cap rv">
+                <span class="cap-n">02</span>
+                <h3>Cloud Consulting</h3>
+                <p>Architecting, migrating and optimising enterprise workloads — focused on Huawei Cloud and Alibaba Cloud today, with additional depth across BytePlus Cloud, Azure, GCP and AWS.</p>
+                <ul class="cap-tags"><li>Huawei Cloud</li><li>Alibaba Cloud</li><li>Migration</li><li>Costing</li><li>High availability</li></ul>
+              </article>
+              <article class="cap rv">
+                <span class="cap-n">03</span>
+                <h3>Infrastructure &amp; Automation</h3>
+                <p>GPU infrastructure planning, Kubernetes, Terraform and CI/CD — scalable, cost-efficient foundations that hold up in production.</p>
+                <ul class="cap-tags"><li>GPU planning</li><li>Kubernetes</li><li>Terraform</li><li>CI/CD</li></ul>
+              </article>
+              <article class="cap rv">
+                <span class="cap-n">04</span>
+                <h3>DevSecOps &amp; Observability</h3>
+                <p>Embedding security into every stage of the SDLC — SonarQube, Snyk, Fortify, Vault, Istio and Prisma Cloud — with monitoring that keeps teams ahead of incidents.</p>
+                <ul class="cap-tags"><li>ISO 27001</li><li>SDLC security</li><li>Vault</li><li>Istio</li><li>Observability</li></ul>
+              </article>
+            </div>
+            <div class="d-cap-hud" aria-hidden="true">
+              <span class="d-cap-cur">01</span><span class="d-cap-of">/ 04</span>
+              <i class="d-cap-line"><b></b></i>
+            </div>
+          </div>
+        </div>
+      </section>
 
+      <!-- 03 Experience -->
+      <section class="d-sec" id="d-experience">
+        <div class="d-ghost-clip" aria-hidden="true"><span class="d-ghost" data-parallax="0.12">03</span></div>
+        <div class="d-sec-head rv"><span class="d-sec-idx">03</span><span class="d-sec-tag" data-scramble>Experience</span></div>
+        <h2 class="d-stmt rv">From DevOps roots to AI, cloud and infrastructure.</h2>
+        <div class="d-xp-list">
+          <i class="d-xp-line" aria-hidden="true"></i>
+          <article class="xp rv">
+            <span class="xp-when">Dec 2026 — Present</span>
+            <div>
+              <h3>Data &amp; AI Solution Architect</h3>
+              <span class="xp-co">EasternStack.AI (ICS Group) · <a href="https://easternstack.ai/" target="_blank" rel="noopener">easternstack.ai ↗</a></span>
+              <p>Focused on AI, cloud and infrastructure: helping bring <a href="https://easternstack.ai/" target="_blank" rel="noopener">WEAST</a>, EasternStack’s agentic AI platform, to market, and designing Huawei Cloud and Alibaba Cloud solutions for enterprise clients.</p>
+            </div>
+          </article>
+          <article class="xp rv">
+            <span class="xp-when">Aug 2025 — Nov 2026</span>
+            <div>
+              <h3>Sr. AI &amp; Cloud Solution Architect</h3>
+              <span class="xp-co">Indo Internet</span>
+              <p>Designed end-to-end AI and cloud solutions on BytePlus Cloud — compute, networking, storage, database, security and AI/ML platforms — advising enterprises on AI adoption, GPU infrastructure planning, large-scale data processing and cost-efficient, highly available architectures. Led 50+ AI and cloud proof-of-concept initiatives, guiding enterprises from experimentation to production deployment while supporting solution design, presales strategy and executive advisory.</p>
+            </div>
+          </article>
+          <article class="xp rv">
+            <span class="xp-when">Sep 2023 — Sep 2025</span>
+            <div>
+              <h3>Sr. Application &amp; AI Transformation Consultant</h3>
+              <span class="xp-co">Packet Systems Indonesia</span>
+              <p>Led enterprise AI transformation through the CrampasAI platform — supporting 30+ AI PoCs and multiple enterprise tenders — and delivered Indonesia’s first smart building digital twin platform with Sinarmas Land (TwinWorX by eMagic): IoT integration, AI automation and data-driven insights.</p>
+            </div>
+          </article>
+          <article class="xp rv">
+            <span class="xp-when">Jun 2023 — Sep 2025</span>
+            <div>
+              <h3>Sr. DevSecOps Consultant</h3>
+              <span class="xp-co">Packet Systems Indonesia</span>
+              <p>Automated DevSecOps workflows across Red Hat OpenShift and Atlassian environments, integrated Fortify security testing into Jenkins and Bamboo pipelines, and delivered F5 WAAP, Prisma Cloud, HashiCorp Vault &amp; Terraform, AppDynamics and ThousandEyes. Led 10+ DevSecOps proof-of-concept projects to validate enterprise adoption.</p>
+            </div>
+          </article>
+          <article class="xp rv">
+            <span class="xp-when">Feb 2023 — Jul 2023</span>
+            <div>
+              <h3>Sr. DevSecOps Specialist</h3>
+              <span class="xp-co">Xurya Daya Indonesia</span>
+              <p>Drove SDLC security and ISO 27001 readiness, set code and architecture standards, and built on GCP Cloud Run, Cloud Functions, Cloud Build and Anthos — with AWS for multi-cloud disaster recovery.</p>
+            </div>
+          </article>
+          <article class="xp rv">
+            <span class="xp-when">Apr 2022 — Feb 2023</span>
+            <div>
+              <h3>DevSecOps Specialist</h3>
+              <span class="xp-co">Xurya Daya Indonesia</span>
+              <p>Rolled out SonarQube, Snyk, Istio and Vault, isolated development and UAT environments from production, and led security training across engineering teams.</p>
+            </div>
+          </article>
+          <article class="xp rv">
+            <span class="xp-when">Feb 2022 — Apr 2022</span>
+            <div>
+              <h3>DevOps Specialist</h3>
+              <span class="xp-co">Xurya Daya Indonesia</span>
+              <p>Built GitLab CI/CD pipelines and Grafana dashboards, wired Slack alerting through ChatOps, and managed infrastructure with Terraform, Chef and Puppet.</p>
+            </div>
+          </article>
+          <article class="xp rv">
+            <span class="xp-when">Mar 2021 — Mar 2022</span>
+            <div>
+              <h3>Section Head of DevOps Specialist</h3>
+              <span class="xp-co">Adira Finance</span>
+              <p>Led four teams across on-prem Windows Server and RedHat estates and cloud platforms in GCP and Alibaba Cloud — Docker and Kubernetes delivery, Jenkins CI/CD with SonarQube and Snyk, Consul service mesh, Grafana, Kibana, Datadog and New Relic monitoring, and an OpenSTF remote QA device farm.</p>
+            </div>
+          </article>
+          <article class="xp rv">
+            <span class="xp-when">Dec 2020 — Mar 2021</span>
+            <div>
+              <h3>Digital Engineering &amp; Architecture (Intern)</h3>
+              <span class="xp-co">Adira Finance</span>
+              <p>Built a machine learning project in Python with AutoML and Google Cloud Vision — approved by the Board of Directors as a production-ready project.</p>
+            </div>
+          </article>
+          <article class="xp rv">
+            <span class="xp-when">Sep 2020 — Nov 2020</span>
+            <div>
+              <h3>Blue Ocean Project (Intern)</h3>
+              <span class="xp-co">Adira Finance</span>
+              <p>Partnered with Prasetiya Mulya University to pitch five AI, ML and automation ideas to the CEO and Board — four of five were approved for the following year.</p>
+            </div>
+          </article>
+          <article class="xp rv">
+            <span class="xp-when">Feb 2020 — Jul 2020</span>
+            <div>
+              <h3>IT Project Manager</h3>
+              <span class="xp-co">Pelita Harapan University</span>
+              <p>Built a task and project management system for the university — Microsoft Teams integration for meetings, and Notion for documentation, notes and tracking.</p>
+            </div>
+          </article>
+          <div class="xp-era rv"><span>Earlier chapters — media, production &amp; community</span><i aria-hidden="true"></i></div>
+          <article class="xp xp-early rv">
+            <span class="xp-when">Jan 2019 — Dec 2019</span>
+            <div>
+              <h3>Project Manager &amp; Video Producer</h3>
+              <span class="xp-co">Localin Indonesia</span>
+              <p>Started as a video producer at a community-service startup — pre-production, production and post-production — then took over a production team covering copywriting, photography, cinematography and editing.</p>
+            </div>
+          </article>
+          <article class="xp xp-early rv">
+            <span class="xp-when">Jan 2018 — Nov 2018</span>
+            <div>
+              <h3>Event Photographer</h3>
+              <span class="xp-co">Nicestlens Creative</span>
+              <p>Founded a creative work-group documenting weddings, engagements and corporate events — product launches, annual events and conferences.</p>
+            </div>
+          </article>
+          <article class="xp xp-early rv">
+            <span class="xp-when">May 2016 — Apr 2018</span>
+            <div>
+              <h3>Content Editor</h3>
+              <span class="xp-co">Beautiful Destinations</span>
+            </div>
+          </article>
+        </div>
+      </section>
 
-    <!-- jquery js  -->
-    <script src="Assets/js/jquery.js"></script>
+      <!-- 04 Stack -->
+      <section class="d-sec" id="d-stack">
+        <div class="d-ghost-clip" aria-hidden="true"><span class="d-ghost" data-parallax="0.12">04</span></div>
+        <div class="d-sec-head rv"><span class="d-sec-idx">04</span><span class="d-sec-tag" data-scramble>Toolkit</span></div>
+        <h2 class="d-stmt rv">Tools I can’t live without.</h2>
+        <div class="d-sk-grid">
+          <div class="d-skills">
+            <div class="skill rv" style="--v:94%;--d:0ms">
+              <div class="skill-top"><span class="skill-name">Docker</span><span class="skill-kind">Container platform</span><span class="skill-val">94%</span></div>
+              <i class="skill-bar"><b></b></i>
+            </div>
+            <div class="skill rv" style="--v:91%;--d:70ms">
+              <div class="skill-top"><span class="skill-name">Python</span><span class="skill-kind">Programming language</span><span class="skill-val">91%</span></div>
+              <i class="skill-bar"><b></b></i>
+            </div>
+            <div class="skill rv" style="--v:89%;--d:140ms">
+              <div class="skill-top"><span class="skill-name">Golang</span><span class="skill-kind">Programming language</span><span class="skill-val">89%</span></div>
+              <i class="skill-bar"><b></b></i>
+            </div>
+            <div class="skill rv" style="--v:85%;--d:210ms">
+              <div class="skill-top"><span class="skill-name">YAML</span><span class="skill-kind">IaC &amp; config</span><span class="skill-val">85%</span></div>
+              <i class="skill-bar"><b></b></i>
+            </div>
+            <div class="skill rv" style="--v:81%;--d:280ms">
+              <div class="skill-top"><span class="skill-name">MongoDB</span><span class="skill-kind">Database</span><span class="skill-val">81%</span></div>
+              <i class="skill-bar"><b></b></i>
+            </div>
+            <div class="skill rv" style="--v:76%;--d:350ms">
+              <div class="skill-top"><span class="skill-name">Rust</span><span class="skill-kind">Programming language</span><span class="skill-val">76%</span></div>
+              <i class="skill-bar"><b></b></i>
+            </div>
+            <div class="skill rv" style="--v:72%;--d:420ms">
+              <div class="skill-top"><span class="skill-name">PostgreSQL</span><span class="skill-kind">Database</span><span class="skill-val">72%</span></div>
+              <i class="skill-bar"><b></b></i>
+            </div>
+            <div class="skill rv" style="--v:50%;--d:490ms">
+              <div class="skill-top"><span class="skill-name">JavaScript</span><span class="skill-kind">Scripting</span><span class="skill-val">50%</span></div>
+              <i class="skill-bar"><b></b></i>
+            </div>
+          </div>
+          <aside class="d-extra rv">
+            <span class="d-label">Also fluent in</span>
+            <div class="d-stack">
+              <span class="chip acc">Huawei Cloud</span><span class="chip acc">Alibaba Cloud</span><span class="chip">BytePlus Cloud</span><span class="chip">Azure</span><span class="chip">GCP</span><span class="chip">AWS</span>
+              <span class="chip">Kubernetes</span><span class="chip">Docker</span><span class="chip">Terraform</span><span class="chip">Vault</span><span class="chip">Consul</span>
+              <span class="chip">Jenkins</span><span class="chip">GitLab CI/CD</span><span class="chip">Atlassian Bamboo</span><span class="chip">Red Hat OpenShift</span>
+              <span class="chip">SonarQube</span><span class="chip">Snyk</span><span class="chip">Fortify</span><span class="chip">Istio</span><span class="chip">Prisma Cloud</span><span class="chip">F5 WAAP</span>
+              <span class="chip">Grafana</span><span class="chip">Datadog</span><span class="chip">New Relic</span><span class="chip">Kibana</span><span class="chip">AppDynamics</span><span class="chip">ThousandEyes</span>
+              <span class="chip">Linux</span><span class="chip">Windows Server</span><span class="chip">OpenSTF</span><span class="chip">ChatOps</span>
+            </div>
+          </aside>
+        </div>
+      </section>
 
-    <!-- BOOTSTRAP -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.min.js"
-        integrity="sha512-ykZ1QQr0Jy/4ZkvKuqWn4iF3lqPZyij9iRv6sGqLRdTPkY69YX6+7wvVGmsdBbiIfN/8OdsI7HABjvEok6ZopQ=="
-        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+      <!-- 05 Proof -->
+      <section class="d-sec" id="d-proof">
+        <div class="d-ghost-clip" aria-hidden="true"><span class="d-ghost" data-parallax="0.12">05</span></div>
+        <div class="d-sec-head rv"><span class="d-sec-idx">05</span><span class="d-sec-tag" data-scramble>Proof</span></div>
+        <h2 class="d-stmt rv">Proof I know what I’m doing.</h2>
+        <div class="d-proof-grid">
+          <div class="d-proof-col rv">
+            <span class="d-label" data-scramble>Certifications — 09</span>
+            <ul class="d-list d-cert-list">
+              <li><span class="li-when">2024</span><span class="li-main">AI Business Leadership &amp; AI Prompting Essentials<span class="li-sub">Management &amp; Strategy Institute · ID 341768657, 341767916</span></span></li>
+              <li><span class="li-when">2024</span><span class="li-main">Business &amp; Project Management Essentials Certified<span class="li-sub">Management &amp; Strategy Institute · ID 342052423, 341768752</span></span></li>
+              <li><span class="li-when">2024</span><span class="li-main">Lean Six Sigma White Belt &amp; Problem Solving<span class="li-sub">Management &amp; Strategy Institute · ID 342051889, 341768524, 341768439</span></span></li>
+              <li><span class="li-when">2021</span><span class="li-main"><a href="https://www.coursera.org/account/accomplishments/specialization/certificate/RY8XAYS95MPV" target="_blank" rel="noopener">SRE and DevOps Engineer with Google Cloud Specialization</a><span class="li-sub">Google Cloud Facilitator Program · ID RY8XAYS95MPV</span></span></li>
+              <li><span class="li-when">2020</span><span class="li-main"><a href="https://www.coursera.org/account/accomplishments/certificate/ZKL3CKW49Q6W" target="_blank" rel="noopener">How Google Does Machine Learning</a><span class="li-sub">Google Cloud Facilitator Program · ID ZKL3CKW49Q6W</span></span></li>
+              <li><span class="li-when">2020</span><span class="li-main"><a href="https://www.coursera.org/account/accomplishments/specialization/certificate/RDH3G2CMX8EM" target="_blank" rel="noopener">Architecting with Google Compute Engine Specialization</a><span class="li-sub">Google Cloud Facilitator Program · ID RDH3G2CMX8EM</span></span></li>
+              <li><span class="li-when">2020</span><span class="li-main"><a href="https://www.coursera.org/account/accomplishments/specialization/certificate/K756A775MVRR" target="_blank" rel="noopener">Cloud Architecture with Google Cloud Specialization</a><span class="li-sub">Google Cloud Facilitator Program · ID K756A775MVRR</span></span></li>
+              <li><span class="li-when">2020</span><span class="li-main"><a href="https://www.coursera.org/account/accomplishments/specialization/certificate/ZLS2K9WWUB3T" target="_blank" rel="noopener">Cloud Engineering with Google Cloud Specialization</a><span class="li-sub">Google Cloud Facilitator Program · ID ZLS2K9WWUB3T</span></span></li>
+              <li><span class="li-when">2020</span><span class="li-main"><a href="https://www.qwiklabs.com/public_profiles/4997f6a0-50dc-4b59-80e6-3538b3c14874" target="_blank" rel="noopener">100 Labs with 9 Badges</a><span class="li-sub">Qwiklabs · hands-on Google Cloud labs</span></span></li>
+            </ul>
+            <div class="d-edu">
+              <span class="d-label" data-scramble>Education</span>
+              <p>Pelita Harapan University<span class="li-sub">Informatics — GPA 3.1</span></p>
+            </div>
+          </div>
+          <div class="d-proof-col rv">
+            <span class="d-label" data-scramble>Public speaking</span>
+            <ul class="d-list">
+              <li><span class="li-when">2025</span><span class="li-main">BytePlus AI &amp; Infra Annual Workshop<span class="li-sub">BytePlus products — from GPU to AI</span></span></li>
+              <li><span class="li-when">2025</span><span class="li-main">Universitas Indonesia Lecturers Workshop<span class="li-sub">Evolving Learning Methods with AI Technology</span></span></li>
+              <li><span class="li-when">2025</span><span class="li-main">Scalecon — Dewaweb<span class="li-sub">AI Adoption: From Models to Impact</span></span></li>
+              <li><span class="li-when">2024</span><span class="li-main">Eranyacloud Webinar<span class="li-sub">The Tech Infrastructure for Generative AI</span></span></li>
+              <li><span class="li-when">2024</span><span class="li-main">Guardian Summit — Sinarmas Land<span class="li-sub">Three Triads of Success in IT (DevSecOps)</span></span></li>
+              <li><span class="li-when">2022</span><span class="li-main">IT Today — IPB University<span class="li-sub">Cybersecurity in Cloud Oriented Architecture</span></span></li>
+            </ul>
+          </div>
+        </div>
 
-    <script src="https://unpkg.com/split-type"></script>
+        <div class="d-sub-sec d-orgs rv">
+          <div class="d-sub-head">
+            <span class="d-label" data-scramble>Organizations &amp; volunteering</span>
+            <span class="d-sub-note">Campus leadership — Pelita Harapan University · 2016 — 2018</span>
+          </div>
+          <ul class="d-list d-org-grid">
+            <li><span class="li-when">2018</span><span class="li-main">Youth Camp UPH 2018<span class="li-sub">Head of Content &amp; Media · May — Sep 2018</span></span></li>
+            <li><span class="li-when">2018</span><span class="li-main">Blockchain Potential Seminar 2018<span class="li-sub">Documentation · Jun 2018</span></span></li>
+            <li><span class="li-when">2018</span><span class="li-main">Ambassadors of UPH 2018<span class="li-sub">Head Coordinator — Documentation &amp; Media · Sep 2017 — Jun 2018</span></span></li>
+            <li><span class="li-when">2018</span><span class="li-main">Career Expo 2018<span class="li-sub">Multimedia, Documentation, Design &amp; Decoration · Oct 2017 — Mar 2018</span></span></li>
+            <li><span class="li-when">2017</span><span class="li-main">National Programming &amp; Logic Competition 2017<span class="li-sub">Liaison Officer · Sep 2017</span></span></li>
+            <li><span class="li-when">2017</span><span class="li-main">IPAD UPH Sports<span class="li-sub">Head of External Division · Aug 2016 — Jul 2017</span></span></li>
+            <li><span class="li-when">2017</span><span class="li-main">Week of Champions 2017<span class="li-sub">Media Division · Jan — Jun 2017</span></span></li>
+            <li><span class="li-when">2017</span><span class="li-main">Elefaith UPH 2017<span class="li-sub">Stage Manager · Nov 2016 — Apr 2017</span></span></li>
+          </ul>
+        </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+        <div class="d-sub-sec d-recs rv">
+          <div class="d-sub-head">
+            <span class="d-label" data-scramble>Recommendations</span>
+            <span class="d-sub-note">12 people have recommended Andre on <a href="https://www.linkedin.com/in/drekurnia/" target="_blank" rel="noopener">LinkedIn ↗</a></span>
+          </div>
+          <div class="d-rec-grid">
+            <figure class="rec">
+              <span class="rec-mark" aria-hidden="true">“</span>
+              <blockquote>I’ve had the pleasure of working with Andre Kurnia for over a year on a AI solution as part of our collaboration with Microsoft. Throughout this time, Andre has consistently demonstrated a deep understanding of both the technology and the unique needs of enterprise clients navigating the rapidly evolving AI landscape. As a Presales Consultant, Andre stands out not only for his strong technical acumen but also for his ability to articulate complex AI concepts in a way that resonates with business and technical audiences alike. His support in client engagements—whether through demos, proof-of-concepts, or technical deep dives—has been instrumental in driving successful outcomes. Andre’s professionalism, attention to detail, and collaborative spirit make him an invaluable bridge between our product team and our clients. His ability to align Microsoft’s ecosystem with our AI solutions has directly contributed to key wins and strengthened our partnership with Microsoft. I highly recommend Andre to any organization looking for a sharp, dedicated, and forward-thinking Presales Consultant in the AI space. He’s truly a top-tier professional and a strong team player.</blockquote>
+              <figcaption><b><a href="https://www.linkedin.com/in/isak-maruhum-purba/" target="_blank" rel="noopener">Isak Maruhum Purba</a></b><span>Colleague · AI solution collaboration with Microsoft</span></figcaption>
+            </figure>
+            <figure class="rec">
+              <span class="rec-mark" aria-hidden="true">“</span>
+              <blockquote lang="id">Saya merasa beruntung dapat bekerja sama dengan Mas Andre dalam beberapa proyek strategis di berbagai industri. Sebagai seorang Presales, Mas Andre tidak hanya memiliki pemahaman teknis yang kuat, tetapi juga mampu menerjemahkan kebutuhan bisnis menjadi solusi nyata yang berdampak. Yang paling saya kagumi dari Mas Andre adalah kemampuannya menjembatani dunia teknologi dan bisnis. Beliau memiliki pemahaman mendalam terhadap struktur pasar, data analitik, hingga business intelligence, dan mengubahnya menjadi strategi implementasi yang solid. Dalam setiap diskusi, Mas Andre selalu hadir dengan perspektif yang luas — tidak hanya tentang “bagaimana membangun sistem”, tapi juga “mengapa solusi tersebut penting” bagi bisnis. Pendekatannya yang holistik membuatnya sangat cocok untuk peran seperti Solution Architect atau bahkan AI Engineer, terutama dalam organisasi yang membutuhkan sinergi antara teknologi dan nilai bisnis. Jika Anda mencari seseorang yang bisa menjadi game-changer dalam transformasi digital atau adopsi AI dalam perusahaan, saya dengan yakin merekomendasikan Mas Andre sebagai aset strategis dalam tim Anda.</blockquote>
+              <figcaption><b>LinkedIn User</b><span>Recommendation on LinkedIn · strategic projects across industries</span></figcaption>
+            </figure>
+          </div>
+        </div>
 
-    <script src="Assets/js/navbar.js"></script>
-    <script src="Assets/js/service-section.js"></script>
-    <script src="Assets/js/testimonial.js"></script>
-    <script src="Assets/js/app.js"></script>
+        <div class="d-sub-sec d-notes rv">
+          <div class="d-sub-head">
+            <span class="d-label" data-scramble>Field notes</span>
+            <span class="d-sub-note">Writing on LinkedIn · 4K+ followers · <a href="https://www.linkedin.com/in/drekurnia/" target="_blank" rel="noopener">Follow ↗</a></span>
+          </div>
+          <div class="d-note-grid">
+            <a class="note" href="https://www.linkedin.com/posts/drekurnia_artificialintelligence-generativeai-ai-activity-7469992464985018368-OCa_" target="_blank" rel="noopener">
+              <span class="note-meta">Jun 2026 · AI strategy</span>
+              <h3>There is no single “best” model.</h3>
+              <p>Every week a new benchmark appears; every month a new model claims the top spot. “Which model should we standardize on?” is the wrong question — we don’t hire a finance analyst and an engineer on the same criteria. Choose the right model for the right role.</p>
+              <span class="note-more">Read the post <i aria-hidden="true">↗</i></span>
+            </a>
+            <a class="note" href="https://www.linkedin.com/posts/drekurnia_mitre-atlas-activity-7468511686442831872-WS_-" target="_blank" rel="noopener">
+              <span class="note-meta">Jun 2026 · AI security</span>
+              <h3>Security that protects the brain, not just the building.</h3>
+              <p>Traditional IT security guards the infrastructure; AI security has to protect the integrity, behaviour and logic of the models themselves. Data poisoning, prompt injection and model evasion — mapped against MITRE ATLAS, the gold-standard benchmark for AI threat modelling.</p>
+              <span class="note-more">Read the post <i aria-hidden="true">↗</i></span>
+            </a>
+            <a class="note" href="https://www.linkedin.com/posts/drekurnia_artificialintelligence-ai-experience-activity-7386676800279588864-fRGE" target="_blank" rel="noopener">
+              <span class="note-meta">Oct 2025 · LPEM-FEBUI</span>
+              <h3>AI for lecturers: friend or foe?</h3>
+              <p>A session with the lecturers of LPEM-FEBUI, University of Indonesia, on AI as a trusted partner for teaching materials and learning plans — used responsibly and critically, with the educator still in charge.</p>
+              <span class="note-more">Read the post <i aria-hidden="true">↗</i></span>
+            </a>
+            <a class="note" href="https://www.linkedin.com/posts/drekurnia_ai-sharing-llm-activity-7381922637066911744-Hwh5" target="_blank" rel="noopener">
+              <span class="note-meta">Sep 2025 · Scalecon, Dewaweb</span>
+              <h3>AI at scale, inside Indonesia’s rules.</h3>
+              <p>Owned GPUs or token-based cloud services? Beyond accuracy, LLM choice comes down to context, reasoning, latency, fine-tuning flexibility, governance and cost — with data residency and OJK policy as design inputs.</p>
+              <span class="note-more">Read the post <i aria-hidden="true">↗</i></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- giant ticker -->
+      <div class="d-giant" aria-hidden="true">
+        <div class="giant-track">
+          <div class="giant-group">
+            <span>AI Applications</span><i>✳</i><span class="out">Cloud Platforms</span><i>✳</i><span>GPU Infrastructure</span><i>✳</i><span class="out">DevSecOps</span><i>✳</i><span>WEAST</span><i>✳</i>
+          </div>
+          <div class="giant-group">
+            <span>AI Applications</span><i>✳</i><span class="out">Cloud Platforms</span><i>✳</i><span>GPU Infrastructure</span><i>✳</i><span class="out">DevSecOps</span><i>✳</i><span>WEAST</span><i>✳</i>
+          </div>
+        </div>
+      </div>
+
+      <!-- 06 Contact -->
+      <section class="d-contact rv" id="d-contact" data-spot>
+        <div class="d-badge" aria-hidden="true" data-parallax="0.18">
+          <svg viewBox="0 0 160 160" focusable="false">
+            <defs><path id="badgePath" d="M 80,80 m -60,0 a 60,60 0 1,1 120,0 a 60,60 0 1,1 -120,0"/></defs>
+            <text><textPath href="#badgePath">OPEN FOR COLLABORATION ✦ AI ✦ CLOUD ✦ INFRASTRUCTURE ✦ </textPath></text>
+            <path class="d-badge-star" d="M80 60v40M60 80h40M65.9 65.9l28.2 28.2M94.1 65.9 65.9 94.1"/>
+          </svg>
+        </div>
+        <span class="d-label" data-scramble>06 — Contact</span>
+        <h2>Let’s build<br>something that matters.</h2>
+        <p>Have a problem worth solving, or a role worth filling? My inbox and DMs are open.</p>
+        <div class="d-services">
+          <span class="d-label">Services</span>
+          <span class="f-chip">Cloud management</span>
+          <span class="f-chip">Cloud application development</span>
+          <span class="f-chip">Online research</span>
+        </div>
+        <div class="d-cta-row">
+          <a class="btn-lime" href="mailto:hello@andrekurnia.com" data-magnet data-cursor="Say hi ↗">hello@andrekurnia.com <span aria-hidden="true">↗</span></a>
+          <button type="button" class="btn-line copy-btn" id="btnCopy" data-copy="hello@andrekurnia.com" data-cursor="Copy"><span id="btnCopyTxt">Copy email</span></button>
+          <a class="btn-line" href="https://www.linkedin.com/in/drekurnia/" target="_blank" rel="noopener" data-cursor="Open ↗">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="btn-line" href="https://x.com/drevsecops" target="_blank" rel="noopener" data-cursor="Open ↗">X <span aria-hidden="true">↗</span></a>
+          <a class="btn-line" href="https://github.com/andrekurnia" target="_blank" rel="noopener" data-cursor="Open ↗">GitHub <span aria-hidden="true">↗</span></a>
+          <button type="button" class="btn-line only-gl" id="btnTop">Replay from the start</button>
+        </div>
+      </section>
+
+      <footer class="d-foot">
+        <div class="d-foot-grid">
+          <div class="d-foot-brand rv">
+            <span class="dash-logo">AK<i>.</i></span>
+            <p>Data &amp; AI Solution Architect — designing AI applications and the cloud platforms beneath them. Currently at EasternStack.AI (ICS Group), focused on WEAST, Huawei Cloud and Alibaba Cloud.</p>
+          </div>
+          <nav class="d-foot-col rv" aria-label="Explore">
+            <span class="d-label" data-scramble>Explore</span>
+            <a href="#d-overview">What I do</a>
+            <a href="#d-expertise">Expertise</a>
+            <a href="#d-experience">Experience</a>
+            <a href="#d-stack">Stack</a>
+            <a href="#d-proof">Proof</a>
+          </nav>
+          <div class="d-foot-col rv">
+            <span class="d-label" data-scramble>Elsewhere</span>
+            <a href="https://www.linkedin.com/in/drekurnia/" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a href="https://x.com/drevsecops" target="_blank" rel="noopener">X ↗</a>
+            <a href="https://github.com/andrekurnia" target="_blank" rel="noopener">GitHub ↗</a>
+            <a href="https://easternstack.ai/" target="_blank" rel="noopener" data-cursor="Open easternstack.ai ↗">EasternStack / WEAST ↗</a>
+            <a href="https://www.andrekurnia.com" target="_blank" rel="noopener">Website ↗</a>
+            <a href="mailto:hello@andrekurnia.com">Email ↗</a>
+          </div>
+          <div class="d-foot-col rv">
+            <span class="d-label" data-scramble>Status</span>
+            <span class="d-foot-stat"><i class="pulse" aria-hidden="true"></i>EasternStack.AI (ICS Group)</span>
+            <span class="d-foot-dim">Jakarta, Indonesia</span>
+            <span class="d-foot-dim">6.2088° S / 106.8456° E</span>
+          </div>
+        </div>
+        <div class="d-foot-mark rv" aria-hidden="true"><span>ANDRE KURNIA<i>.</i></span></div>
+        <div class="d-foot-base">
+          <span>© 2026 Andre Kurnia</span>
+          <span>Built from scratch — WebGL, scroll &amp; a little grain</span>
+          <button type="button" class="egg-btn" id="eggBtn" aria-expanded="false" aria-controls="egg"><i aria-hidden="true">▣</i>Confidential — do not open</button>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <noscript>
+    <p style="position:fixed;inset:auto 0 0 0;padding:16px;text-align:center;background:#e9e7e1;color:#15171a;z-index:99">
+      JavaScript is off — this intro is animated with JS. You can still reach me at hello@andrekurnia.com.
+    </p>
+  </noscript>
+
+  <script src="app.js"></script>
 </body>
-
 </html>
