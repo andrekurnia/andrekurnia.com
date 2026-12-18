@@ -8,10 +8,10 @@
      ============================================================ */
   const PHRASES = [
     { text: 'Hi there!', accent: [[0, 9]] },
-    { text: 'I’m Andre Kurnia — call me Dre.', accent: [[4, 16]] },
-    { text: 'Architecting secure cloud foundations.', accent: [[20, 37]] },
-    { text: 'Designing and building useful AI experiences.', accent: [[30, 44]] },
-    { text: '6+ years shaping systems from idea to impact.', accent: [[30, 44]] },
+    { text: 'I’m Andre Kurnia — call me Dre.', accent: [[4, 16]], lines: ['I’m Andre Kurnia', '— call me Dre.'] },
+    { text: 'Architecting secure cloud foundations.', accent: [[20, 37]], lines: ['Architecting secure', 'cloud foundations.'] },
+    { text: 'Designing and building useful AI experiences.', accent: [[30, 44]], lines: ['Designing and building', 'useful AI experiences.'] },
+    { text: '6+ years shaping systems from idea to impact.', accent: [[30, 44]], lines: ['6+ years shaping systems', 'from idea to impact.'] },
     { text: 'Step into my world ↓', accent: [[10, 20]] },
   ];
 
@@ -68,58 +68,33 @@
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduceMotion) root.classList.add('motion');
 
-  /* ---------------- location + local time (top-left) ---------------- */
-  const TZ_PLACES = {
-    'Asia/Jakarta': ['Jakarta', 'Indonesia'], 'Asia/Makassar': ['Makassar', 'Indonesia'], 'Asia/Jayapura': ['Jayapura', 'Indonesia'],
-    'Asia/Pontianak': ['Pontianak', 'Indonesia'], 'Asia/Ujung_Pandang': ['Makassar', 'Indonesia'],
-    'Asia/Singapore': ['Singapore', ''], 'Asia/Kuala_Lumpur': ['Kuala Lumpur', 'Malaysia'], 'Asia/Bangkok': ['Bangkok', 'Thailand'],
-    'Asia/Manila': ['Manila', 'Philippines'], 'Asia/Ho_Chi_Minh': ['Ho Chi Minh City', 'Vietnam'], 'Asia/Saigon': ['Ho Chi Minh City', 'Vietnam'],
-    'Asia/Phnom_Penh': ['Phnom Penh', 'Cambodia'], 'Asia/Yangon': ['Yangon', 'Myanmar'], 'Asia/Brunei': ['Bandar Seri Begawan', 'Brunei'],
-    'Asia/Tokyo': ['Tokyo', 'Japan'], 'Asia/Seoul': ['Seoul', 'South Korea'], 'Asia/Shanghai': ['Shanghai', 'China'], 'Asia/Chongqing': ['Chongqing', 'China'],
-    'Asia/Hong_Kong': ['Hong Kong', ''], 'Asia/Macau': ['Macau', ''], 'Asia/Taipei': ['Taipei', 'Taiwan'], 'Asia/Kolkata': ['Kolkata', 'India'],
-    'Asia/Calcutta': ['Kolkata', 'India'], 'Asia/Dhaka': ['Dhaka', 'Bangladesh'], 'Asia/Karachi': ['Karachi', 'Pakistan'], 'Asia/Colombo': ['Colombo', 'Sri Lanka'],
-    'Asia/Kathmandu': ['Kathmandu', 'Nepal'], 'Asia/Dubai': ['Dubai', 'UAE'], 'Asia/Riyadh': ['Riyadh', 'Saudi Arabia'], 'Asia/Qatar': ['Doha', 'Qatar'],
-    'Asia/Kuwait': ['Kuwait City', 'Kuwait'], 'Asia/Muscat': ['Muscat', 'Oman'], 'Asia/Bahrain': ['Manama', 'Bahrain'], 'Asia/Tehran': ['Tehran', 'Iran'],
-    'Asia/Baghdad': ['Baghdad', 'Iraq'], 'Asia/Jerusalem': ['Jerusalem', 'Israel'], 'Asia/Beirut': ['Beirut', 'Lebanon'], 'Asia/Tbilisi': ['Tbilisi', 'Georgia'],
-    'Asia/Baku': ['Baku', 'Azerbaijan'], 'Asia/Almaty': ['Almaty', 'Kazakhstan'], 'Asia/Tashkent': ['Tashkent', 'Uzbekistan'],
-    'Europe/London': ['London', 'United Kingdom'], 'Europe/Dublin': ['Dublin', 'Ireland'], 'Europe/Paris': ['Paris', 'France'], 'Europe/Berlin': ['Berlin', 'Germany'],
-    'Europe/Amsterdam': ['Amsterdam', 'Netherlands'], 'Europe/Brussels': ['Brussels', 'Belgium'], 'Europe/Madrid': ['Madrid', 'Spain'], 'Europe/Lisbon': ['Lisbon', 'Portugal'],
-    'Europe/Rome': ['Rome', 'Italy'], 'Europe/Zurich': ['Zurich', 'Switzerland'], 'Europe/Vienna': ['Vienna', 'Austria'], 'Europe/Prague': ['Prague', 'Czechia'],
-    'Europe/Warsaw': ['Warsaw', 'Poland'], 'Europe/Budapest': ['Budapest', 'Hungary'], 'Europe/Athens': ['Athens', 'Greece'], 'Europe/Stockholm': ['Stockholm', 'Sweden'],
-    'Europe/Oslo': ['Oslo', 'Norway'], 'Europe/Copenhagen': ['Copenhagen', 'Denmark'], 'Europe/Helsinki': ['Helsinki', 'Finland'], 'Europe/Moscow': ['Moscow', 'Russia'],
-    'Europe/Kyiv': ['Kyiv', 'Ukraine'], 'Europe/Kiev': ['Kyiv', 'Ukraine'], 'Europe/Istanbul': ['Istanbul', 'Türkiye'], 'Europe/Bucharest': ['Bucharest', 'Romania'],
-    'America/New_York': ['New York', 'USA'], 'America/Chicago': ['Chicago', 'USA'], 'America/Denver': ['Denver', 'USA'], 'America/Phoenix': ['Phoenix', 'USA'],
-    'America/Los_Angeles': ['Los Angeles', 'USA'], 'America/Anchorage': ['Anchorage', 'USA'], 'Pacific/Honolulu': ['Honolulu', 'USA'],
-    'America/Toronto': ['Toronto', 'Canada'], 'America/Vancouver': ['Vancouver', 'Canada'], 'America/Edmonton': ['Edmonton', 'Canada'], 'America/Winnipeg': ['Winnipeg', 'Canada'],
-    'America/Mexico_City': ['Mexico City', 'Mexico'], 'America/Sao_Paulo': ['São Paulo', 'Brazil'], 'America/Buenos_Aires': ['Buenos Aires', 'Argentina'],
-    'America/Argentina/Buenos_Aires': ['Buenos Aires', 'Argentina'], 'America/Bogota': ['Bogotá', 'Colombia'], 'America/Lima': ['Lima', 'Peru'],
-    'America/Santiago': ['Santiago', 'Chile'], 'America/Caracas': ['Caracas', 'Venezuela'], 'Pacific/Auckland': ['Auckland', 'New Zealand'],
-    'Australia/Sydney': ['Sydney', 'Australia'], 'Australia/Melbourne': ['Melbourne', 'Australia'], 'Australia/Brisbane': ['Brisbane', 'Australia'],
-    'Australia/Perth': ['Perth', 'Australia'], 'Australia/Adelaide': ['Adelaide', 'Australia'], 'Africa/Cairo': ['Cairo', 'Egypt'],
-    'Africa/Johannesburg': ['Johannesburg', 'South Africa'], 'Africa/Lagos': ['Lagos', 'Nigeria'], 'Africa/Nairobi': ['Nairobi', 'Kenya'],
-    'Africa/Casablanca': ['Casablanca', 'Morocco'], 'Africa/Accra': ['Accra', 'Ghana'], 'Africa/Addis_Ababa': ['Addis Ababa', 'Ethiopia'],
-  };
+  /* ---------------- location + time (top-left) — always Jakarta ---------------- */
   function initLocaleClock() {
-    let tz = '';
-    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
-    let place = TZ_PLACES[tz];
-    if (!place) {
-      const city = (tz.split('/').pop() || '').replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
-      place = [city || 'Local time', ''];
-    }
-    if (locCity) locCity.textContent = place[1] ? place[0] + ', ' + place[1] : place[0];
-    const fmt = new Intl.DateTimeFormat('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+    if (locCity) locCity.textContent = 'Jakarta, Indonesia';
+    let fmt = null;
+    try { fmt = new Intl.DateTimeFormat('en-US', { hour: '2-digit', minute: '2-digit', hour12: true, timeZone: 'Asia/Jakarta' }); } catch (e) {}
     const tick = () => {
-      let h = '12', m = '00', p = 'PM';
-      try {
-        for (const pt of fmt.formatToParts(new Date())) {
-          if (pt.type === 'hour') h = pt.value;
-          else if (pt.type === 'minute') m = pt.value;
-          else if (pt.type === 'dayPeriod') p = pt.value;
-        }
-      } catch (e) { h = String(new Date().getHours() % 12 || 12).padStart(2, '0'); m = String(new Date().getMinutes()).padStart(2, '0'); p = new Date().getHours() >= 12 ? 'PM' : 'AM'; }
-      if (locTime) locTime.textContent = h + ':' + m + ' ' + p;
-      if (locTime) locTime.setAttribute('datetime', new Date().toISOString());
+      let h = '12', m = '00', p = 'AM';
+      if (fmt) {
+        try {
+          for (const pt of fmt.formatToParts(new Date())) {
+            if (pt.type === 'hour') h = pt.value;
+            else if (pt.type === 'minute') m = pt.value;
+            else if (pt.type === 'dayPeriod') p = pt.value;
+          }
+        } catch (e) { fmt = null; }
+      }
+      if (!fmt) {
+        const d = new Date(Date.now() + 7 * 3600000);
+        const hh = d.getUTCHours();
+        h = String(hh % 12 || 12).padStart(2, '0');
+        m = String(d.getUTCMinutes()).padStart(2, '0');
+        p = hh >= 12 ? 'PM' : 'AM';
+      }
+      if (locTime) {
+        locTime.textContent = h + ':' + m + ' ' + p;
+        locTime.setAttribute('datetime', new Date().toISOString());
+      }
     };
     tick();
     setInterval(tick, 1000);
@@ -207,6 +182,7 @@
   const btnCopy = $('#btnCopy');
   const dashProg = $('#dashProg');
   const ROLE_WORDS = ['AI applications', 'cloud platforms', 'GPU infrastructure', 'DevSecOps pipelines', 'enterprise AI platforms'];
+  const CAP_ROMAN = ['i', 'ii', 'iii', 'iv'];
   const BOOT_WORDS = ['HALLO', 'HELLO', 'BONJOUR', 'HOLA', '你好', 'こんにちは', '안녕하세요', 'HALO', 'SALAM', 'HELLO'];
   let dyna = false;   // JS motion engine active (motion allowed + WebGL path)
 
@@ -273,6 +249,7 @@
   }
   function drawField(t, absNow) {
     if (!fCtx || fW < 4) return;
+    const fInk = root.dataset.theme === 'dark' ? '242,242,240' : '17,18,20';
     fCtx.clearRect(0, 0, fW, fH);
     const step = 22;
     const cols = Math.ceil(fW / step) + 1, rows = Math.ceil(fH / step) + 1;
@@ -315,7 +292,7 @@
           }
         }
         if (a < 0.015) continue;
-        fCtx.fillStyle = 'rgba(17,18,20,' + Math.min(1, a).toFixed(3) + ')';
+        fCtx.fillStyle = 'rgba(' + fInk + ',' + Math.min(1, a).toFixed(3) + ')';
         fCtx.fillText(ch, px, py);
       }
     }
@@ -393,6 +370,47 @@
     if (fRaf) { cancelAnimationFrame(fRaf); fRaf = 0; }
     stopRole();
   }
+  function repaintField() {
+    if (!fCtx || fW < 4) return;
+    if (fRunning && fT0) drawField(performance.now() - fT0, performance.now());
+    else if (!fRunning) drawField(0, performance.now());
+  }
+
+  /* ---------------- light / dark theme ---------------- */
+  const themeTog = $('#themeTog');
+  const THEME_KEY = 'ak-theme';
+  const darkMQ = matchMedia('(prefers-color-scheme: dark)');
+  function storedTheme() {
+    try { const v = localStorage.getItem(THEME_KEY); return v === 'dark' || v === 'light' ? v : ''; } catch (e) { return ''; }
+  }
+  function applyTheme(t, animate) {
+    if (animate) {
+      root.classList.add('theme-swap');
+      clearTimeout(applyTheme._t);
+      applyTheme._t = setTimeout(() => root.classList.remove('theme-swap'), 680);
+    }
+    root.dataset.theme = t;
+    if (themeTog) {
+      const dark = t === 'dark';
+      themeTog.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      themeTog.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      themeTog.setAttribute('data-cursor', dark ? 'Light mode' : 'Dark mode');
+    }
+    repaintField();
+  }
+  function initTheme() {
+    applyTheme(storedTheme() || (darkMQ.matches ? 'dark' : 'light'), false);
+    if (!themeTog) return;
+    themeTog.addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+      applyTheme(next, true);
+    });
+    const onScheme = (e) => { if (!storedTheme()) applyTheme(e.matches ? 'dark' : 'light', true); };
+    if (darkMQ.addEventListener) darkMQ.addEventListener('change', onScheme);
+    else if (darkMQ.addListener) darkMQ.addListener(onScheme);
+  }
+  initTheme();
 
   /* animated counters for stats + skill percentages */
   function countStats(el) {
@@ -610,7 +628,7 @@
       const prog = clamp(-pinTop / P.D, 0, 1);
       P.track.style.transform = 'translate3d(' + (-prog * P.D).toFixed(2) + 'px,0,0)';
       const i = Math.min(3, Math.floor(prog * 3.999));
-      if (i !== eng.hudI) { eng.hudI = i; if (P.hudCur) P.hudCur.textContent = String(i + 1).padStart(2, '0'); }
+      if (i !== eng.hudI) { eng.hudI = i; if (P.hudCur) P.hudCur.textContent = CAP_ROMAN[i] || String(i + 1); }
       if (P.line) P.line.style.transform = 'scaleX(' + prog.toFixed(4) + ')';
     }
 
@@ -1311,27 +1329,39 @@ void main() {
       fg.push(nx * 1.15, ny * 1.15, ch, -2, z, rng(), rng(), isAcc, scale);
     }
 
-    /* 3) phrase glyphs — one centered line each, every phrase set at the same small cap size */
-    const maxLen = PHRASES.reduce((m, ph) => Math.max(m, ph.text.length), 1);
-    const fit = vw < 640 ? 0.94 : 0.72;
+    /* 3) phrase glyphs — one centered line each on desktop, two lines on narrow screens */
+    const narrow = vw < 640;
+    const linesOf = (ph) => (narrow && ph.lines ? ph.lines : [ph.text]);
+    const maxLen = PHRASES.reduce((m, ph) => Math.max(m, ...linesOf(ph).map((l) => l.length)), 1);
+    const fit = narrow ? 0.84 : 0.72;
     const pitch = (vw * fit) / (maxLen * 0.94);
     const mag = clamp(pitch / cellW, 0.3, 7);
     if (glitchEl) {
-      glitchEl.style.setProperty('--gf', (pitch * 0.915).toFixed(2) + 'px');
-      glitchEl.style.setProperty('--gls', (pitch * 0.36).toFixed(2) + 'px');
-      glitchEl.style.setProperty('--glc', (pitch * 0.14).toFixed(2) + 'px');
+      const gp = narrow ? Math.max(pitch, vw * 0.05) : pitch;
+      glitchEl.style.setProperty('--gf', (gp * 0.915).toFixed(2) + 'px');
+      glitchEl.style.setProperty('--gls', (gp * 0.36).toFixed(2) + 'px');
+      glitchEl.style.setProperty('--glc', (gp * 0.14).toFixed(2) + 'px');
     }
     const row = (rows - 1) / 2;
+    const lineGap = narrow ? 1.24 : 1.0;
     for (let pi = 0; pi < N; pi++) {
       const ph = PHRASES[pi];
-      const text = ph.text.toUpperCase();
-      const total = text.length;
-      const c0 = (cols - text.length) / 2;
-      for (let ci = 0; ci < text.length; ci++) {
-        const acc = ph.accent.some(([a, b]) => ci >= a && ci < b) ? 1 : 0;
-        const c = text[ci];
-        const ch = c === '—' ? SLOT_EMDASH : c === '↓' ? SLOT_ARROW : c === '’' ? 39 - 32 : c.charCodeAt(0) - 32;
-        data.push(c0 + ci, row, ch, pi, total > 1 ? ci / (total - 1) : 0, rng(), rng(), acc, mag);
+      const lines = linesOf(ph);
+      const L = lines.length;
+      let base = 0;
+      for (let li = 0; li < L; li++) {
+        const text = lines[li].toUpperCase();
+        const total = lines[li].length;
+        const c0 = (cols - total) / 2;
+        const r = row + (li - (L - 1) / 2) * lineGap;
+        for (let ci = 0; ci < total; ci++) {
+          const gi = base + ci;
+          const acc = ph.accent.some(([a, b]) => gi >= a && gi < b) ? 1 : 0;
+          const c = text[ci];
+          const ch = c === '—' ? SLOT_EMDASH : c === '↓' ? SLOT_ARROW : c === '’' ? 39 - 32 : c.charCodeAt(0) - 32;
+          data.push(c0 + ci, r, ch, pi, total > 1 ? ci / (total - 1) : 0, rng(), rng(), acc, mag);
+        }
+        base += total + 1;
       }
     }
     gs.instCount = data.length / 9;

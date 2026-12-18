@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0a0b">
+  <script>try{var t=localStorage.getItem('ak-theme');document.documentElement.dataset.theme=(t==='dark'||t==='light')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
   <title>Andre Kurnia — Data &amp; AI Solution Architect at EasternStack.AI</title>
   <meta name="description" content="Andre Kurnia — Data &amp; AI Solution Architect at EasternStack.AI in Jakarta. I design AI applications and the cloud platforms beneath them — focused on WEAST, Huawei Cloud and Alibaba Cloud, with a DevSecOps foundation and 50+ AI and cloud proof-of-concept initiatives. Scroll through a 3D typographic introduction, then explore the dashboard.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -94,6 +95,13 @@
         <a href="#d-contact">Contact</a>
       </nav>
       <button type="button" class="pill only-gl" id="btnBack">↑ Back to intro</button>
+      <button type="button" class="theme-tog" id="themeTog" aria-label="Switch to dark mode" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle class="tt-sun" cx="12" cy="12" r="4.4"/>
+          <path class="tt-rays" d="M12 1.7v2.5M12 19.8v2.5M1.7 12h2.5M19.8 12h2.5M4.7 4.7l1.8 1.8M17.5 17.5l1.8 1.8M4.7 19.3l1.8-1.8M17.5 6.5l1.8-1.8"/>
+          <path class="tt-moon" d="M20.6 13.6A8.8 8.8 0 0 1 10.4 3.4a8.4 8.4 0 1 0 10.2 10.2z"/>
+        </svg>
+      </button>
       <i class="dash-prog" id="dashProg" aria-hidden="true"></i>
     </header>
 
@@ -117,7 +125,7 @@
           <div class="d-hero-bot">
             <p class="d-sub h-an" style="--hd:600ms">Data &amp; AI Solution Architect at EasternStack.AI (ICS Group) in Jakarta. I design AI applications and the cloud platforms beneath them — and in my current role I focus on WEAST, Huawei Cloud and Alibaba Cloud.</p>
             <div class="d-cta-row h-an" style="--hd:700ms">
-              <a class="btn-dark" href="mailto:hello@andrekurnia.com" data-magnet data-cursor="Say hi ↗">Get in touch <span aria-hidden="true">↗</span></a>
+              <a class="btn-green" href="mailto:hello@andrekurnia.com" data-magnet data-cursor="Say hi ↗">Get in touch <span aria-hidden="true">↗</span></a>
               <a class="btn-ghost" href="#d-experience" data-magnet>See experience <span aria-hidden="true">↓</span></a>
             </div>
           </div>
@@ -168,16 +176,6 @@
         <div class="d-sec-head rv"><span class="d-sec-idx">01</span><span class="d-sec-tag" data-scramble>What I do</span></div>
         <h2 class="d-stmt rv">I turn complex enterprises into AI-ready, cloud-native systems.</h2>
         <p class="d-lead rv">My focus is AI, cloud and infrastructure — designing AI applications and the platforms beneath them, and staying close enough to the stack that it actually ships. In my current role at EasternStack.AI (ICS Group), that means WEAST, Huawei Cloud and Alibaba Cloud.</p>
-        <div class="d-about rv">
-          <div class="d-about-head">
-            <span class="d-label" data-scramble>Profile</span>
-            <a class="d-about-src" href="https://www.linkedin.com/in/drekurnia/" target="_blank" rel="noopener" data-cursor="Open LinkedIn ↗">LinkedIn ↗</a>
-          </div>
-          <div class="d-about-body">
-            <p>Solution Architect and AI Transformation Consultant with a strong foundation in DevSecOps, automation, and enterprise platform architecture. Skilled in architecting scalable cloud-native solutions and enabling organizations to modernize applications, integrate AI capabilities, and build resilient technology platforms — bringing a holistic perspective across enterprise, startup, and system integrator ecosystems.</p>
-            <p>Proven track record in leading enterprise Cloud &amp; AI initiatives from early-stage experimentation and proof-of-concept validation to production deployment and organizational adoption. Adept at advising executives, guiding cross-functional teams, and translating complex technologies into scalable business solutions.</p>
-          </div>
-        </div>
         <div class="d-o-grid">
           <article class="o-card rv" data-tilt="3">
             <span class="o-n">01</span>
@@ -251,33 +249,34 @@
           <div class="d-cap-sticky">
             <div class="d-cap-track">
               <article class="cap rv">
-                <span class="cap-n">01</span>
+                <span class="cap-n">i</span>
                 <h3>AI Transformation</h3>
                 <p>Designing AI applications and adoption roadmaps — currently on WEAST, EasternStack’s agentic AI platform, plus model-agnostic architectures and proofs of concept that move from demo to production.</p>
                 <ul class="cap-tags"><li>Agentic platforms</li><li>Adoption roadmaps</li><li>Model-agnostic</li><li>PoC → production</li></ul>
               </article>
               <article class="cap rv">
-                <span class="cap-n">02</span>
+                <span class="cap-n">ii</span>
                 <h3>Cloud Consulting</h3>
                 <p>Architecting, migrating and optimising enterprise workloads — focused on Huawei Cloud and Alibaba Cloud today, with additional depth across BytePlus Cloud, Azure, GCP and AWS.</p>
                 <ul class="cap-tags"><li>Huawei Cloud</li><li>Alibaba Cloud</li><li>Migration</li><li>Costing</li><li>High availability</li></ul>
               </article>
               <article class="cap rv">
-                <span class="cap-n">03</span>
+                <span class="cap-n">iii</span>
                 <h3>Infrastructure &amp; Automation</h3>
                 <p>GPU infrastructure planning, Kubernetes, Terraform and CI/CD — scalable, cost-efficient foundations that hold up in production.</p>
                 <ul class="cap-tags"><li>GPU planning</li><li>Kubernetes</li><li>Terraform</li><li>CI/CD</li></ul>
               </article>
               <article class="cap rv">
-                <span class="cap-n">04</span>
+                <span class="cap-n">iv</span>
                 <h3>DevSecOps &amp; Observability</h3>
                 <p>Embedding security into every stage of the SDLC — SonarQube, Snyk, Fortify, Vault, Istio and Prisma Cloud — with monitoring that keeps teams ahead of incidents.</p>
                 <ul class="cap-tags"><li>ISO 27001</li><li>SDLC security</li><li>Vault</li><li>Istio</li><li>Observability</li></ul>
               </article>
             </div>
             <div class="d-cap-hud" aria-hidden="true">
-              <span class="d-cap-cur">01</span><span class="d-cap-of">/ 04</span>
+              <span class="d-cap-cur">i</span><span class="d-cap-of">/ iv</span>
               <i class="d-cap-line"><b></b></i>
+              <span class="d-cap-hint">Keep scrolling down <i aria-hidden="true">↓</i></span>
             </div>
           </div>
         </div>
@@ -480,7 +479,7 @@
             </ul>
             <div class="d-edu">
               <span class="d-label" data-scramble>Education</span>
-              <p>Pelita Harapan University<span class="li-sub">Informatics — GPA 3.1</span></p>
+              <p>Pelita Harapan University<span class="li-sub">Informatics</span></p>
             </div>
           </div>
           <div class="d-proof-col rv">
@@ -521,13 +520,63 @@
           <div class="d-rec-grid">
             <figure class="rec">
               <span class="rec-mark" aria-hidden="true">“</span>
-              <blockquote>I’ve had the pleasure of working with Andre Kurnia for over a year on a AI solution as part of our collaboration with Microsoft. Throughout this time, Andre has consistently demonstrated a deep understanding of both the technology and the unique needs of enterprise clients navigating the rapidly evolving AI landscape. As a Presales Consultant, Andre stands out not only for his strong technical acumen but also for his ability to articulate complex AI concepts in a way that resonates with business and technical audiences alike. His support in client engagements—whether through demos, proof-of-concepts, or technical deep dives—has been instrumental in driving successful outcomes. Andre’s professionalism, attention to detail, and collaborative spirit make him an invaluable bridge between our product team and our clients. His ability to align Microsoft’s ecosystem with our AI solutions has directly contributed to key wins and strengthened our partnership with Microsoft. I highly recommend Andre to any organization looking for a sharp, dedicated, and forward-thinking Presales Consultant in the AI space. He’s truly a top-tier professional and a strong team player.</blockquote>
-              <figcaption><b><a href="https://www.linkedin.com/in/isak-maruhum-purba/" target="_blank" rel="noopener">Isak Maruhum Purba</a></b><span>Colleague · AI solution collaboration with Microsoft</span></figcaption>
+              <blockquote lang="id">Saya merasa beruntung dapat bekerja sama dengan Mas Andre dalam beberapa proyek strategis di berbagai industri. Sebagai seorang Presales, Mas Andre tidak hanya memiliki pemahaman teknis yang kuat, tetapi juga mampu menerjemahkan kebutuhan bisnis menjadi solusi nyata yang berdampak. Yang paling saya kagumi dari Mas Andre adalah kemampuannya menjembatani dunia teknologi dan bisnis. Beliau memiliki pemahaman mendalam terhadap struktur pasar, data analitik, hingga business intelligence, dan mengubahnya menjadi strategi implementasi yang solid. Dalam setiap diskusi, Mas Andre selalu hadir dengan perspektif yang luas — tidak hanya tentang “bagaimana membangun sistem”, tapi juga “mengapa solusi tersebut penting” bagi bisnis. Pendekatannya yang holistik membuatnya sangat cocok untuk peran seperti Solution Architect atau bahkan AI Engineer, terutama dalam organisasi yang membutuhkan sinergi antara teknologi dan nilai bisnis. Jika Anda mencari seseorang yang bisa menjadi game-changer dalam transformasi digital atau adopsi AI dalam perusahaan, saya dengan yakin merekomendasikan Mas Andre sebagai aset strategis dalam tim Anda.</blockquote>
+              <figcaption><b><a href="https://www.linkedin.com/in/zhuanakb/" target="_blank" rel="noopener">Zhuan Akbar</a></b><span>Colleague — strategic projects across industries · Jun 2025</span></figcaption>
             </figure>
             <figure class="rec">
               <span class="rec-mark" aria-hidden="true">“</span>
-              <blockquote lang="id">Saya merasa beruntung dapat bekerja sama dengan Mas Andre dalam beberapa proyek strategis di berbagai industri. Sebagai seorang Presales, Mas Andre tidak hanya memiliki pemahaman teknis yang kuat, tetapi juga mampu menerjemahkan kebutuhan bisnis menjadi solusi nyata yang berdampak. Yang paling saya kagumi dari Mas Andre adalah kemampuannya menjembatani dunia teknologi dan bisnis. Beliau memiliki pemahaman mendalam terhadap struktur pasar, data analitik, hingga business intelligence, dan mengubahnya menjadi strategi implementasi yang solid. Dalam setiap diskusi, Mas Andre selalu hadir dengan perspektif yang luas — tidak hanya tentang “bagaimana membangun sistem”, tapi juga “mengapa solusi tersebut penting” bagi bisnis. Pendekatannya yang holistik membuatnya sangat cocok untuk peran seperti Solution Architect atau bahkan AI Engineer, terutama dalam organisasi yang membutuhkan sinergi antara teknologi dan nilai bisnis. Jika Anda mencari seseorang yang bisa menjadi game-changer dalam transformasi digital atau adopsi AI dalam perusahaan, saya dengan yakin merekomendasikan Mas Andre sebagai aset strategis dalam tim Anda.</blockquote>
-              <figcaption><b>LinkedIn User</b><span>Recommendation on LinkedIn · strategic projects across industries</span></figcaption>
+              <blockquote>I’ve had the pleasure of working with Andre Kurnia for over a year on a AI solution as part of our collaboration with Microsoft. Throughout this time, Andre has consistently demonstrated a deep understanding of both the technology and the unique needs of enterprise clients navigating the rapidly evolving AI landscape. As a Presales Consultant, Andre stands out not only for his strong technical acumen but also for his ability to articulate complex AI concepts in a way that resonates with business and technical audiences alike. His support in client engagements—whether through demos, proof-of-concepts, or technical deep dives—has been instrumental in driving successful outcomes. Andre’s professionalism, attention to detail, and collaborative spirit make him an invaluable bridge between our product team and our clients. His ability to align Microsoft’s ecosystem with our AI solutions has directly contributed to key wins and strengthened our partnership with Microsoft. I highly recommend Andre to any organization looking for a sharp, dedicated, and forward-thinking Presales Consultant in the AI space. He’s truly a top-tier professional and a strong team player.</blockquote>
+              <figcaption><b><a href="https://www.linkedin.com/in/isak-maruhum-purba/" target="_blank" rel="noopener">Isak Maruhum Purba</a></b><span>DevOps Engineer · AI solution collaboration with Microsoft · Jun 2025</span></figcaption>
+            </figure>
+            <figure class="rec">
+              <span class="rec-mark" aria-hidden="true">“</span>
+              <blockquote>Working with Andre has been an absolute pleasure. He consistently brings fresh perspectives and valuable insights that I hadn’t considered before.<br><br>Throughout our time working together, Andre has proven to be an insightful and dependable collaborator — the first person I turn to for discussions when solving problems or transforming ideas into market-ready products.<br><br>If you’re looking for someone who excels technically and also knows how to position and sell a product effectively in the market, Andre is the person you’re looking for.<br>P.S. He’s also a great friend outside of work!</blockquote>
+              <figcaption><b><a href="https://www.linkedin.com/in/mahrus-rohisyam/" target="_blank" rel="noopener">Mahrus Rohisyam</a></b><span>Technical Project Manager · Colleague · May 2025</span></figcaption>
+            </figure>
+            <figure class="rec">
+              <span class="rec-mark" aria-hidden="true">“</span>
+              <blockquote>I highly recommend Andre for their outstanding abilities in innovative problem-solving. Andre consistently demonstrates a strategic and analytical approach to tackling complex challenges, always successfully identifying and implementing effective and efficient solutions. This expertise makes them an invaluable asset to any team.</blockquote>
+              <figcaption><b><a href="https://www.linkedin.com/in/arysetyap/en/" target="_blank" rel="noopener">Ary Setya Pambudi</a></b><span>Product Engineer, Packet Systems Indonesia · May 2025</span></figcaption>
+            </figure>
+            <figure class="rec">
+              <span class="rec-mark" aria-hidden="true">“</span>
+              <blockquote>I’ve had the privilege of working under Andre Kurnia at Packet Systems Indonesia. he is one of the most reliable and technically &amp; bussiness skilled I’ve encountered. Andre consistently demonstrated a high level of professionalism, efficiency, and dedication to his work.<br><br>Beyond his technical expertise, Andre is a collaborative team member who communicates effectively and is always ready to support his colleagues. He thrives in fast-paced environments and brings a proactive mindset to every challenge.<br><br>If you’re looking for someone who connects technical and business areas with a strong work ethic and a results-driven approach, I highly recommend Andre Kurnia.</blockquote>
+              <figcaption><b><a href="https://www.linkedin.com/in/riqkmlid/" target="_blank" rel="noopener">Riqki Kamal Amrela</a></b><span>Software Developer · Senior colleague at Packet Systems Indonesia · May 2025</span></figcaption>
+            </figure>
+            <figure class="rec">
+              <span class="rec-mark" aria-hidden="true">“</span>
+              <blockquote>Problem Solving Level ⭐⭐⭐⭐⭐<br>I met him and knew exactly what he did, he gave solution with critical thinking and concrete data collected from multiple sources.<br>Often gave lot of helpful suggestion from User or Technical Perspective.<br>He is a Big contributor to the team he is part of.<br><br>Cheers liem 🚀</blockquote>
+              <figcaption><b><a href="https://www.linkedin.com/in/hardirhino-saltadho/" target="_blank" rel="noopener">Hardirhino Saltadho</a></b><span>Frontend &amp; fullstack engineer · Senior colleague · Apr 2025</span></figcaption>
+            </figure>
+            <figure class="rec">
+              <span class="rec-mark" aria-hidden="true">“</span>
+              <blockquote>Andree was one of intern under Adira Finance Blue Ocean Project. The main mission of this project is finding unique or alternatives business ideas for Adira. During the project, as one of his mentors, I can say, He has great potential for his Career wherever he would be in future.<br><br>First, He shows enthusiasm and positive energy in delivering his task. It was amazing moment witnessing Andree delivered detail and on point research result on Financial Technology topics, which enrich project members perspective about it.<br><br>Secondly, he also delivered clear plan on how to implement his ideas, because of that i do believe beside embodied creativity he also has solid execution ability.<br><br>Last but not least I can say, he is someone who will make everyone comfortable having discussion or brainstorming with.<br><br>In conclusion It was great and enlighten experience working with him.</blockquote>
+              <figcaption><b><a href="https://www.linkedin.com/in/arlita-widyastuti-09b33051/" target="_blank" rel="noopener">Arlita Widyastuti</a></b><span>HR Consultant &amp; Auditor (CHRP) · Mentor, Adira Finance Blue Ocean Project · Nov 2020</span></figcaption>
+            </figure>
+            <figure class="rec">
+              <span class="rec-mark" aria-hidden="true">“</span>
+              <blockquote>He’s a good parter that I ever have. He has a good Skills such as Video Editing, Programming, and Photography. And also he has leadership and good on managing somethings. I don’t know why, but he’s love google calendar. Humorist and visioner person.<br><br>Cheers for Liem 🍻</blockquote>
+              <figcaption><b><a href="https://www.linkedin.com/in/satriaperd/" target="_blank" rel="noopener">Satria Perdana</a></b><span>Senior UI/UX Designer, Datamine Software · Reported to Andre · Oct 2020</span></figcaption>
+            </figure>
+            <figure class="rec">
+              <span class="rec-mark" aria-hidden="true">“</span>
+              <blockquote lang="id">Andre merupakan pribadi yang kuat dan profesional dalam bekerja, banyak pekerjaan yang di bebankan kepadanya selesai tepat waktu dan hasilnya sangat baik untuk perusahaan, dia juga sangat teliti jika mengenai pekerjaannya. Andre bukan hanya pekerja tapi juga pemikir untuk perusahaan tak jarang ide-ide yang diberikan sangat berguna untuk perusahaan.</blockquote>
+              <figcaption><b><a href="https://www.linkedin.com/in/didisaefulbahri/" target="_blank" rel="noopener">Didi Saeful Bahri</a></b><span>Head of Corporate Legal &amp; Litigation · Manager · Oct 2020</span></figcaption>
+            </figure>
+            <figure class="rec">
+              <span class="rec-mark" aria-hidden="true">“</span>
+              <blockquote>He’s been a good person since I met him at Localin. He has great skill as a videographer, editor and programming. He is also smart, creative and hardworker.<br><br>We’ve worked together and absolutely, we’re a great team.</blockquote>
+              <figcaption><b><a href="https://www.linkedin.com/in/muhamad-fadli/" target="_blank" rel="noopener">Muhamad Fadli</a></b><span>Head of Marketing · Colleague at Localin · Sep 2020</span></figcaption>
+            </figure>
+            <figure class="rec">
+              <span class="rec-mark" aria-hidden="true">“</span>
+              <blockquote>I’ve known Andre for couple years and I can see that he is a hardworking and kind-hearted person, who always see good things in other people. He is very knowledegable and skilled in any things related to programming, technology and coding. He will be a great addition of team members as he experienced in organizational skills.</blockquote>
+              <figcaption><b><a href="https://www.linkedin.com/in/elsabella-limawan-047838163/" target="_blank" rel="noopener">Elsabella Limawan</a></b><span>Financial Analyst, World Vision International · Colleague · Jul 2020</span></figcaption>
+            </figure>
+            <figure class="rec">
+              <span class="rec-mark" aria-hidden="true">“</span>
+              <blockquote>Andre is such an enthusiastic person, he works neatly and precisely. A team person with a strong leadership is what describe Andre the most. Andre works strategically and intelligently as he always tries to leave no room for an error.</blockquote>
+              <figcaption><b><a href="https://www.linkedin.com/in/sylvia-salim/" target="_blank" rel="noopener">Sylvia Salim</a></b><span>Community Manager, Level Infinite Indonesia (Tencent Games) · May 2020</span></figcaption>
             </figure>
           </div>
         </div>
@@ -639,7 +688,6 @@
         <div class="d-foot-mark rv" aria-hidden="true"><span>ANDRE KURNIA<i>.</i></span></div>
         <div class="d-foot-base">
           <span>© 2026 Andre Kurnia</span>
-          <span>Built from scratch — WebGL, scroll &amp; a little grain</span>
           <button type="button" class="egg-btn" id="eggBtn" aria-expanded="false" aria-controls="egg"><i aria-hidden="true">▣</i>Confidential — do not open</button>
         </div>
       </footer>
