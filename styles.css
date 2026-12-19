@@ -893,8 +893,6 @@ html:not(.dyna) .d-rec-marquee:focus-within .rec-track { animation-play-state: p
 .d-contact .d-label { position: relative; z-index: 1; color: #9b9b9b; }
 .d-contact h2 { font: 600 clamp(36px, 5.6vw, 72px)/0.98 var(--sans); letter-spacing: -.05em; margin: 18px 0 18px; position: relative; z-index: 1; }
 .d-contact p { font: 400 clamp(16px, 1.5vw, 19px)/1.5 var(--sans); color: #b9b9b7; max-width: 46ch; position: relative; z-index: 1; }
-.d-services { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 22px; }
-.d-services .d-label { margin-right: 8px; }
 .d-contact .d-cta-row { position: relative; z-index: 1; }
 .d-contact .btn-lime { background: var(--green); color: var(--green-ink); }
 .d-contact .btn-lime:hover { background: var(--green-deep); box-shadow: 0 12px 32px rgba(0, 230, 118, .22); }
@@ -1156,7 +1154,6 @@ html.dash-open .d-rail { opacity: 1; visibility: visible; transition: opacity .5
   .d-hero-avail { margin-left: 0; }
   .d-badge { width: 64px; top: 16px; right: 16px; opacity: .7; }
   .d-contact h2 { padding-right: 56px; }
-  .d-services .d-label { flex-basis: 100%; margin-right: 0; }
   .d-title-row:nth-child(2) { text-align: left; }
   .d-foot-base { justify-content: flex-start; gap: 8px 18px; }
   .giant-group span { padding: 0 .3em; }
