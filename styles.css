@@ -792,6 +792,7 @@ html[data-theme="dark"] .xp-logo .lg-dark { display: block; }
 .li-when { flex: none; width: 44px; font: 500 11px/1.5 var(--term); letter-spacing: .06em; color: var(--p-mute); font-variant-numeric: tabular-nums; }
 .li-main { font: 500 16px/1.4 var(--sans); letter-spacing: -.015em; }
 .li-sub { display: block; margin-top: 3px; font: 400 13.5px/1.4 var(--sans); color: var(--p-soft-2); }
+.li-sub a { color: var(--p-ink); white-space: nowrap; }
 .d-list .li-main a { border-bottom: 1px solid var(--p-rule); transition: border-color .25s; }
 .d-list .li-main a:hover { border-color: var(--p-ink); }
 .d-edu { margin-top: 30px; }
