@@ -540,7 +540,7 @@
   const eng = {
     ready: false, raf: 0, lastT: 0,
     sCur: 0, sTgt: 0, sActive: false, prevY: 0, vel: 0,
-    tracks: [], pars: [], pin: null, xp: null, hudI: -1, rz: 0,
+    tracks: [], pars: [], pin: null, xp: null, hudI: -1, rz: 0, rec: null, recHold: false,
   };
 
   function layoutPin() {
@@ -599,14 +599,17 @@
     const vel = eng.vel;
     fKickT = clamp(Math.abs(vel) / 2200, 0, 1);
 
-    /* tickers: base drift + scroll-velocity boost + shear */
+    /* tickers: base drift + scroll-velocity boost + shear (pausable) */
     for (const tr of eng.tracks) {
+      const tgt = (tr.hold || eng.recHold) ? 0 : 1;
+      tr.spd += (tgt - tr.spd) * Math.min(1, dt * 4.5);
+      if (!tgt && tr.spd < 0.015) tr.spd = 0;
       if (tr.unit > 1) {
-        tr.x += (tr.base - vel * tr.vk) * dt;
+        tr.x += (tr.base - vel * tr.vk) * tr.spd * dt;
         if (tr.x <= -tr.unit) tr.x += tr.unit;
         else if (tr.x > 0) tr.x -= tr.unit;
       }
-      const sk = clamp(vel * tr.sk, -4.5, 4.5);
+      const sk = clamp(vel * tr.sk * tr.spd, -4.5, 4.5);
       tr.el.style.transform = 'translate3d(' + tr.x.toFixed(2) + 'px,0,0)' + (Math.abs(sk) > 0.02 ? ' skewX(' + sk.toFixed(2) + 'deg)' : '');
     }
     if (isFlat) return;
@@ -646,11 +649,25 @@
 
     const mkTrack = (sel, base, vk, sk) => {
       const el = $(sel);
-      if (el) eng.tracks.push({ el, base, vk, sk, x: base > 0 ? -1 : 0, unit: 0, unitEl: el.firstElementChild });
+      if (el) eng.tracks.push({ el, base, vk, sk, x: base > 0 ? -1 : 0, unit: 0, unitEl: el.firstElementChild, hold: false, spd: 1 });
     };
     mkTrack('.mq-dark .mq-track', -52, 0.16, 0.0035);
     mkTrack('.mq-light .mq-track', 40, 0.10, 0.002);
     mkTrack('.giant-track', -58, 0.2, 0.0022);
+    mkTrack('.rec-track', -34, 0.12, 0);
+
+    /* recommendations marquee: pause while hovered, focused or while a note is open */
+    const recWrap = dash.querySelector('.d-rec-marquee');
+    if (recWrap) {
+      eng.rec = eng.tracks.find((t) => t.el === recWrap.querySelector('.rec-track')) || null;
+      if (eng.rec) {
+        const hold = (v) => { eng.rec.hold = v; };
+        recWrap.addEventListener('pointerenter', () => hold(true));
+        recWrap.addEventListener('pointerleave', () => hold(false));
+        recWrap.addEventListener('focusin', () => hold(true));
+        recWrap.addEventListener('focusout', (e) => { if (!recWrap.contains(e.relatedTarget)) hold(false); });
+      }
+    }
 
     eng.pars = Array.from(dash.querySelectorAll('[data-parallax]')).map((el) => ({
       el, k: parseFloat(el.getAttribute('data-parallax')) || 0.1,
@@ -838,6 +855,95 @@
     if (bootLine) bootLine.style.transform = 'scaleX(0)';
   }
 
+  /* recommendations: duplicate the strip for a seamless loop + inject read-full controls */
+  function initRecMarquee() {
+    const wrap = dash.querySelector('.d-rec-marquee');
+    const track = wrap ? wrap.querySelector('.rec-track') : null;
+    const group = track ? track.querySelector('.rec-group') : null;
+    if (!wrap || !track || !group || wrap.dataset.recInit) return;
+    wrap.dataset.recInit = '1';
+    group.querySelectorAll('.rec').forEach((card) => {
+      const who = card.querySelector('figcaption b');
+      const name = who ? who.textContent.trim() : 'colleague';
+      card.setAttribute('data-cursor', 'Read full');
+      const cap = card.querySelector('figcaption');
+      if (cap && !cap.querySelector('.rec-open')) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'rec-open';
+        btn.setAttribute('aria-label', 'Read the full recommendation from ' + name);
+        btn.innerHTML = 'Read full <i aria-hidden="true">↗</i>';
+        cap.appendChild(btn);
+      }
+    });
+    const clone = group.cloneNode(true);
+    clone.classList.add('rec-group-clone');
+    clone.setAttribute('aria-hidden', 'true');
+    clone.inert = true;
+    track.appendChild(clone);
+  }
+
+  /* full recommendation dialog */
+  function initRecModal() {
+    const modal = $('#recModal');
+    const wrap = dash.querySelector('.d-rec-marquee');
+    if (!modal || !wrap) return;
+    const qEl = $('#recModalQuote'), nameEl = $('#recModalName'), metaEl = $('#recModalMeta');
+    const linkEl = $('#recModalLink'), xEl = $('#recModalX');
+    let open = false, lastFocus = null, hideT = 0;
+    const setOpen = (v) => {
+      if (v === open) return;
+      open = v;
+      eng.recHold = v;
+      if (v) {
+        clearTimeout(hideT);
+        lastFocus = document.activeElement;
+        modal.hidden = false;
+        requestAnimationFrame(() => modal.classList.add('on'));
+        if (xEl) xEl.focus({ preventScroll: true });
+      } else {
+        modal.classList.remove('on');
+        hideT = setTimeout(() => { if (!open) modal.hidden = true; }, 280);
+        if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+      }
+    };
+    const openCard = (card) => {
+      const bq = card.querySelector('blockquote');
+      const who = card.querySelector('figcaption b');
+      const a = who ? who.querySelector('a') : null;
+      const meta = card.querySelector('figcaption > span');
+      if (!bq || !qEl || !nameEl || !metaEl) return;
+      qEl.innerHTML = bq.innerHTML;
+      qEl.lang = bq.getAttribute('lang') || 'en';
+      nameEl.textContent = who ? who.textContent.trim() : '';
+      metaEl.textContent = meta ? meta.textContent.trim() : '';
+      if (linkEl) linkEl.href = a && a.href ? a.href : 'https://www.linkedin.com/in/drekurnia/';
+      setOpen(true);
+    };
+    wrap.addEventListener('click', (e) => {
+      const t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('a') || t.closest('.rec-group-clone')) return;
+      const card = t.closest('.rec');
+      if (!card) return;
+      const sel = window.getSelection ? String(window.getSelection()) : '';
+      if (sel && sel.length > 2) return;
+      openCard(card);
+    });
+    if (xEl) xEl.addEventListener('click', () => setOpen(false));
+    modal.addEventListener('click', (e) => { if (e.target === modal) setOpen(false); });
+    addEventListener('keydown', (e) => {
+      if (!open) return;
+      if (e.key === 'Escape') { setOpen(false); return; }
+      if (e.key !== 'Tab') return;
+      const f = Array.from(modal.querySelectorAll('button, a[href]'));
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+  }
+
   function initDashMotion() {
     if (root.dataset.dashInit) return;
     root.dataset.dashInit = '1';
@@ -851,6 +957,8 @@
     initEgg();
     initDashProgress();
     initRail();
+    initRecMarquee();
+    initRecModal();
     initEngine();
   }
 
