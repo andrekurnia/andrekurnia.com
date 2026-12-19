@@ -714,14 +714,11 @@ html[data-theme="dark"] .cap-art { --art-acc-h: #0b9e53; }
 .xp-when > span { display: block; }
 .xp-dur { margin-top: 4px; letter-spacing: .1em; opacity: .8; }
 .xp-head { display: flex; align-items: center; gap: clamp(12px, 1.6vw, 20px); }
-.xp-logo {
-  flex: none; height: 46px; min-width: 68px; padding: 5px 12px;
-  display: grid; place-items: center; overflow: hidden;
-  background: #f5f5f2; border: 1px solid var(--p-line); border-radius: 3px;
-  transition: border-color .3s ease;
-}
-.xp:hover .xp-logo { border-color: var(--p-rule); }
-.xp-logo img { display: block; max-height: 34px; max-width: 120px; width: auto; height: auto; object-fit: contain; }
+.xp-logo { flex: none; display: flex; align-items: center; justify-content: center; width: 170px; height: 46px; }
+.xp-logo img { display: block; height: 34px; width: auto; max-width: 100%; object-fit: contain; }
+.xp-logo .lg-dark { display: none; }
+html[data-theme="dark"] .xp-logo .lg-light { display: none; }
+html[data-theme="dark"] .xp-logo .lg-dark { display: block; }
 .xp-id { min-width: 0; }
 .xp-id h3 a {
   background-image: linear-gradient(currentColor, currentColor); background-repeat: no-repeat;
@@ -1140,6 +1137,8 @@ html.dash-open .d-rail { opacity: 1; visibility: visible; transition: opacity .5
   .d-ghost { font-size: 128px; top: 44px; right: -6px; }
   .xp { grid-template-columns: 1fr; gap: 8px; }
   .xp-when { padding-top: 0; }
+  .xp-logo { width: 92px; height: 40px; }
+  .xp-logo img { height: 28px; }
   .d-feature-body { grid-template-columns: 1fr; }
   .d-feature-aux { align-items: flex-start; margin-top: 26px; }
   .d-feature-star { order: -1; }
