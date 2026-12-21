@@ -375,6 +375,68 @@
     </div>
   </div>
 
+  <!-- organizations & volunteering dialog -->
+  <div class="egg" id="orgsModal" data-modal role="dialog" aria-modal="true" aria-labelledby="orgsModalTitle" hidden>
+    <div class="egg-card more-card" role="document">
+      <div class="egg-top"><span>Organizations &amp; Volunteering</span><button type="button" class="egg-x" data-modal-close>[ close ]</button></div>
+      <h3 id="orgsModalTitle">Campus leadership</h3>
+      <p class="more-note">Pelita Harapan University · 2016 — 2018 · 8 roles</p>
+      <ul class="d-list more-list">
+        <li><span class="li-when">2018</span><span class="li-main">Youth Camp UPH 2018<span class="li-sub">Head of Content &amp; Media · May — Sep 2018</span></span></li>
+        <li><span class="li-when">2018</span><span class="li-main">Blockchain Potential Seminar 2018<span class="li-sub">Documentation · Jun 2018</span></span></li>
+        <li><span class="li-when">2018</span><span class="li-main">Ambassadors of UPH 2018<span class="li-sub">Head Coordinator — Documentation &amp; Media · Sep 2017 — Jun 2018</span></span></li>
+        <li><span class="li-when">2018</span><span class="li-main">Career Expo 2018<span class="li-sub">Multimedia, Documentation, Design &amp; Decoration · Oct 2017 — Mar 2018</span></span></li>
+        <li><span class="li-when">2017</span><span class="li-main">National Programming &amp; Logic Competition 2017<span class="li-sub">Liaison Officer · Sep 2017</span></span></li>
+        <li><span class="li-when">2017</span><span class="li-main">IPAD UPH Sports<span class="li-sub">Head of External Division · Aug 2016 — Jul 2017</span></span></li>
+        <li><span class="li-when">2017</span><span class="li-main">Week of Champions 2017<span class="li-sub">Media Division · Jan — Jun 2017</span></span></li>
+        <li><span class="li-when">2017</span><span class="li-main">Elefaith UPH 2017<span class="li-sub">Stage Manager · Nov 2016 — Apr 2017</span></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- earlier career dialog -->
+  <div class="egg" id="earlyModal" data-modal role="dialog" aria-modal="true" aria-labelledby="earlyModalTitle" hidden>
+    <div class="egg-card more-card" role="document">
+      <div class="egg-top"><span>Earlier Chapters</span><button type="button" class="egg-x" data-modal-close>[ close ]</button></div>
+      <h3 id="earlyModalTitle">IT project management, media &amp; production</h3>
+      <p class="more-note">2016 — 2020 · 4 roles</p>
+      <div class="more-xp">
+        <article class="xp">
+          <span class="xp-when"><span>Feb 2020 — Jul 2020</span><span class="xp-dur">6 mos</span></span>
+          <div>
+            <h3>IT Project Manager</h3>
+            <span class="xp-co">Pelita Harapan University</span>
+            <p>Built a task and project management system for the university — Microsoft Teams integration for meetings, and Notion for documentation, notes and tracking.</p>
+          </div>
+        </article>
+        <div class="xp-era"><span>Media, production &amp; community</span><i aria-hidden="true"></i></div>
+        <article class="xp">
+          <span class="xp-when">Jan 2019 — Dec 2019</span>
+          <div>
+            <h3>Project Manager &amp; Video Producer</h3>
+            <span class="xp-co">Localin Indonesia</span>
+            <p>Started as a video producer at a community-service startup — pre-production, production and post-production — then took over a production team covering copywriting, photography, cinematography and editing.</p>
+          </div>
+        </article>
+        <article class="xp">
+          <span class="xp-when">Jan 2018 — Nov 2018</span>
+          <div>
+            <h3>Event Photographer</h3>
+            <span class="xp-co">Nicestlens Creative</span>
+            <p>Founded a creative work-group documenting weddings, engagements and corporate events — product launches, annual events and conferences.</p>
+          </div>
+        </article>
+        <article class="xp">
+          <span class="xp-when">May 2016 — Apr 2018</span>
+          <div>
+            <h3>Content Editor</h3>
+            <span class="xp-co">Beautiful Destinations</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+
   <!-- ================= Dashboard ================= -->
   <section id="dashboard" aria-label="Dashboard" inert>
     <div class="d-amb" aria-hidden="true"><canvas id="ambField"></canvas></div>
@@ -864,38 +926,16 @@
               </ol>
             </div>
           </article>
-          <article class="xp rv">
-            <span class="xp-when"><span>Feb 2020 — Jul 2020</span><span class="xp-dur">6 mos</span></span>
-            <div>
-              <h3>IT Project Manager</h3>
-              <span class="xp-co">Pelita Harapan University</span>
-              <p>Built a task and project management system for the university — Microsoft Teams integration for meetings, and Notion for documentation, notes and tracking.</p>
-            </div>
-          </article>
-          <div class="xp-era rv"><span>Earlier chapters — media, production &amp; community</span><i aria-hidden="true"></i></div>
-          <article class="xp xp-early rv">
-            <span class="xp-when">Jan 2019 — Dec 2019</span>
-            <div>
-              <h3>Project Manager &amp; Video Producer</h3>
-              <span class="xp-co">Localin Indonesia</span>
-              <p>Started as a video producer at a community-service startup — pre-production, production and post-production — then took over a production team covering copywriting, photography, cinematography and editing.</p>
-            </div>
-          </article>
-          <article class="xp xp-early rv">
-            <span class="xp-when">Jan 2018 — Nov 2018</span>
-            <div>
-              <h3>Event Photographer</h3>
-              <span class="xp-co">Nicestlens Creative</span>
-              <p>Founded a creative work-group documenting weddings, engagements and corporate events — product launches, annual events and conferences.</p>
-            </div>
-          </article>
-          <article class="xp xp-early rv">
-            <span class="xp-when">May 2016 — Apr 2018</span>
-            <div>
-              <h3>Content Editor</h3>
-              <span class="xp-co">Beautiful Destinations</span>
-            </div>
-          </article>
+          <div class="xp-more rv">
+            <button type="button" class="more-row" id="earlyBtn" aria-haspopup="dialog" aria-controls="earlyModal" aria-expanded="false" data-modal-open="earlyModal" data-cursor="Open">
+              <span class="xp-when">2016 — 2020</span>
+              <span class="more-body">
+                <span class="more-title">Earlier chapters</span>
+                <span class="more-sub">IT project management, media &amp; production · 4 roles</span>
+              </span>
+              <span class="more-act">Open <i aria-hidden="true">↗</i></span>
+            </button>
+          </div>
         </div>
       </section>
 
@@ -992,20 +1032,14 @@
         </div>
 
         <div class="d-sub-sec d-orgs rv">
-          <div class="d-sub-head">
-            <span class="d-label" data-scramble>Organizations &amp; volunteering</span>
-            <span class="d-sub-note">Campus leadership — Pelita Harapan University · 2016 — 2018</span>
-          </div>
-          <ul class="d-list d-org-grid">
-            <li><span class="li-when">2018</span><span class="li-main">Youth Camp UPH 2018<span class="li-sub">Head of Content &amp; Media · May — Sep 2018</span></span></li>
-            <li><span class="li-when">2018</span><span class="li-main">Blockchain Potential Seminar 2018<span class="li-sub">Documentation · Jun 2018</span></span></li>
-            <li><span class="li-when">2018</span><span class="li-main">Ambassadors of UPH 2018<span class="li-sub">Head Coordinator — Documentation &amp; Media · Sep 2017 — Jun 2018</span></span></li>
-            <li><span class="li-when">2018</span><span class="li-main">Career Expo 2018<span class="li-sub">Multimedia, Documentation, Design &amp; Decoration · Oct 2017 — Mar 2018</span></span></li>
-            <li><span class="li-when">2017</span><span class="li-main">National Programming &amp; Logic Competition 2017<span class="li-sub">Liaison Officer · Sep 2017</span></span></li>
-            <li><span class="li-when">2017</span><span class="li-main">IPAD UPH Sports<span class="li-sub">Head of External Division · Aug 2016 — Jul 2017</span></span></li>
-            <li><span class="li-when">2017</span><span class="li-main">Week of Champions 2017<span class="li-sub">Media Division · Jan — Jun 2017</span></span></li>
-            <li><span class="li-when">2017</span><span class="li-main">Elefaith UPH 2017<span class="li-sub">Stage Manager · Nov 2016 — Apr 2017</span></span></li>
-          </ul>
+          <button type="button" class="more-row" id="orgsBtn" aria-haspopup="dialog" aria-controls="orgsModal" aria-expanded="false" data-modal-open="orgsModal" data-cursor="Open">
+            <span class="xp-when">2016 — 2018</span>
+            <span class="more-body">
+              <span class="more-title">Organizations &amp; volunteering</span>
+              <span class="more-sub">Campus leadership at Pelita Harapan University · 8 roles</span>
+            </span>
+            <span class="more-act">Open <i aria-hidden="true">↗</i></span>
+          </button>
         </div>
 
         <div class="d-sub-sec d-recs rv">

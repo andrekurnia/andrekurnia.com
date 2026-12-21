@@ -1160,6 +1160,45 @@
     });
   }
 
+  /* info dialogs: organizations & earlier career */
+  function initInfoModals() {
+    document.querySelectorAll('.egg[data-modal]').forEach((modal) => {
+      const btn = document.querySelector('[data-modal-open="' + modal.id + '"]');
+      if (!btn) return;
+      const xEl = modal.querySelector('[data-modal-close]');
+      let open = false, lastFocus = null, hideT = 0;
+      const setOpen = (v) => {
+        if (v === open) return;
+        open = v;
+        btn.setAttribute('aria-expanded', v ? 'true' : 'false');
+        if (v) {
+          clearTimeout(hideT);
+          lastFocus = document.activeElement;
+          modal.hidden = false;
+          requestAnimationFrame(() => modal.classList.add('on'));
+          if (xEl) xEl.focus({ preventScroll: true });
+        } else {
+          modal.classList.remove('on');
+          hideT = setTimeout(() => { if (!open) modal.hidden = true; }, 280);
+          if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+        }
+      };
+      btn.addEventListener('click', () => setOpen(true));
+      if (xEl) xEl.addEventListener('click', () => setOpen(false));
+      modal.addEventListener('click', (e) => { if (e.target === modal) setOpen(false); });
+      addEventListener('keydown', (e) => {
+        if (!open) return;
+        if (e.key === 'Escape') { setOpen(false); return; }
+        if (e.key !== 'Tab') return;
+        const f = Array.from(modal.querySelectorAll('button, a[href]'));
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      });
+    });
+  }
+
   function initDashMotion() {
     if (root.dataset.dashInit) return;
     root.dataset.dashInit = '1';
@@ -1176,6 +1215,7 @@
     initRail();
     initRecMarquee();
     initRecModal();
+    initInfoModals();
     initEngine();
   }
 
