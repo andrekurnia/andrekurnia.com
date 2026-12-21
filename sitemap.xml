@@ -1,9 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://andrekurnia.com/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://andrekurnia.com/assets/og-card.png</image:loc>
+      <image:title>Andre Kurnia — Data &amp; AI Solution Architect</image:title>
+      <image:caption>Andre Kurnia — Data &amp; AI Solution Architect. I build AI applications that ship. See the work, then tell me what you’re building.</image:caption>
+    </image:image>
   </url>
 </urlset>
