@@ -57,7 +57,6 @@
   const dash = $('#dashboard');
   const hud = $('.hud');
   const btnBack = $('#btnBack');
-  const btnTop = $('#btnTop');
   const flatEl = $('#flat');
   const glitchEl = $('#glitch');
   const gMain = $('#gMain');
@@ -180,7 +179,6 @@
   const bootLine = $('#bootLine');
   const eggEl = $('#egg');
   const eggBtn = $('#eggBtn');
-  const btnCopy = $('#btnCopy');
   const dashProg = $('#dashProg');
   const ROLE_WORDS = ['AI applications', 'cloud platforms', 'GPU infrastructure', 'DevSecOps pipelines', 'enterprise AI platforms'];
   const CAP_ROMAN = ['i', 'ii', 'iii', 'iv'];
@@ -951,29 +949,6 @@
     eng.raf = requestAnimationFrame(engineFrame);
   }
 
-  /* copy-email micro-interaction */
-  function initCopy() {
-    if (!btnCopy) return;
-    const txt = $('#btnCopyTxt');
-    let t = 0;
-    btnCopy.addEventListener('click', async () => {
-      const v = btnCopy.getAttribute('data-copy') || '';
-      let ok = false;
-      try { await navigator.clipboard.writeText(v); ok = true; } catch (e) {
-        try {
-          const ta = document.createElement('textarea');
-          ta.value = v; ta.style.position = 'fixed'; ta.style.opacity = '0';
-          document.body.appendChild(ta); ta.select();
-          ok = document.execCommand('copy'); ta.remove();
-        } catch (e2) {}
-      }
-      if (txt) txt.textContent = ok ? 'Copied ✓' : 'hello@andrekurnia.com';
-      btnCopy.classList.toggle('copied', ok);
-      clearTimeout(t);
-      t = setTimeout(() => { if (txt) txt.textContent = 'Copy email'; btnCopy.classList.remove('copied'); }, 1900);
-    });
-  }
-
   /* confidential easter egg */
   function initEgg() {
     if (!eggEl || !eggBtn) return;
@@ -1209,7 +1184,6 @@
     if (dyna) root.classList.add('dyna');
     initMagnets();
     initTilt();
-    initCopy();
     initEgg();
     initDashProgress();
     initRail();
@@ -2020,7 +1994,6 @@ void main() {
     dash.addEventListener('touchend', () => { tracking = false; pullAcc = 0; }, { passive: true });
 
     btnBack.addEventListener('click', () => closeDashboard('last'));
-    btnTop.addEventListener('click', () => closeDashboard('start'));
   }
 
   /* ---------------- input ---------------- */
