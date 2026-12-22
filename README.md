@@ -14,6 +14,8 @@ The site is a single-page, zero-dependency static build — hand-written HTML, C
 - **Custom caret cursor** on pointer devices
 - **Self-hosted fonts** — Montserrat (variable) and IBM Plex Mono, both under the SIL Open Font License (see `fonts/OFL-*.txt`)
 - **Overlay dialogs** — organizations & volunteering, earlier chapters, and recommendations open in focused, keyboard-accessible modals
+- **Selected work** — four case studies (smart building, enterprise AI platform, solar-energy cloud, virtual expo), each with key numbers, stack and public reference links
+- **Downloadable CV** — `assets/Andre-Kurnia-CV.pdf` is the public web copy of the CV (work email only, no phone number); the master CV is kept outside the repository
 - **Responsive** — desktop, tablet and mobile layouts
 - **SEO ready** — canonical URL, Open Graph / Twitter cards, JSON-LD (`Person`, `WebSite`, `ProfilePage`, `ProfessionalService`), `robots.txt` and `sitemap.xml`
 
@@ -26,6 +28,7 @@ The site is a single-page, zero-dependency static build — hand-written HTML, C
 ├── app.js                      # intro stage, dashboard motion, theme, dialogs
 ├── assets/
 │   ├── og-card.png             # social share card (1200x630)
+│   ├── Andre-Kurnia-CV.pdf     # downloadable CV (redacted web copy)
 │   └── logos/                  # company logos, light/dark variants
 ├── fonts/                      # self-hosted woff2 files + OFL license texts
 ├── robots.txt
@@ -45,6 +48,7 @@ The dashboard is one page with anchored sections:
 | Overview     | `#d-overview` | Positioning, key numbers, availability               |
 | Expertise    | `#d-expertise`| AI use cases, cloud architecture, delivery practice  |
 | Experience   | `#d-experience` | Roles at EasternStack.AI, Indo Internet, Logicalis, Xurya Daya, Adira Finance, plus an "Earlier chapters" dialog |
+| Selected work| `#d-work`     | Case studies with key numbers, stack and public references   |
 | Stack        | `#d-stack`    | Clouds, platforms and tooling                        |
 | Proof        | `#d-proof`    | Certifications, speaking, writing, recommendations, organizations dialog |
 | Contact      | `#d-contact`  | Email, LinkedIn, GitHub, speaking links              |
@@ -64,6 +68,7 @@ python -m http.server 8080
 - **Dashboard copy** — the sections inside `index.html`
 - **Colors, type and spacing** — CSS custom properties at the top of `styles.css` (`:root` for light, `[data-theme="dark"]` for dark)
 - **Metadata and structured data** — the `<head>` of `index.html`; keep `sitemap.xml` and `robots.txt` in sync when URLs change
+- **CV** — replace `assets/Andre-Kurnia-CV.pdf` with the redacted web copy only (no phone number or personal email); never commit the master CV
 
 ## Deployment
 

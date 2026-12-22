@@ -813,7 +813,38 @@ html[data-theme="dark"] .xp-logo .lg-dark { display: block; }
 .more-row:hover .more-act, .more-row:focus-visible .more-act { background: var(--green-deep); box-shadow: 0 0 24px rgba(0, 230, 118, .38); }
 .more-row:hover .more-act i, .more-row:focus-visible .more-act i { transform: translate(3px, -3px); }
 
-/* 04 stack */
+/* 04 selected work */
+.d-wk-list { border-bottom: 1px solid var(--p-line); }
+.wk {
+  position: relative;
+  display: grid; grid-template-columns: 210px 1fr; gap: clamp(16px, 3vw, 44px);
+  padding: 26px 0 28px; border-top: 1px solid var(--p-line);
+}
+.wk:first-of-type { border-top: 0; padding-top: 4px; }
+.wk.rv { transition: opacity .7s ease, transform .9s var(--ease), padding .45s var(--ease), background .3s ease; }
+.wk:hover { padding-left: 16px; padding-right: 16px; background: var(--card); }
+.wk-side { display: flex; flex-direction: column; gap: 6px; }
+.wk-n { font: 500 11px/1.4 var(--term); letter-spacing: .1em; color: var(--p-mute); }
+.wk-when { font: 500 11px/1.5 var(--term); letter-spacing: .08em; text-transform: uppercase; color: var(--p-ink); white-space: nowrap; }
+.wk-where { font: 400 10.5px/1.55 var(--term); letter-spacing: .07em; text-transform: uppercase; color: var(--p-mute); }
+.wk-body { min-width: 0; }
+.wk-title { font: 600 clamp(20px, 2vw, 27px)/1.15 var(--sans); letter-spacing: -.03em; text-wrap: balance; }
+.wk-tag { display: block; margin-top: 6px; font: 500 10.5px/1.4 var(--term); letter-spacing: .1em; text-transform: uppercase; color: var(--p-accent); }
+.wk-desc { margin-top: 10px; font: 400 15.5px/1.55 var(--sans); color: var(--p-soft); max-width: 74ch; }
+.wk-facts { list-style: none; display: flex; flex-wrap: wrap; gap: 10px clamp(22px, 3vw, 40px); margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--p-line); }
+.wk-facts li { display: flex; flex-direction: column; gap: 4px; }
+.wk-facts b { font: 600 clamp(17px, 1.6vw, 22px)/1.1 var(--sans); letter-spacing: -.025em; color: var(--p-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.wk-facts span { font: 500 9.5px/1.4 var(--term); letter-spacing: .1em; text-transform: uppercase; color: var(--p-mute); }
+.wk-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.wk-stack .chip { padding: 7px 9px; font-size: 10px; }
+.wk-refs { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--p-line); }
+.wk-refs .d-label { flex: none; }
+.wk-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.wk-links a { font: 500 13px/1.5 var(--sans); color: var(--p-ink); border-bottom: 1px solid var(--p-rule); transition: border-color .25s, color .25s; }
+.wk-links a:hover { border-color: var(--p-ink); }
+.wk-links a i { font-style: normal; font-size: 10px; color: var(--p-mute); margin-left: 3px; }
+
+/* 05 stack */
 .d-sk-grid { display: grid; grid-template-columns: 1.04fr .96fr; gap: clamp(28px, 5vw, 72px); align-items: start; }
 .skill { padding: 15px 0 19px; border-bottom: 1px solid var(--p-line); }
 .skill:first-child { border-top: 1px solid var(--p-line); }
@@ -845,7 +876,7 @@ html[data-theme="dark"] .xp-logo .lg-dark { display: block; }
 .chip.acc { background: var(--green); border-color: var(--green); color: var(--green-ink); font-weight: 600; box-shadow: 0 0 18px rgba(0, 230, 118, .22); }
 .chip.acc:hover { background: var(--green-deep); border-color: var(--green-deep); }
 
-/* 05 proof */
+/* 06 proof */
 .d-proof-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: start; }
 .d-list { list-style: none; margin-top: 14px; border-top: 1px solid var(--p-ink); }
 .d-list li { position: relative; display: flex; gap: 18px; align-items: baseline; padding: 15px 0 16px; border-bottom: 1px solid var(--p-line); transition: padding-left .4s var(--ease), padding-right .4s var(--ease), background .3s ease; }
@@ -861,7 +892,7 @@ html[data-theme="dark"] .xp-logo .lg-dark { display: block; }
 .d-edu { margin-top: 30px; }
 .d-edu p { margin-top: 12px; font: 500 16px/1.4 var(--sans); letter-spacing: -.015em; }
 
-/* 05 proof — linkedin depth */
+/* 06 proof — linkedin depth */
 .d-sub-sec { margin-top: clamp(40px, 6vw, 76px); }
 .d-sub-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; }
 .d-sub-note { font: 400 10.5px/1.6 var(--term); letter-spacing: .1em; text-transform: uppercase; color: var(--p-mute); }
@@ -937,7 +968,7 @@ html:not(.dyna) .d-rec-marquee:focus-within .rec-track { animation-play-state: p
 .note:hover .note-more { color: var(--paper); }
 .note:hover .note-more i { transform: translate(4px, -4px); }
 
-/* 06 contact */
+/* 07 contact */
 .d-contact {
   position: relative; overflow: hidden;
   margin: clamp(64px, 9vw, 110px) 0 0; border-radius: 2px;
@@ -1215,6 +1246,8 @@ html.dash-open .d-rail { opacity: 1; visibility: visible; transition: opacity .5
   .rec { width: min(80vw, 330px); height: 344px; padding: 22px; }
   .rec-group { gap: 16px; padding-right: 16px; }
   .d-ghost { font-size: 128px; top: 44px; right: -6px; }
+  .wk { grid-template-columns: 1fr; gap: 10px; }
+  .wk-side { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
   .xp { grid-template-columns: 1fr; gap: 8px; }
   .xp-when { padding-top: 0; }
   .xp-logo { width: 92px; height: 40px; }
@@ -1244,7 +1277,7 @@ html.dash-open .d-rail { opacity: 1; visibility: visible; transition: opacity .5
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; }
   #stage, #dashboard, .rv, .cap.rv, .o-card.rv, .skill-bar b, .dash-nav a, .pill, .d-foot-col a, .xp p a, .o-card p a,
-  .xp, .xp.rv, .xp h3, .cap h3, .d-list li, .d-list li::after, .o-card::after, .o-card::before, .f-chip, .d-role-slot, .egg, .egg-card, .egg-btn, .boot, .cursor-tag,
+  .xp, .xp.rv, .xp h3, .wk, .wk-links a, .cap h3, .d-list li, .d-list li::after, .o-card::after, .o-card::before, .f-chip, .d-role-slot, .egg, .egg-card, .egg-btn, .boot, .cursor-tag,
   .cursor-ring, .d-foot-mark span, .d-cap-track, .d-ghost, .d-feature-star, .d-badge,
   .rec, .rec-mark, .note, .note-meta, .note h3, .note p, .note-more, .note-more i, .d-list .li-main a, .d-sub-note a,
   .more-row, .more-row .xp-when, .more-act, .more-act i,
