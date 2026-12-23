@@ -17,7 +17,8 @@ The site is a single-page, zero-dependency static build — hand-written HTML, C
 - **Selected work** — four case studies (smart building, enterprise AI platform, solar-energy cloud, virtual expo), each with key numbers, stack and public reference links
 - **Downloadable CV** — `assets/Andre-Kurnia-CV.pdf` is the public web copy of the CV (work email only, no phone number); the master CV is kept outside the repository
 - **Responsive** — desktop, tablet and mobile layouts
-- **SEO ready** — canonical URL, Open Graph / Twitter cards, JSON-LD (`Person`, `WebSite`, `ProfilePage`, `ProfessionalService`), `robots.txt` and `sitemap.xml`
+- **404 page** — branded `404.html` (self-contained, `noindex, follow`) served by GitHub Pages for unknown paths, with root-relative asset paths throughout
+- **SEO ready** — canonical URL, Open Graph / Twitter cards, JSON-LD (`Person`, `WebSite`, `ProfilePage`, `ProfessionalService`), `robots.txt` (search + AI answer engines allowed; training-only crawlers blocked), `sitemap.xml`
 
 ## Repository layout
 
@@ -26,8 +27,9 @@ The site is a single-page, zero-dependency static build — hand-written HTML, C
 ├── index.html                  # markup, metadata, JSON-LD
 ├── styles.css                  # design tokens, themes, layouts, motion
 ├── app.js                      # intro stage, dashboard motion, theme, dialogs
+├── 404.html                    # self-contained not-found page (noindex)
 ├── assets/
-│   ├── og-card.png             # social share card (1200x630)
+│   ├── og-card.jpg             # social share card (1200x630)
 │   ├── Andre-Kurnia-CV.pdf     # downloadable CV (redacted web copy)
 │   └── logos/                  # company logos, light/dark variants
 ├── fonts/                      # self-hosted woff2 files + OFL license texts
@@ -55,7 +57,7 @@ The dashboard is one page with anchored sections:
 
 ## Local preview
 
-No build or install step is needed. Either open `index.html` directly in a browser, or serve the folder with any static server:
+No build or install step is needed, but serve the folder with any static server — asset paths are root-relative, so opening `index.html` directly via `file://` will not load CSS, JS or fonts:
 
 ```sh
 python -m http.server 8080
@@ -68,6 +70,8 @@ python -m http.server 8080
 - **Dashboard copy** — the sections inside `index.html`
 - **Colors, type and spacing** — CSS custom properties at the top of `styles.css` (`:root` for light, `[data-theme="dark"]` for dark)
 - **Metadata and structured data** — the `<head>` of `index.html`; keep `sitemap.xml` and `robots.txt` in sync when URLs change
+- **404 page** — `404.html` is self-contained (inline CSS/JS, `/fonts/...` root paths) and stays `noindex, follow`; keep its links root-relative
+- **Crawler policy** — `robots.txt` allows search + AI answer engines and blocks training-only crawlers; mirror any Cloudflare AI-bot setting to match
 - **CV** — replace `assets/Andre-Kurnia-CV.pdf` with the redacted web copy only (no phone number or personal email); never commit the master CV
 
 ## Deployment
