@@ -1931,17 +1931,28 @@ void main() {
     root.classList.toggle('dash-open', on);
     document.body.classList.toggle('dash-open', on);
   }
-  function openDashboard() {
+  function hashSection() {
+    if (!/^#d-[a-z]+$/.test(location.hash)) return null;
+    const t = document.getElementById(location.hash.slice(1));
+    return t && dash.contains(t) ? t : null;
+  }
+  function jumpToDashSection(t, behavior) {
+    if (!t) return;
+    const y = t.getBoundingClientRect().top - dash.getBoundingClientRect().top + dash.scrollTop - 44;
+    dash.scrollTo({ top: Math.max(0, Math.round(y)), behavior: behavior || 'instant' });
+  }
+  function openDashboard(section) {
     if (dashOpen) return;
     dashOpen = true;
     if (glState !== 'idle') glHide();
     if (raf) { cancelAnimationFrame(raf); raf = 0; }
     setDashClass(true);
     dash.removeAttribute('inert');
-    dash.scrollTo({ top: 0, behavior: 'instant' });
+    layoutPin();
+    if (section) jumpToDashSection(section, 'instant');
+    else dash.scrollTo({ top: 0, behavior: 'instant' });
     pullAcc = 0;
     eng.sCur = 0; eng.sTgt = 0; eng.sActive = false; eng.prevY = 0; eng.vel = 0;
-    layoutPin();
     startField();
     if (!runBoot()) {
       root.classList.add('lit');
@@ -2120,6 +2131,22 @@ void main() {
   initDashMotion();
   wireDashboard();
   wireReveal();
+
+  const initialSec = hashSection();
+  if (initialSec) {
+    p = END; target = END;
+    openDashboard(initialSec);
+  }
+  addEventListener('hashchange', () => {
+    const t = hashSection();
+    if (!t) return;
+    if (!dashOpen) {
+      p = END; target = END;
+      openDashboard(t);
+    } else {
+      jumpToDashSection(t, 'smooth');
+    }
+  });
 
   introT0 = performance.now();
   lastNow = introT0;

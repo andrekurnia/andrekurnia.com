@@ -28,6 +28,9 @@ The site is a single-page, zero-dependency static build — hand-written HTML, C
 ├── styles.css                  # design tokens, themes, layouts, motion
 ├── app.js                      # intro stage, dashboard motion, theme, dialogs
 ├── 404.html                    # self-contained not-found page (noindex)
+├── .nojekyll                   # serve .well-known verbatim (no Jekyll build)
+├── .well-known/
+│   └── security.txt            # RFC 9116 security contact
 ├── assets/
 │   ├── og-card.jpg             # social share card (1200x630)
 │   ├── Andre-Kurnia-CV.pdf     # downloadable CV (redacted web copy)
@@ -71,6 +74,7 @@ python -m http.server 8080
 - **Colors, type and spacing** — CSS custom properties at the top of `styles.css` (`:root` for light, `[data-theme="dark"]` for dark)
 - **Metadata and structured data** — the `<head>` of `index.html`; keep `sitemap.xml` and `robots.txt` in sync when URLs change
 - **404 page** — `404.html` is self-contained (inline CSS/JS, `/fonts/...` root paths) and stays `noindex, follow`; keep its links root-relative
+- **Security contact** — `.well-known/security.txt` is the RFC 9116 contact file; refresh `Expires` when it comes due and keep `.nojekyll` so the folder is served verbatim
 - **Crawler policy** — `robots.txt` allows search + AI answer engines and blocks training-only crawlers; mirror any Cloudflare AI-bot setting to match
 - **CV** — replace `assets/Andre-Kurnia-CV.pdf` with the redacted web copy only (no phone number or personal email); never commit the master CV
 
