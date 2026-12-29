@@ -10,6 +10,7 @@ The site is a single-page, zero-dependency static build — hand-written HTML, C
 
 - **No dependencies, no build** — three files (`index.html`, `styles.css`, `app.js`) plus static assets
 - **WebGL intro** — scroll-driven phrase stage with a flat CSS fallback when WebGL is unavailable or `prefers-reduced-motion: reduce` is set
+- **Skip intro** — a visible link jumps straight to the dashboard; `#d-…` section links open it directly
 - **Light / dark theme** — follows the OS preference by default; the toggle persists in `localStorage` (`ak-theme`)
 - **Custom caret cursor** on pointer devices
 - **Self-hosted fonts** — Montserrat (variable) and IBM Plex Mono, both under the SIL Open Font License (see `fonts/OFL-*.txt`)

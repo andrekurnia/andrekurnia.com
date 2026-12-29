@@ -287,7 +287,7 @@
         "@id": "https://andrekurnia.com/#portrait"
       },
       "inLanguage": "en",
-      "dateModified": "2026-12-23"
+      "dateModified": "2026-12-29"
     },
     {
       "@type": "ProfessionalService",
@@ -400,6 +400,8 @@
     <span class="mark"><i class="dot" aria-hidden="true"></i><span id="locCity">Jakarta, Indonesia</span><time id="locTime">02:20 PM</time></span>
     <span class="role">Portfolio — Data &amp; AI Solution Architect</span>
   </header>
+
+  <a class="skip-intro" id="skipIntro" href="#dashboard">Skip intro <span aria-hidden="true">↓</span></a>
 
   <!-- multilingual glitch greeting over the opening phrase -->
   <div class="glitch" id="glitch" aria-hidden="true">
@@ -534,12 +536,13 @@
   </div>
 
   <!-- ================= Dashboard ================= -->
-  <section id="dashboard" aria-label="Dashboard" inert>
+  <section id="dashboard" aria-label="Dashboard" tabindex="-1" inert>
     <div class="d-amb" aria-hidden="true"><canvas id="ambField"></canvas></div>
     <header class="dash-bar">
       <span class="dash-logo">AK<i>.</i></span>
       <span class="dash-bar-label">Index — 2026</span>
-      <nav class="dash-nav" aria-label="Dashboard sections">
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="dashNav"><i aria-hidden="true"></i></button>
+      <nav class="dash-nav" id="dashNav" aria-label="Dashboard sections">
         <a href="#d-overview">What I do</a>
         <a href="#d-expertise">Expertise</a>
         <a href="#d-experience">Experience</a>
@@ -549,7 +552,7 @@
         <a href="#d-contact">Contact</a>
         <a href="https://archives.andrekurnia.com" target="_blank" rel="noopener" data-cursor="Open the photo archive ↗">Archive ↗</a>
       </nav>
-      <button type="button" class="pill only-gl" id="btnBack">↑ Back to intro</button>
+      <button type="button" class="pill only-gl" id="btnBack" aria-label="Back to intro"><span aria-hidden="true">↑ <span class="pill-long">Back to </span>intro</span></button>
       <button type="button" class="theme-tog" id="themeTog" aria-label="Switch to dark mode" aria-pressed="false">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <circle class="tt-sun" cx="12" cy="12" r="4.4"/>
@@ -1163,44 +1166,36 @@
         <h2 class="d-stmt rv">The tools I reach for.</h2>
         <div class="d-sk-grid">
           <div class="d-skills">
-            <div class="skill rv" style="--v:94%;--d:0ms">
-              <div class="skill-top"><span class="skill-name">Docker</span><span class="skill-kind">Container platform</span><span class="skill-val">94%</span></div>
-              <i class="skill-bar"><b></b></i>
+            <div class="skill rv" style="--d:0ms">
+              <div class="skill-top"><span class="skill-name">Docker</span><span class="skill-kind">Container platform</span></div>
             </div>
-            <div class="skill rv" style="--v:91%;--d:70ms">
-              <div class="skill-top"><span class="skill-name">Python</span><span class="skill-kind">Programming language</span><span class="skill-val">91%</span></div>
-              <i class="skill-bar"><b></b></i>
+            <div class="skill rv" style="--d:70ms">
+              <div class="skill-top"><span class="skill-name">Python</span><span class="skill-kind">Programming language</span></div>
             </div>
-            <div class="skill rv" style="--v:89%;--d:140ms">
-              <div class="skill-top"><span class="skill-name">Golang</span><span class="skill-kind">Programming language</span><span class="skill-val">89%</span></div>
-              <i class="skill-bar"><b></b></i>
+            <div class="skill rv" style="--d:140ms">
+              <div class="skill-top"><span class="skill-name">Golang</span><span class="skill-kind">Programming language</span></div>
             </div>
-            <div class="skill rv" style="--v:85%;--d:210ms">
-              <div class="skill-top"><span class="skill-name">YAML</span><span class="skill-kind">IaC &amp; config</span><span class="skill-val">85%</span></div>
-              <i class="skill-bar"><b></b></i>
+            <div class="skill rv" style="--d:210ms">
+              <div class="skill-top"><span class="skill-name">YAML</span><span class="skill-kind">IaC &amp; config</span></div>
             </div>
-            <div class="skill rv" style="--v:81%;--d:280ms">
-              <div class="skill-top"><span class="skill-name">MongoDB</span><span class="skill-kind">Database</span><span class="skill-val">81%</span></div>
-              <i class="skill-bar"><b></b></i>
+            <div class="skill rv" style="--d:280ms">
+              <div class="skill-top"><span class="skill-name">MongoDB</span><span class="skill-kind">Database</span></div>
             </div>
-            <div class="skill rv" style="--v:76%;--d:350ms">
-              <div class="skill-top"><span class="skill-name">Rust</span><span class="skill-kind">Programming language</span><span class="skill-val">76%</span></div>
-              <i class="skill-bar"><b></b></i>
+            <div class="skill rv" style="--d:350ms">
+              <div class="skill-top"><span class="skill-name">Rust</span><span class="skill-kind">Programming language</span></div>
             </div>
-            <div class="skill rv" style="--v:72%;--d:420ms">
-              <div class="skill-top"><span class="skill-name">PostgreSQL</span><span class="skill-kind">Database</span><span class="skill-val">72%</span></div>
-              <i class="skill-bar"><b></b></i>
+            <div class="skill rv" style="--d:420ms">
+              <div class="skill-top"><span class="skill-name">PostgreSQL</span><span class="skill-kind">Database</span></div>
             </div>
-            <div class="skill rv" style="--v:50%;--d:490ms">
-              <div class="skill-top"><span class="skill-name">JavaScript</span><span class="skill-kind">Scripting</span><span class="skill-val">50%</span></div>
-              <i class="skill-bar"><b></b></i>
+            <div class="skill rv" style="--d:490ms">
+              <div class="skill-top"><span class="skill-name">JavaScript</span><span class="skill-kind">Scripting</span></div>
             </div>
           </div>
           <aside class="d-extra rv">
             <span class="d-label">Also fluent in</span>
             <div class="d-stack">
               <span class="chip acc">Huawei Cloud</span><span class="chip acc">Alibaba Cloud</span><span class="chip">BytePlus Cloud</span><span class="chip">Azure</span><span class="chip">GCP</span><span class="chip">AWS</span>
-              <span class="chip">Kubernetes</span><span class="chip">Docker</span><span class="chip">Terraform</span><span class="chip">Vault</span><span class="chip">Consul</span>
+              <span class="chip">Kubernetes</span><span class="chip">Terraform</span><span class="chip">Vault</span><span class="chip">Consul</span>
               <span class="chip">Jenkins</span><span class="chip">GitLab CI/CD</span><span class="chip">Atlassian Bamboo</span><span class="chip">Red Hat OpenShift</span>
               <span class="chip">SonarQube</span><span class="chip">Snyk</span><span class="chip">Fortify</span><span class="chip">Istio</span><span class="chip">Prisma Cloud</span><span class="chip">F5 WAAP</span>
               <span class="chip">Grafana</span><span class="chip">Datadog</span><span class="chip">New Relic</span><span class="chip">Kibana</span><span class="chip">AppDynamics</span><span class="chip">ThousandEyes</span>
