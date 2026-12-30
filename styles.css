@@ -1084,6 +1084,30 @@ html:not(.dyna) .d-rec-marquee:focus-within .rec-track { animation-play-state: p
 .d-feature-rows span { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, .22); font: 500 11.5px/1.3 var(--term); letter-spacing: .08em; text-transform: uppercase; color: #fff; }
 .d-feature-rows b { color: rgba(255, 255, 255, .74); font-weight: 500; }
 
+/* featured build — KubeLumen (my own app) */
+.d-feature.kl { background: linear-gradient(135deg, #1b3a78 0%, #0f1e3d 52%, #0b1731 100%); }
+.d-feature.kl::before { background-image: radial-gradient(rgba(147, 180, 255, .3) 1px, transparent 1.4px); }
+.d-feature.kl::after { background: radial-gradient(620px circle at var(--mx, 86%) var(--my, 10%), rgba(147, 180, 255, .25), transparent 64%); }
+.d-feature.kl .d-feature-title { align-items: center; gap: .12em; font-size: clamp(44px, 7.6vw, 104px); letter-spacing: -.05em; }
+.d-feature.kl .d-feature-title i { display: inline-flex; margin-top: 0; font-size: .52em; color: rgba(234, 241, 255, .7); animation: spin 26s linear infinite; }
+.d-feature.kl .d-feature-title i svg { display: block; width: 1em; height: 1.14em; fill: currentColor; }
+.d-feature.kl .d-feature-title:hover i { color: #fff; }
+.d-feature.kl .f-chip { border-color: rgba(147, 180, 255, .42); color: #eaf1ff; }
+.d-feature.kl .f-chip:hover { background: #eaf1ff; color: #0b1731; border-color: #eaf1ff; }
+.d-feature.kl .btn-lime { background: #eaf1ff; color: #0b1731; }
+.d-feature.kl .btn-lime:hover { background: #fff; box-shadow: 0 12px 32px rgba(4, 10, 24, .32); }
+.kl-tile {
+  position: relative; display: grid; place-items: center;
+  width: clamp(96px, 10.5vw, 144px); aspect-ratio: 1;
+  background: #0f1e3d; border: 1px solid rgba(147, 180, 255, .34); border-radius: 27%;
+  box-shadow: 0 26px 60px rgba(4, 10, 24, .5), 0 0 0 1px rgba(4, 10, 24, .4);
+  animation: kl-glow 7s ease-in-out infinite;
+}
+.kl-tile svg { width: 46%; height: auto; fill: #eaf1ff; }
+@keyframes kl-glow {
+  50% { box-shadow: 0 26px 60px rgba(4, 10, 24, .5), 0 0 44px rgba(147, 180, 255, .32); border-color: rgba(147, 180, 255, .62); }
+}
+
 /* giant outline ticker */
 .d-giant {
   margin: clamp(56px, 8vw, 104px) calc(50% - 50vw) 0;
@@ -1251,6 +1275,7 @@ html.dash-open .d-rail { opacity: 1; visibility: visible; transition: opacity .5
   .d-feature-body { grid-template-columns: 1fr; }
   .d-feature-aux { align-items: flex-start; margin-top: 26px; }
   .d-feature-star { order: -1; }
+  .kl-tile { order: -1; }
   .d-feature-ring { right: auto; left: -24px; top: -30px; width: 170px; }
 }
 @media (max-width: 640px) {
@@ -1274,7 +1299,7 @@ html.dash-open .d-rail { opacity: 1; visibility: visible; transition: opacity .5
   *, *::before, *::after { animation: none !important; }
   #stage, #dashboard, .rv, .cap.rv, .o-card.rv, .skill-bar b, .dash-nav a, .pill, .d-foot-col a, .xp p a, .o-card p a,
   .xp, .xp.rv, .xp h3, .wk, .wk-links a, .cap h3, .d-list li, .d-list li::after, .o-card::after, .o-card::before, .f-chip, .d-role-slot, .egg, .egg-card, .egg-btn, .boot, .cursor-tag,
-  .cursor-ring, .d-foot-mark span, .d-cap-track, .d-ghost, .d-feature-star, .d-badge,
+  .cursor-ring, .d-foot-mark span, .d-cap-track, .d-ghost, .d-feature-star, .kl-tile, .d-feature.kl .d-feature-title i, .d-badge,
   .rec, .rec-mark, .note, .note-meta, .note h3, .note p, .note-more, .note-more i, .d-list .li-main a, .d-sub-note a,
   .more-row, .more-row .xp-when, .more-act, .more-act i,
   .theme-tog, .theme-tog .tt-sun, .theme-tog .tt-rays, .theme-tog .tt-moon { transition: none !important; }
