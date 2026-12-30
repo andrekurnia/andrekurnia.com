@@ -61,8 +61,6 @@
   --p-inv-rule: rgba(255, 255, 255, .5);
   --p-inv-dot: rgba(255, 255, 255, .28);
   --p-shadow: rgba(17, 18, 20, .07);
-  --p-bar-bg: rgba(0, 196, 99, .07);
-  --p-bar-tick: rgba(17, 18, 20, .14);
   --p-ink-hover: #2a2b2e;
   --panel: #101113;
   --panel-line: rgba(255, 255, 255, 0);
@@ -106,8 +104,6 @@ html[data-theme="dark"] {
   --p-inv-rule: rgba(17, 18, 20, .5);
   --p-inv-dot: rgba(17, 18, 20, .28);
   --p-shadow: rgba(0, 0, 0, .5);
-  --p-bar-bg: rgba(0, 230, 118, .08);
-  --p-bar-tick: rgba(242, 242, 240, .2);
   --p-ink-hover: #d8d8d5;
   --panel: #141518;
   --panel-line: rgba(242, 242, 240, .08);
@@ -295,7 +291,6 @@ html.flat .only-gl { display: none; }
 html.flat .dash-nav { display: none; }
 html.flat .dash-bar { position: static; border-radius: 0; }
 html.flat .rv { opacity: 1; transform: none; }
-html.flat .skill-bar b { transition: none; }
 html.flat .d-rail, html.flat .dash-prog, html.flat .boot { display: none; }
 html.flat .d-title .chi { transform: none !important; transition: none !important; }
 html.flat .h-an { opacity: 1 !important; transform: none !important; transition: none !important; }
@@ -846,28 +841,15 @@ html[data-theme="dark"] .xp-logo .lg-dark { display: block; }
 
 /* 05 stack */
 .d-sk-grid { display: grid; grid-template-columns: 1.04fr .96fr; gap: clamp(28px, 5vw, 72px); align-items: start; }
-.skill { padding: 15px 0 19px; border-bottom: 1px solid var(--p-line); }
+.skill { padding: 16px 0; border-bottom: 1px solid var(--p-line); }
 .skill:first-child { border-top: 1px solid var(--p-line); }
 .skill.rv { transition: opacity .7s ease var(--d, 0ms), transform .9s var(--ease) var(--d, 0ms); }
 .skill-top { display: flex; align-items: baseline; gap: 12px; }
 .skill-name { font: 600 15.5px/1 var(--sans); letter-spacing: -.015em; }
 .skill-kind { margin-left: auto; font: 400 11px/1 var(--term); letter-spacing: .1em; text-transform: uppercase; color: var(--p-mute); }
 .skill-val { width: 42px; text-align: right; font: 600 12px/1 var(--term); font-variant-numeric: tabular-nums; color: var(--green-num); }
-.skill-bar {
-  position: relative; display: block; margin-top: 13px; height: 5px;
-  background-color: var(--p-bar-bg);
-  background-image: repeating-linear-gradient(to right, var(--p-bar-tick) 0, var(--p-bar-tick) 1px, transparent 1px, transparent 10%);
-}
-.skill-bar b {
-  position: relative; display: block; height: 100%; width: 0;
-  background: linear-gradient(90deg, var(--green-deep) 0%, var(--green) 100%);
-  box-shadow: 0 0 14px rgba(0, 230, 118, .3);
-  transition: width 1.15s var(--ease) calc(var(--d, 0ms) + 160ms);
-}
-.skill-bar b::after { content: ""; position: absolute; right: 0; top: -4px; width: 1px; height: 13px; background: var(--p-ink); }
 .skill:hover .skill-name { color: var(--green-num); }
 .skill-name { transition: color .25s ease; }
-.skill.rv.in .skill-bar b { width: var(--v, 0%); }
 .d-extra { padding-top: 2px; }
 .d-stack { display: flex; flex-wrap: wrap; gap: 8px; }
 .d-extra .d-stack { margin-top: 16px; }
@@ -1096,17 +1078,23 @@ html:not(.dyna) .d-rec-marquee:focus-within .rec-track { animation-play-state: p
 .d-feature.kl .f-chip:hover { background: #eaf1ff; color: #0b1731; border-color: #eaf1ff; }
 .d-feature.kl .btn-lime { background: #eaf1ff; color: #0b1731; }
 .d-feature.kl .btn-lime:hover { background: #fff; box-shadow: 0 12px 32px rgba(4, 10, 24, .32); }
-.kl-tile {
-  position: relative; display: grid; place-items: center;
-  width: clamp(96px, 10.5vw, 144px); aspect-ratio: 1;
-  background: #0f1e3d; border: 1px solid rgba(147, 180, 255, .34); border-radius: 27%;
-  box-shadow: 0 26px 60px rgba(4, 10, 24, .5), 0 0 0 1px rgba(4, 10, 24, .4);
-  animation: kl-glow 7s ease-in-out infinite;
+.kl-stage {
+  position: relative; width: 100%; aspect-ratio: 1 / 1.08; overflow: hidden;
+  border-radius: 6px; border: 1px solid rgba(147, 180, 255, .3);
+  background: radial-gradient(120% 120% at 0% 50%, #13274f 0%, #0b1731 58%, #081326 100%);
+  box-shadow: 0 24px 60px rgba(4, 10, 24, .45);
 }
-.kl-tile svg { width: 46%; height: auto; fill: #eaf1ff; }
-@keyframes kl-glow {
-  50% { box-shadow: 0 26px 60px rgba(4, 10, 24, .5), 0 0 44px rgba(147, 180, 255, .32); border-color: rgba(147, 180, 255, .62); }
+.kl-stage canvas { display: block; width: 100%; height: 100%; }
+.kl-pause {
+  position: absolute; right: 10px; bottom: 10px;
+  padding: 7px 9px; border: 1px solid rgba(234, 241, 255, .32); border-radius: 2px;
+  background: rgba(8, 19, 38, .55); color: rgba(234, 241, 255, .85);
+  font: 500 10px/1 var(--term); letter-spacing: .1em; text-transform: uppercase;
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  transition: background .25s, color .25s, border-color .25s;
 }
+.kl-pause:hover { background: #eaf1ff; color: #0b1731; border-color: #eaf1ff; }
+.kl-pause:focus-visible { outline: 2px solid #eaf1ff; outline-offset: 2px; }
 
 /* giant outline ticker */
 .d-giant {
@@ -1274,8 +1262,8 @@ html.dash-open .d-rail { opacity: 1; visibility: visible; transition: opacity .5
   .xp-logo img { height: 28px; }
   .d-feature-body { grid-template-columns: 1fr; }
   .d-feature-aux { align-items: flex-start; margin-top: 26px; }
+  .kl-stage { max-width: 420px; }
   .d-feature-star { order: -1; }
-  .kl-tile { order: -1; }
   .d-feature-ring { right: auto; left: -24px; top: -30px; width: 170px; }
 }
 @media (max-width: 640px) {
@@ -1297,9 +1285,9 @@ html.dash-open .d-rail { opacity: 1; visibility: visible; transition: opacity .5
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; }
-  #stage, #dashboard, .rv, .cap.rv, .o-card.rv, .skill-bar b, .dash-nav a, .pill, .d-foot-col a, .xp p a, .o-card p a,
+  #stage, #dashboard, .rv, .cap.rv, .o-card.rv, .dash-nav a, .pill, .d-foot-col a, .xp p a, .o-card p a,
   .xp, .xp.rv, .xp h3, .wk, .wk-links a, .cap h3, .d-list li, .d-list li::after, .o-card::after, .o-card::before, .f-chip, .d-role-slot, .egg, .egg-card, .egg-btn, .boot, .cursor-tag,
-  .cursor-ring, .d-foot-mark span, .d-cap-track, .d-ghost, .d-feature-star, .kl-tile, .d-feature.kl .d-feature-title i, .d-badge,
+  .cursor-ring, .d-foot-mark span, .d-cap-track, .d-ghost, .d-feature-star, .d-feature.kl .d-feature-title i, .kl-pause, .d-badge,
   .rec, .rec-mark, .note, .note-meta, .note h3, .note p, .note-more, .note-more i, .d-list .li-main a, .d-sub-note a,
   .more-row, .more-row .xp-when, .more-act, .more-act i,
   .theme-tog, .theme-tog .tt-sun, .theme-tog .tt-rays, .theme-tog .tt-moon { transition: none !important; }

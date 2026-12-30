@@ -650,7 +650,7 @@
     if (reduceMotion || root.classList.contains('flat')) return;
     const val = el.querySelector('.skill-val');
     if (!val) return;
-    const m = /(\d+)/.exec(el.style.getPropertyValue('--v') || val.textContent);
+    const m = /(\d+)/.exec(val.textContent);
     if (!m) return;
     const to = parseInt(m[1], 10);
     const delay = (parseInt(el.style.getPropertyValue('--d') || '0', 10) || 0) + 160;

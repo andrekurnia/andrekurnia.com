@@ -1184,10 +1184,12 @@
                 <a class="btn-line" href="https://kubelumen.andrekurnia.com/download.html" target="_blank" rel="noopener" data-magnet data-cursor="Get the beta ↗">Get the beta <span aria-hidden="true">↗</span></a>
               </div>
             </div>
-            <div class="d-feature-aux" aria-hidden="true">
-              <i class="d-feature-ring"></i>
-              <span class="kl-tile"><svg viewBox="10 3 100 114" focusable="false"><path fill-rule="evenodd" d="M12.5 29.67 57.5 3.67a5 5 0 0 1 5 0l45 26a5 5 0 0 1 2.5 4.33v52a5 5 0 0 1-2.5 4.33l-45 26a5 5 0 0 1-5 0l-45-26A5 5 0 0 1 10 86V34a5 5 0 0 1 2.5-4.33ZM88.9 36.9l-32 13.7a1.5 1.5 0 0 0-.9 1.4v16a1.5 1.5 0 0 0 .9 1.4l32 13.7a1.5 1.5 0 0 0 2.1-1.4V38.3a1.5 1.5 0 0 0-2.1-1.4ZM50 60a13 13 0 1 1-26 0 13 13 0 0 1 26 0Z"/></svg></span>
-              <div class="d-feature-rows">
+            <div class="d-feature-aux">
+              <div class="kl-stage">
+                <canvas id="klBeam" role="img" aria-label="A lamp shines a beam across a dark cluster of pods. Three broken pods turn coral when the light reaches them."></canvas>
+                <button class="kl-pause" id="klPause" type="button" aria-label="Pause the beam animation">Pause</button>
+              </div>
+              <div class="d-feature-rows" aria-hidden="true">
                 <span><b>01</b>Find what’s broken</span>
                 <span><b>02</b>Explain it in plain words</span>
                 <span><b>03</b>Preview every change</span>
@@ -1204,37 +1206,29 @@
         <h2 class="d-stmt rv">The tools I reach for.</h2>
         <div class="d-sk-grid">
           <div class="d-skills">
-            <div class="skill rv" style="--v:94%;--d:0ms">
+            <div class="skill rv" style="--d:0ms">
               <div class="skill-top"><span class="skill-name">Docker</span><span class="skill-kind">Container platform</span><span class="skill-val">94%</span></div>
-              <i class="skill-bar"><b></b></i>
             </div>
-            <div class="skill rv" style="--v:91%;--d:70ms">
+            <div class="skill rv" style="--d:70ms">
               <div class="skill-top"><span class="skill-name">Python</span><span class="skill-kind">Programming language</span><span class="skill-val">91%</span></div>
-              <i class="skill-bar"><b></b></i>
             </div>
-            <div class="skill rv" style="--v:89%;--d:140ms">
+            <div class="skill rv" style="--d:140ms">
               <div class="skill-top"><span class="skill-name">Golang</span><span class="skill-kind">Programming language</span><span class="skill-val">89%</span></div>
-              <i class="skill-bar"><b></b></i>
             </div>
-            <div class="skill rv" style="--v:85%;--d:210ms">
+            <div class="skill rv" style="--d:210ms">
               <div class="skill-top"><span class="skill-name">YAML</span><span class="skill-kind">IaC &amp; config</span><span class="skill-val">85%</span></div>
-              <i class="skill-bar"><b></b></i>
             </div>
-            <div class="skill rv" style="--v:81%;--d:280ms">
+            <div class="skill rv" style="--d:280ms">
               <div class="skill-top"><span class="skill-name">MongoDB</span><span class="skill-kind">Database</span><span class="skill-val">81%</span></div>
-              <i class="skill-bar"><b></b></i>
             </div>
-            <div class="skill rv" style="--v:76%;--d:350ms">
+            <div class="skill rv" style="--d:350ms">
               <div class="skill-top"><span class="skill-name">Rust</span><span class="skill-kind">Programming language</span><span class="skill-val">76%</span></div>
-              <i class="skill-bar"><b></b></i>
             </div>
-            <div class="skill rv" style="--v:72%;--d:420ms">
+            <div class="skill rv" style="--d:420ms">
               <div class="skill-top"><span class="skill-name">PostgreSQL</span><span class="skill-kind">Database</span><span class="skill-val">72%</span></div>
-              <i class="skill-bar"><b></b></i>
             </div>
-            <div class="skill rv" style="--v:50%;--d:490ms">
+            <div class="skill rv" style="--d:490ms">
               <div class="skill-top"><span class="skill-name">JavaScript</span><span class="skill-kind">Scripting</span><span class="skill-val">50%</span></div>
-              <i class="skill-bar"><b></b></i>
             </div>
           </div>
           <aside class="d-extra rv">
@@ -1489,5 +1483,6 @@
   </noscript>
 
   <script src="/app.js"></script>
+  <script src="/kl-beam.js"></script>
 </body>
 </html>
