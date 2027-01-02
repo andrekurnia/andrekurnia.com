@@ -2,17 +2,17 @@
   'use strict';
 
   /* ============================================================
-     Content — edit these sentences freely.
+     Content: edit these sentences freely.
      Every phrase renders as one centered line at the same cap size.
      accent: [start, end) character ranges in pure white.
      ============================================================ */
   const PHRASES = [
     { text: 'Hi there!', accent: [[0, 9]] },
-    { text: 'I’m Andre Kurnia — call me Dre.', accent: [[4, 16]], lines: ['I’m Andre Kurnia', '— call me Dre.'] },
-    { text: 'Architecting secure cloud foundations.', accent: [[20, 37]], lines: ['Architecting secure', 'cloud foundations.'] },
-    { text: 'Designing and building useful AI experiences.', accent: [[30, 44]], lines: ['Designing and building', 'useful AI experiences.'] },
-    { text: '6+ years shaping systems from idea to impact.', accent: [[30, 44]], lines: ['6+ years shaping systems', 'from idea to impact.'] },
-    { text: 'Step into my world ↓', accent: [[10, 20]] },
+    { text: 'I’m Andre Kurnia. Call me Dre.', accent: [[4, 16]], lines: ['I’m Andre Kurnia.', 'Call me Dre.'] },
+    { text: 'I design cloud and AI systems.', accent: [[9, 30]], lines: ['I design cloud', 'and AI systems.'] },
+    { text: 'I’ve worked on 90+ proofs of concept.', accent: [[15, 37]], lines: ['I’ve worked on 90+', 'proofs of concept.'] },
+    { text: '6+ years across DevOps, cloud and AI.', accent: [[0, 8]], lines: ['6+ years across', 'DevOps, cloud and AI.'] },
+    { text: 'Here’s my work ↓', accent: [[7, 16]] },
   ];
 
   /* opening greeting cycles through these via the glitch overlay (first one is the default) */
@@ -63,12 +63,11 @@
   const gGhost = $('#gGhost');
   const locCity = $('#locCity');
   const locTime = $('#locTime');
-  const ambCanvas = document.getElementById('ambField');
 
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduceMotion) root.classList.add('motion');
 
-  /* ---------------- location + time (top-left) — always Jakarta ---------------- */
+  /* ---------------- location + time (top-left), always Jakarta ---------------- */
   function initLocaleClock() {
     if (locCity) locCity.textContent = 'Jakarta, Indonesia';
     let fmt = null;
@@ -171,18 +170,10 @@
 
   /* ---------------- dashboard motion ---------------- */
   const fieldCanvas = $('#heroField');
-  const roleSlot = $('.d-role-slot');
-  const roleWord = $('#roleWord');
-  const bootEl = $('#boot');
-  const bootWord = $('#bootWord');
-  const bootPct = $('#bootPct');
-  const bootLine = $('#bootLine');
   const eggEl = $('#egg');
   const eggBtn = $('#eggBtn');
   const dashProg = $('#dashProg');
-  const ROLE_WORDS = ['AI applications', 'cloud platforms', 'GPU infrastructure', 'DevSecOps pipelines', 'enterprise AI platforms'];
   const CAP_ROMAN = ['i', 'ii', 'iii', 'iv'];
-  const BOOT_WORDS = ['HALLO', 'HELLO', 'BONJOUR', 'HOLA', '你好', 'こんにちは', '안녕하세요', 'HALO', 'SALAM', 'HELLO'];
   let dyna = false;   // JS motion engine active (motion allowed + WebGL path)
 
   /* split a line of text into per-character spans (hero title) */
@@ -382,33 +373,6 @@
     new IntersectionObserver((en) => { fVis = en[0].isIntersecting; }, { root: dash, threshold: 0.01 }).observe(fieldCanvas);
   }
 
-  /* rotating role line */
-  let roleT = 0, roleI = 0, roleBusy = false;
-  function nextRole() {
-    if (!roleWord || !roleSlot || roleBusy || !fVis) return;
-    roleBusy = true;
-    const oldW = roleSlot.offsetWidth;
-    roleWord.classList.remove('in');
-    roleWord.classList.add('out');
-    roleSlot.style.width = oldW + 'px';
-    setTimeout(() => {
-      roleI = (roleI + 1) % ROLE_WORDS.length;
-      roleWord.textContent = ROLE_WORDS[roleI];
-      roleWord.classList.remove('out');
-      const newW = roleWord.offsetWidth;
-      void roleWord.offsetWidth;
-      roleSlot.style.width = newW + 'px';
-      roleWord.classList.add('in');
-      setTimeout(() => { roleSlot.style.width = ''; roleBusy = false; }, 480);
-    }, 370);
-  }
-  function startRole() {
-    if (!roleWord || reduceMotion || root.classList.contains('flat')) return;
-    clearInterval(roleT);
-    roleT = setInterval(nextRole, 2600);
-  }
-  function stopRole() { clearInterval(roleT); roleT = 0; }
-
   function startField() {
     if (!fieldCanvas) return;
     fRunning = true; fT0 = 0;
@@ -418,176 +382,17 @@
       return;
     }
     if (!fRaf) { fieldResize(); fRaf = requestAnimationFrame(fieldFrame); }
-    startRole();
   }
   function stopField() {
     fRunning = false; fT0 = 0; fPx = -999; fPy = -999;
     fKick = 0; fKickT = 0; fRips.length = 0;
     if (fRaf) { cancelAnimationFrame(fRaf); fRaf = 0; }
-    stopRole();
   }
   function repaintField() {
     if (!fCtx || fW < 4) return;
     if (fRunning && fT0) drawField(performance.now() - fT0, performance.now());
     else if (!fRunning) drawField(0, performance.now());
   }
-
-  /* ---------------- ambient drafting field (dashboard background) ---------------- */
-  let ambCtx = null, ambW = 0, ambH = 0, ambDpr = 1, ambT0 = 0, ambSeeded = false;
-  let ambPx = -9999, ambPy = -9999, ambIn = false;
-  const AMB_CELL = 108, AMB_DOT = 27;
-  const ambGlyphs = [], ambPulses = [];
-  function ambSeed() {
-    const rnd = mulberry32(0x5eed26);
-    ambGlyphs.length = 0; ambPulses.length = 0;
-    for (let i = 0; i < 16; i++) {
-      ambGlyphs.push({
-        x: rnd(), y: rnd(), s: 7 + rnd() * 12, t: i % 5,
-        vx: (rnd() - 0.5) * 14, vy: (rnd() - 0.5) * 12,
-        vr: (rnd() - 0.5) * 0.5, r: rnd() * Math.PI * 2,
-        a: 0.11 + rnd() * 0.13, dep: 0.35 + rnd() * 0.9, green: i % 5 === 0,
-      });
-    }
-    for (let i = 0; i < 14; i++) {
-      ambPulses.push({
-        lane: 1 + Math.floor(rnd() * 9), horiz: i % 2 === 0,
-        pos: rnd(), spd: 34 + rnd() * 62, dir: rnd() < 0.5 ? -1 : 1,
-        len: 26 + rnd() * 54, green: i % 3 === 0,
-      });
-    }
-    ambSeeded = true;
-  }
-  function ambInit() {
-    if (!ambCanvas) return false;
-    const w = Math.round(innerWidth), h = Math.round(innerHeight);
-    const dpr = Math.min(devicePixelRatio || 1, 1.25);
-    if (w === ambW && h === ambH && dpr === ambDpr && ambCtx) return true;
-    ambW = w; ambH = h; ambDpr = dpr;
-    ambCanvas.width = Math.round(w * dpr); ambCanvas.height = Math.round(h * dpr);
-    ambCtx = ambCanvas.getContext('2d');
-    if (ambCtx) ambCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    return true;
-  }
-  function ambDraw(now, vel) {
-    if (!ambCtx || ambW < 4) return;
-    if (!ambSeeded) ambSeed();
-    const ctx = ambCtx, W = ambW, H = ambH;
-    const dark = root.dataset.theme === 'dark';
-    const ink = dark ? '242,242,240' : '17,18,20';
-    const grn = dark ? '0,230,118' : '0,150,66';
-    const t = Math.max(0, (now - ambT0) / 1000);
-    const sy = dash.scrollTop || 0;
-    const mod = (v, m) => ((v % m) + m) % m;
-    const offY = -mod(sy * 0.22, AMB_CELL);
-    const offX = -mod(sy * 0.05, AMB_CELL);
-    ctx.clearRect(0, 0, W, H);
-
-    /* dot lattice — slides with scroll */
-    ctx.fillStyle = 'rgba(' + ink + ',' + (dark ? 0.13 : 0.12) + ')';
-    const dx0 = mod(offX, AMB_DOT) - AMB_DOT, dy0 = mod(offY, AMB_DOT) - AMB_DOT;
-    for (let y = dy0; y < H + 2; y += AMB_DOT) {
-      for (let x = dx0; x < W + 2; x += AMB_DOT) ctx.fillRect(x, y, 1, 1);
-    }
-    /* registration crosses on the coarse grid */
-    ctx.strokeStyle = 'rgba(' + ink + ',' + (dark ? 0.22 : 0.17) + ')';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    const cx0 = mod(offX, AMB_CELL) - AMB_CELL, cy0 = mod(offY, AMB_CELL) - AMB_CELL;
-    for (let y = cy0; y < H + AMB_CELL; y += AMB_CELL) {
-      for (let x = cx0; x < W + AMB_CELL; x += AMB_CELL) {
-        if (x < -4 || x > W + 4 || y < -4 || y > H + 4) continue;
-        ctx.moveTo(x - 4, y + 0.5); ctx.lineTo(x + 5, y + 0.5);
-        ctx.moveTo(x + 0.5, y - 4); ctx.lineTo(x + 0.5, y + 5);
-      }
-    }
-    ctx.stroke();
-
-    /* signal pulses riding the grid lines */
-    ctx.lineWidth = 1.5;
-    for (const p of ambPulses) {
-      const span = (p.horiz ? W : H) + p.len * 2;
-      const along = mod(p.pos * span + p.dir * p.spd * t, span) - p.len;
-      const fixed = p.horiz
-        ? mod(p.lane * AMB_CELL + offY, H + AMB_CELL) - AMB_CELL * 0.5
-        : mod(p.lane * AMB_CELL + offX, W + AMB_CELL) - AMB_CELL * 0.5;
-      ctx.strokeStyle = 'rgba(' + (p.green ? grn : ink) + ',' + (p.green ? (dark ? 0.55 : 0.42) : (dark ? 0.3 : 0.22)) + ')';
-      ctx.beginPath();
-      if (p.horiz) { ctx.moveTo(along, fixed); ctx.lineTo(along + p.len, fixed); }
-      else { ctx.moveTo(fixed, along); ctx.lineTo(fixed, along + p.len); }
-      ctx.stroke();
-    }
-
-    /* scan beam sweeping down */
-    const by = mod(t * 34, H + 220) - 110;
-    const tg = ctx.createLinearGradient(0, by - 70, 0, by);
-    tg.addColorStop(0, 'rgba(' + grn + ',0)');
-    tg.addColorStop(1, 'rgba(' + grn + ',0.035)');
-    ctx.fillStyle = tg; ctx.fillRect(0, by - 70, W, 70);
-    const lg = ctx.createLinearGradient(0, 0, W, 0);
-    lg.addColorStop(0, 'rgba(' + grn + ',0)');
-    lg.addColorStop(0.18, 'rgba(' + grn + ',0.15)');
-    lg.addColorStop(0.82, 'rgba(' + grn + ',0.15)');
-    lg.addColorStop(1, 'rgba(' + grn + ',0)');
-    ctx.fillStyle = lg; ctx.fillRect(0, by, W, 1);
-
-    /* cursor spotlight */
-    if (ambIn && ambPx > -2000) {
-      const sg = ctx.createRadialGradient(ambPx, ambPy, 0, ambPx, ambPy, 240);
-      sg.addColorStop(0, 'rgba(' + grn + ',0.09)');
-      sg.addColorStop(1, 'rgba(' + grn + ',0)');
-      ctx.fillStyle = sg; ctx.fillRect(ambPx - 240, ambPy - 240, 480, 480);
-    }
-
-    /* drifting drafting glyphs */
-    for (const g of ambGlyphs) {
-      const gx = mod(g.x * (W + 80) + g.vx * t, W + 80) - 40;
-      const gy = mod(g.y * (H + 80) + g.vy * t + sy * 0.12 * g.dep - (vel || 0) * 0.016 * g.dep, H + 80) - 40;
-      let a = g.a, mx = 0, my = 0;
-      if (ambIn && ambPx > -2000) {
-        const ddx = gx - ambPx, ddy = gy - ambPy, d = Math.sqrt(ddx * ddx + ddy * ddy);
-        if (d < 200) {
-          const k = 1 - d / 200;
-          a = Math.min(0.6, a + k * 0.36);
-          mx = (ddx / (d + 1)) * k * 14; my = (ddy / (d + 1)) * k * 14;
-        }
-      }
-      const s = g.s + (mx || my ? Math.min(6, (Math.abs(mx) + Math.abs(my)) * 0.4) : 0);
-      ctx.save();
-      ctx.translate(gx + mx, gy + my);
-      ctx.rotate(g.r + g.vr * t);
-      ctx.strokeStyle = 'rgba(' + (g.green ? grn : ink) + ',' + a.toFixed(3) + ')';
-      ctx.lineWidth = 1.3;
-      ctx.beginPath();
-      if (g.t === 0) { ctx.moveTo(0, -s); ctx.lineTo(s * 0.72, 0); ctx.lineTo(0, s); ctx.lineTo(-s * 0.72, 0); ctx.closePath(); }
-      else if (g.t === 1) { ctx.moveTo(-s * 0.7, 0); ctx.lineTo(s * 0.7, 0); ctx.moveTo(0, -s * 0.7); ctx.lineTo(0, s * 0.7); }
-      else if (g.t === 2) { ctx.rect(-s * 0.62, -s * 0.62, s * 1.24, s * 1.24); }
-      else if (g.t === 3) { ctx.moveTo(0, -s * 0.8); ctx.lineTo(s * 0.72, s * 0.52); ctx.lineTo(-s * 0.72, s * 0.52); ctx.closePath(); }
-      else { for (let k = 0; k < 6; k++) { const an = k * Math.PI / 3; const px2 = Math.cos(an) * s * 0.78, py2 = Math.sin(an) * s * 0.78; if (k) ctx.lineTo(px2, py2); else ctx.moveTo(px2, py2); } ctx.closePath(); }
-      ctx.stroke();
-      ctx.restore();
-    }
-  }
-  function ambTick(now, vel) {
-    if (!ambCanvas) return;
-    if (reduceMotion) { ambFlat(); return; }
-    if (!ambT0) ambT0 = now;
-    if (ambInit()) ambDraw(now, vel);
-  }
-  function ambFlat() {
-    if (!ambCanvas) return;
-    if (!ambSeeded) ambSeed();
-    if (!ambInit()) return;
-    const key = (root.dataset.theme === 'dark' ? 'd' : 'l') + ambW + 'x' + ambH;
-    if (ambCanvas._flatKey === key) return;
-    ambCanvas._flatKey = key;
-    if (!ambT0) ambT0 = performance.now();
-    ambDraw(ambT0, 0);
-  }
-  addEventListener('pointermove', (e) => {
-    if (!ambCanvas) return;
-    ambPx = e.clientX; ambPy = e.clientY; ambIn = true;
-  }, { passive: true });
-  document.addEventListener('mouseleave', () => { ambIn = false; ambPx = -9999; ambPy = -9999; });
 
   /* ---------------- light / dark theme ---------------- */
   const themeTog = $('#themeTog');
@@ -668,55 +473,9 @@
     });
   }
 
-  /* text decode (scramble) — runs on reveal, hover, and never in flat/reduced mode */
-  const SCRAMBLE_CHARS = '█▓▒░<>/\\_+=*#01';
-  function scrambleText(el, dur) {
-    if (!dyna || reduceMotion || !el) return;
-    const target = el.dataset.scText || (el.dataset.scText = el.textContent);
-    if (!target) return;
-    const trimmed = target.trim();
-    cancelAnimationFrame(el._scRaf || 0);
-    const len = trimmed.length;
-    if (!len) return;
-    const ms = dur || 560;
-    const t0 = performance.now();
-    let lastFlick = 0;
-    const tick = (now) => {
-      const k = (now - t0) / ms;
-      if (k >= 1) { el.textContent = target; el._scRaf = 0; return; }
-      if (now - lastFlick > 42) {
-        lastFlick = now;
-        let out = '';
-        for (let i = 0; i < len; i++) {
-          const c = trimmed[i];
-          const settle = 0.16 + 0.78 * (i / Math.max(1, len - 1));
-          if (c === ' ' || k >= settle) out += c;
-          else out += SCRAMBLE_CHARS[(Math.random() * SCRAMBLE_CHARS.length) | 0];
-        }
-        el.textContent = out;
-      }
-      el._scRaf = requestAnimationFrame(tick);
-    };
-    el._scRaf = requestAnimationFrame(tick);
-  }
-
-  /* pointer tilt + spotlight (fine pointers only) */
-  function initTilt() {
+  /* pointer spotlight (fine pointers only) */
+  function initSpot() {
     if (reduceMotion || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    dash.querySelectorAll('[data-tilt]').forEach((el) => {
-      const max = parseFloat(el.getAttribute('data-tilt')) || 3;
-      el.addEventListener('pointermove', (e) => {
-        const r = el.getBoundingClientRect();
-        const nx = ((e.clientX - r.left) / r.width) * 2 - 1;
-        const ny = ((e.clientY - r.top) / r.height) * 2 - 1;
-        el.style.setProperty('--mx', ((nx + 1) * 50).toFixed(1) + '%');
-        el.style.setProperty('--my', ((ny + 1) * 50).toFixed(1) + '%');
-        const rx = -ny * max, ry = nx * max;
-        const len = Math.sqrt(rx * rx + ry * ry) || 1;
-        el.style.rotate = (rx / len).toFixed(3) + ' ' + (ry / len).toFixed(3) + ' 0 ' + len.toFixed(2) + 'deg';
-      });
-      el.addEventListener('pointerleave', () => { el.style.rotate = ''; });
-    });
     dash.querySelectorAll('[data-spot]').forEach((el) => {
       el.addEventListener('pointermove', (e) => {
         const r = el.getBoundingClientRect();
@@ -806,8 +565,7 @@
       const sk = clamp(vel * tr.sk * tr.spd, -4.5, 4.5);
       tr.el.style.transform = 'translate3d(' + tr.x.toFixed(2) + 'px,0,0)' + (Math.abs(sk) > 0.02 ? ' skewX(' + sk.toFixed(2) + 'deg)' : '');
     }
-    if (isFlat) { ambFlat(); return; }
-    ambTick(now, vel);
+    if (isFlat) return;
 
     /* scroll parallax */
     const vh = innerHeight;
@@ -846,9 +604,6 @@
       const el = $(sel);
       if (el) eng.tracks.push({ el, base, vk, sk, x: base > 0 ? -1 : 0, unit: 0, unitEl: el.firstElementChild, hold: false, spd: 1 });
     };
-    mkTrack('.mq-dark .mq-track', -52, 0.16, 0.0035);
-    mkTrack('.mq-light .mq-track', 40, 0.10, 0.002);
-    mkTrack('.giant-track', -58, 0.2, 0.0022);
     mkTrack('.rec-track', -34, 0.12, 0);
 
     /* recommendations marquee: pause while hovered, focused or while a note is open */
@@ -882,7 +637,7 @@
     }
     eng.xp = dash.querySelector('.d-xp-line');
 
-    /* smooth wheel — target accumulates, engineFrame eases scrollTop */
+    /* smooth wheel: target accumulates, engineFrame eases scrollTop */
     dash.addEventListener('wheel', (e) => {
       if (!dashOpen || !dyna || e.ctrlKey) return;
       e.preventDefault();
@@ -916,12 +671,6 @@
     dash.addEventListener('click', glide);
     const railEl = $('.d-rail');
     if (railEl) railEl.addEventListener('click', glide);
-
-    /* hover decode on top nav */
-    dash.querySelectorAll('.dash-nav a').forEach((a) => {
-      a.dataset.scText = a.textContent;
-      a.addEventListener('pointerenter', () => scrambleText(a, 360));
-    });
 
     addEventListener('resize', () => {
       clearTimeout(eng.rz);
@@ -1008,49 +757,6 @@
     });
   }
 
-  /* boot curtain shown when the dashboard opens */
-  let bootT = 0, bootR = 0;
-  function runBoot() {
-    if (!bootEl || !bootWord || !bootPct || reduceMotion || !root.classList.contains('motion')) return false;
-    cancelAnimationFrame(bootR); clearTimeout(bootT);
-    bootEl.classList.remove('out');
-    bootEl.classList.add('on');
-    if (bootLine) bootLine.style.transform = 'scaleX(0)';
-    const dur = 820, t0 = performance.now();
-    let wi = 0;
-    const showWord = (i) => {
-      bootWord.classList.remove('in');
-      bootWord.textContent = BOOT_WORDS[i % BOOT_WORDS.length];
-      void bootWord.offsetWidth;
-      bootWord.classList.add('in');
-    };
-    showWord(0);
-    const tick = (now) => {
-      const k = Math.min(1, (now - t0) / dur);
-      bootPct.textContent = String(Math.round(100 * k)).padStart(3, '0');
-      if (bootLine) bootLine.style.transform = 'scaleX(' + k.toFixed(4) + ')';
-      const idx = Math.min(BOOT_WORDS.length - 1, Math.floor(k * BOOT_WORDS.length));
-      if (idx !== wi) { wi = idx; showWord(wi); }
-      if (k < 1) bootR = requestAnimationFrame(tick);
-      else {
-        bootPct.textContent = '100';
-        if (bootLine) bootLine.style.transform = 'scaleX(1)';
-        bootT = setTimeout(() => {
-          bootEl.classList.add('out');
-          root.classList.add('lit');
-          startReveal();
-          bootT = setTimeout(() => { bootEl.classList.remove('on', 'out'); }, 900);
-        }, 130);
-      }
-    };
-    bootR = requestAnimationFrame(tick);
-    return true;
-  }
-  function cancelBoot() {
-    cancelAnimationFrame(bootR); clearTimeout(bootT);
-    if (bootEl) bootEl.classList.remove('on', 'out');
-    if (bootLine) bootLine.style.transform = 'scaleX(0)';
-  }
 
   /* recommendations: duplicate the strip for a seamless loop + inject read-full controls */
   function initRecMarquee() {
@@ -1189,7 +895,7 @@
     dyna = !reduceMotion && !root.classList.contains('flat');
     if (dyna) root.classList.add('dyna');
     initMagnets();
-    initTilt();
+    initSpot();
     initEgg();
     initDashProgress();
     initRail();
@@ -1219,7 +925,6 @@
     dash.removeAttribute('inert');
     dash.querySelectorAll('.rv').forEach((el) => el.classList.add('in'));
     startField();
-    ambFlat();
   }
 
   /* ============================================================
@@ -1230,7 +935,6 @@
   const QUAD = new Float32Array([-0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5]);
   const FILLER_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789&+*/#%-_';
   const FOCUS = 700;
-  const SLOT_EMDASH = 94 - 32;   /* repurposes the unused '^' atlas cell */
   const SLOT_ARROW = 126 - 32;   /* repurposes the unused '~' atlas cell */
 
   const VS_SCENE = `#version 300 es
@@ -1593,19 +1297,13 @@ void main() {
     ctx.textBaseline = 'alphabetic';
     ctx.font = ATLAS_FONT;
     for (let i = 0; i < 95; i++) {
-      if (i === SLOT_EMDASH || i === SLOT_ARROW) continue;
+      if (i === SLOT_ARROW) continue;
       const ch = String.fromCharCode(32 + i);
       /* uppercase-only atlas: skip space and lowercase (phrases + filler are all caps) */
       if (ch === ' ' || (ch >= 'a' && ch <= 'z')) continue;
       const cx = (i % ATLAS_COLS) * ATLAS_CW + ATLAS_CW / 2;
       const cy = Math.floor(i / ATLAS_COLS) * ATLAS_CH + 87;
       ctx.fillText(ch, cx, cy);
-    }
-    /* em dash: bar on the cap mid-line */
-    {
-      const cx = (SLOT_EMDASH % ATLAS_COLS) * ATLAS_CW + ATLAS_CW / 2;
-      const cy = Math.floor(SLOT_EMDASH / ATLAS_COLS) * ATLAS_CH + 87;
-      ctx.fillRect(cx - 38, cy - 33, 76, 7);
     }
     /* down arrow: shaft + head */
     {
@@ -1647,7 +1345,7 @@ void main() {
     const fg = [];
     const rng = mulberry32(20261218);
 
-    /* 1) ambient alphabet cloud — streamed toward the camera behind every phrase.
+    /* 1) ambient alphabet cloud: streamed toward the camera behind every phrase.
           aGrid = normalized spread, aOrder = base depth (0..1580, consumed with mod()), aMag = small glyph scale */
     const ambN = Math.round(cols * rows * 1.65);
     for (let i = 0; i < ambN; i++) {
@@ -1661,7 +1359,7 @@ void main() {
       data.push(nx, ny, ch, -1, z, rng(), rng(), isAcc, scale);
     }
 
-    /* 2) foreground layer — a few large letters drifting between the camera and the phrase (blurred separately) */
+    /* 2) foreground layer: a few large letters drifting between the camera and the phrase (blurred separately) */
     const fgN = Math.round(cols * rows * 0.085);
     for (let i = 0; i < fgN; i++) {
       const z = rng() * 320;
@@ -1676,7 +1374,7 @@ void main() {
       fg.push(nx * 1.15, ny * 1.15, ch, -2, z, rng(), rng(), isAcc, scale);
     }
 
-    /* 3) phrase glyphs — one centered line each on desktop, two lines on narrow screens */
+    /* 3) phrase glyphs: one centered line each on desktop, two lines on narrow screens */
     const narrow = vw < 640;
     const linesOf = (ph) => (narrow && ph.lines ? ph.lines : [ph.text]);
     const maxLen = PHRASES.reduce((m, ph) => Math.max(m, ...linesOf(ph).map((l) => l.length)), 1);
@@ -1705,7 +1403,7 @@ void main() {
           const gi = base + ci;
           const acc = ph.accent.some(([a, b]) => gi >= a && gi < b) ? 1 : 0;
           const c = text[ci];
-          const ch = c === '—' ? SLOT_EMDASH : c === '↓' ? SLOT_ARROW : c === '’' ? 39 - 32 : c.charCodeAt(0) - 32;
+          const ch = c === '↓' ? SLOT_ARROW : c === '’' ? 39 - 32 : c.charCodeAt(0) - 32;
           data.push(c0 + ci, r, ch, pi, total > 1 ? ci / (total - 1) : 0, rng(), rng(), acc, mag);
         }
         base += total + 1;
@@ -1964,10 +1662,8 @@ void main() {
     pullAcc = 0;
     eng.sCur = 0; eng.sTgt = 0; eng.sActive = false; eng.prevY = 0; eng.vel = 0;
     startField();
-    if (!runBoot()) {
-      root.classList.add('lit');
-      startReveal();
-    }
+    root.classList.add('lit');
+    startReveal();
   }
   function closeDashboard(mode) {
     if (!dashOpen) return;
@@ -1975,7 +1671,6 @@ void main() {
     closeMenu();
     if (location.hash) setUrlHash('');
     stopField();
-    cancelBoot();
     eng.sCur = 0; eng.sTgt = 0; eng.sActive = false; eng.prevY = 0; eng.vel = 0;
     root.classList.remove('lit');
     setDashClass(false);
@@ -2109,7 +1804,6 @@ void main() {
           if (dyna) {
             if (t.classList.contains('tw')) typeHeading(t);
             t.querySelectorAll('.tw').forEach((el) => typeHeading(el));
-            t.querySelectorAll('[data-scramble]').forEach((el) => scrambleText(el));
           }
         }
       }
@@ -2117,7 +1811,6 @@ void main() {
   }
   function startReveal() {
     if (revealIO) dash.querySelectorAll('.rv:not(.in)').forEach((el) => revealIO.observe(el));
-    if (dyna) dash.querySelectorAll('.d-hero [data-scramble]').forEach((el) => scrambleText(el));
   }
 
   /* ---------------- boot ---------------- */

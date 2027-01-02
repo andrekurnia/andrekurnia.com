@@ -1,11 +1,11 @@
-# andrekurnia.com — crawler policy
+# andrekurnia.com crawler policy
 # Search engines and AI answer engines are welcome; model-training-only crawlers are not.
 
 User-agent: *
 Allow: /
 Content-Signal: search=yes, ai-train=no, ai-input=yes
 
-# AI search & answer engines (allowed — these index and cite the site)
+# AI search & answer engines (allowed: these index and cite the site)
 User-agent: OAI-SearchBot
 Allow: /
 
