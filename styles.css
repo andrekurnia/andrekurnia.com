@@ -61,8 +61,6 @@
   --p-inv-rule: rgba(255, 255, 255, .5);
   --p-inv-dot: rgba(255, 255, 255, .28);
   --p-shadow: rgba(17, 18, 20, .07);
-  --p-bar-bg: rgba(0, 196, 99, .07);
-  --p-bar-tick: rgba(17, 18, 20, .14);
   --p-ink-hover: #2a2b2e;
   --panel: #101113;
   --panel-line: rgba(255, 255, 255, 0);
@@ -106,8 +104,6 @@ html[data-theme="dark"] {
   --p-inv-rule: rgba(17, 18, 20, .5);
   --p-inv-dot: rgba(17, 18, 20, .28);
   --p-shadow: rgba(0, 0, 0, .5);
-  --p-bar-bg: rgba(0, 230, 118, .08);
-  --p-bar-tick: rgba(242, 242, 240, .2);
   --p-ink-hover: #d8d8d5;
   --panel: #141518;
   --panel-line: rgba(242, 242, 240, .08);
@@ -970,6 +966,37 @@ html:not(.dyna) .d-rec-marquee:focus-within .rec-track { animation-play-state: p
 .d-feature .f-chip:hover { background: #fff; color: #c4181e; border-color: #fff; }
 .d-feature .btn-lime { background: #fff; color: #c4181e; }
 .d-feature .btn-lime:hover { background: #ffe4e5; box-shadow: 0 12px 32px rgba(0, 0, 0, .18); }
+/* featured build: KubeLumen (my own app) */
+.d-feature.kl { background: linear-gradient(135deg, #1b3a78 0%, #0f1e3d 52%, #0b1731 100%); }
+.d-feature.kl .d-feature-body { grid-template-columns: minmax(0, 1.16fr) minmax(0, .84fr); align-items: center; }
+.d-feature.kl::before { background-image: radial-gradient(rgba(147, 180, 255, .3) 1px, transparent 1.4px); }
+.d-feature.kl::after { background: radial-gradient(620px circle at var(--mx, 86%) var(--my, 10%), rgba(147, 180, 255, .25), transparent 64%); }
+.d-feature.kl .d-feature-title { align-items: center; gap: .12em; font-size: clamp(44px, 6.4vw, 88px); letter-spacing: -.05em; }
+.d-feature.kl .d-feature-title i { display: inline-flex; margin-top: 0; font-size: .52em; color: rgba(234, 241, 255, .7); }
+.d-feature.kl .d-feature-title i svg { display: block; width: 1em; height: 1.14em; fill: currentColor; }
+.d-feature.kl .d-feature-title:hover i { color: #fff; }
+.d-feature.kl .f-chip { border-color: rgba(147, 180, 255, .42); color: #eaf1ff; }
+.d-feature.kl .f-chip:hover { background: #eaf1ff; color: #0b1731; border-color: #eaf1ff; }
+.d-feature.kl .btn-lime { background: #eaf1ff; color: #0b1731; }
+.d-feature.kl .btn-lime:hover { background: #fff; box-shadow: 0 12px 32px rgba(4, 10, 24, .32); }
+.kl-stage {
+  position: relative; width: 100%; aspect-ratio: 1 / 1.08; overflow: hidden;
+  border-radius: 6px; border: 1px solid rgba(147, 180, 255, .3);
+  background: radial-gradient(120% 120% at 0% 50%, #13274f 0%, #0b1731 58%, #081326 100%);
+  box-shadow: 0 24px 60px rgba(4, 10, 24, .45);
+}
+.kl-stage canvas { display: block; width: 100%; height: 100%; }
+.kl-pause {
+  position: absolute; right: 10px; bottom: 10px;
+  padding: 7px 9px; border: 1px solid rgba(234, 241, 255, .32); border-radius: 2px;
+  background: rgba(8, 19, 38, .55); color: rgba(234, 241, 255, .85);
+  font: 500 10px/1 var(--term); letter-spacing: .1em; text-transform: uppercase;
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  transition: background .25s, color .25s, border-color .25s;
+}
+.kl-pause:hover { background: #eaf1ff; color: #0b1731; border-color: #eaf1ff; }
+.kl-pause:focus-visible { outline: 2px solid #eaf1ff; outline-offset: 2px; }
+
 /* split text reveals */
 html.motion .rv.split-el { opacity: 1; transform: none; transition: none; }
 html.motion .wd { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .1em; margin-bottom: -.1em; }
@@ -1080,6 +1107,8 @@ html.dash-open .d-rail { opacity: 1; visibility: visible; transition: opacity .5
   .pill, .dash-nav + .pill { margin-left: auto; }
 }
 @media (max-width: 900px) {
+  .d-feature.kl .d-feature-body { grid-template-columns: 1fr; }
+  .kl-stage { max-width: 420px; }
   .role { display: none; }
   .d-stats { grid-template-columns: repeat(2, 1fr); }
   .stat:nth-child(3) { border-left: 0; padding-left: 0; }

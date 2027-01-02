@@ -1072,6 +1072,37 @@
         </div>
       </section>
 
+      <!-- KubeLumen, a desktop app I build -->
+      <section class="d-feature kl rv" id="d-kubelumen" aria-label="KubeLumen, a free desktop app for Kubernetes by Andre Kurnia" data-spot>
+        <div class="d-feature-in">
+          <div class="d-feature-head">
+            <span class="d-label">Side project</span>
+            <span class="d-label">Beta · Apache 2.0</span>
+          </div>
+          <div class="d-feature-body">
+            <div class="d-feature-copy">
+              <a class="d-feature-title" href="https://kubelumen.andrekurnia.com/" target="_blank" rel="noopener" data-cursor="Open kubelumen.andrekurnia.com ↗" aria-label="KubeLumen, a free desktop app for Kubernetes. Open kubelumen.andrekurnia.com">
+                <i aria-hidden="true"><svg viewBox="10 3 100 114" focusable="false"><path fill-rule="evenodd" d="M12.5 29.67 57.5 3.67a5 5 0 0 1 5 0l45 26a5 5 0 0 1 2.5 4.33v52a5 5 0 0 1-2.5 4.33l-45 26a5 5 0 0 1-5 0l-45-26A5 5 0 0 1 10 86V34a5 5 0 0 1 2.5-4.33ZM88.9 36.9l-32 13.7a1.5 1.5 0 0 0-.9 1.4v16a1.5 1.5 0 0 0 .9 1.4l32 13.7a1.5 1.5 0 0 0 2.1-1.4V38.3a1.5 1.5 0 0 0-2.1-1.4ZM50 60a13 13 0 1 1-26 0 13 13 0 0 1 26 0Z"/></svg></i>
+                <span>KubeLumen</span>
+              </a>
+              <p class="d-feature-tag">A free desktop app for Kubernetes.</p>
+              <p class="d-feature-desc">I build and maintain KubeLumen. It finds what is broken in a cluster and explains it in plain words. It is read-only until you allow changes, and every fix gets a dry run and an exact diff first.</p>
+              <div class="d-feature-chips">
+                <span class="f-chip">Live Map</span><span class="f-chip">Change preview</span><span class="f-chip">Helm releases</span><span class="f-chip">CCE &amp; ACK</span>
+              </div>
+              <div class="d-cta-row">
+                <a class="btn-lime" href="https://kubelumen.andrekurnia.com/" target="_blank" rel="noopener" data-magnet data-cursor="Open KubeLumen ↗">Visit KubeLumen <span aria-hidden="true">↗</span></a>
+                <a class="btn-line" href="https://kubelumen.andrekurnia.com/download.html" target="_blank" rel="noopener" data-magnet data-cursor="Get the beta ↗">Download the beta <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+            <div class="kl-stage">
+              <canvas id="klBeam" role="img" aria-label="A lamp shines a beam across a dark cluster of pods. Three broken pods turn coral when the light reaches them."></canvas>
+              <button class="kl-pause" id="klPause" type="button" aria-label="Pause the beam animation">Pause</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- 05 Stack -->
       <section class="d-sec" id="d-stack">
         <div class="d-sec-head rv"><span class="d-sec-tag">Toolkit</span></div>
@@ -1308,6 +1339,7 @@
             <a href="https://github.com/andrekurnia" target="_blank" rel="noopener me">GitHub ↗</a>
             <a href="https://archives.andrekurnia.com" target="_blank" rel="noopener" data-cursor="Open the photo archive ↗">Photo archive ↗</a>
             <a href="https://easternstack.ai/" target="_blank" rel="noopener" data-cursor="Open easternstack.ai ↗">EasternStack / WEAST ↗</a>
+            <a href="https://kubelumen.andrekurnia.com/" target="_blank" rel="noopener" data-cursor="Open kubelumen.andrekurnia.com ↗">KubeLumen ↗</a>
             <a href="mailto:hello@andrekurnia.com">Email ↗</a>
             <a href="/assets/Andre-Kurnia-CV.pdf" download>Download CV ↓</a>
           </div>
@@ -1332,5 +1364,6 @@
   </noscript>
 
   <script src="/app.js"></script>
+  <script src="/kl-beam.js"></script>
 </body>
 </html>
